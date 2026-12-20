@@ -99,20 +99,25 @@ Hai tập CIC-IDS2017 (ngày thứ Tư) và CIRA-CIC-DoHBrw-2020 phải đăng k
 | Báo cáo | Tệp trong repository |
 |---|---|
 | Hình 1 | `experiments/figures/fig19_xu_huong.png`, số liệu `references/xu_huong_hieu_nang.csv` |
-| Hình 2, Bảng 8, Bảng 9 | `experiments/figures/fig13_du_lieu.png`, `experiments/results/F_final/data_stats.csv`, `experiments/results/F_final/dedup_thresholds.csv` |
-| Hình 3 | `experiments/figures/fig01_pipeline.png` |
-| Hình 4, Bảng 13 | `experiments/figures/fig12_dunglai_hinh5.png`, `experiments/results/dung_lai_bai_bao/so_sanh_bai_bao.csv` |
-| Hình 5, Hình 6, Bảng 16 | `experiments/figures/fig05_version_step_change.png`, `experiments/figures/fig04_chrome_timeline.png`, `experiments/results/E1_drift/` |
-| Bảng 7 | `experiments/results/F_final/lab_families.csv` |
-| Bảng 10 | `experiments/results/F_final/leakage_summary.csv`, `experiments/results/F_final/leakage_val_test.csv` |
-| Bảng 14, Bảng 15 | `experiments/results/crosscheck/` |
-| Bảng 17, Bảng 18 | `experiments/results/E2_clustering/clustering_summary.csv` |
-| Hình 7, Bảng 19 | `experiments/figures/fig08_tau_sweep.png`, `experiments/results/E3_detection/tau_sweep_summary.csv`, `experiments/results/F_final/tau_star.csv` |
-| Hình 8, Hình 10, Bảng 20 | `experiments/figures/fig14_so_sanh_mo_hinh.png`, `experiments/figures/fig15_ma_tran_nham_lan.png`, `experiments/results/F_final/baselines_summary.csv` |
-| Hình 9, Bảng 21 | `experiments/figures/fig18_bootstrap.png`, `experiments/results/F_final/bootstrap_paired.csv`, `experiments/results/F_final/baselines_mcnemar.csv` |
-| Hình 11 | `experiments/figures/fig09_ablation.png`, `experiments/results/E3_detection/ablation_summary.csv` |
-| Hình 12 | `experiments/figures/fig17_do_ben.png`, `experiments/results/F_final/robust_learning_curve.csv`, `experiments/results/F_final/robust_gap.csv` |
-| Hình 13 | `experiments/figures/fig16_shap.png`, `experiments/results/F_final/shap_values.csv` |
-| Bảng 22 | `experiments/results/G_external/*_transfer_summary.csv`, `experiments/results/G_external/*_adapt_summary.csv` |
+| Hình 2 | `experiments/figures/fig11_baibao_hinh5.png` (Hình 5 của bài báo gốc, giấy phép CC BY-NC 4.0) |
+| Hình 3, Bảng 9, Bảng 10 | `experiments/figures/fig13_du_lieu.png`, `experiments/results/F_final/data_stats.csv`, `experiments/results/F_final/dedup_thresholds.csv` |
+| Hình 4 | `experiments/figures/fig01_pipeline.png` |
+| Hình 5, Bảng 14 đến Bảng 20 | `experiments/figures/fig12_dunglai_hinh5.png`, `experiments/results/dung_lai_bai_bao/so_sanh_bai_bao.csv`, output của `notebooks/01_dung_lai_bai_bao.ipynb`, `data/raw/virustotal/domains.jsonl` |
+| Hình 6 | `experiments/figures/fig03_session_stability.png`, `experiments/results/E1_drift/session_stability_lab.csv` |
+| Hình 7, Hình 8, Bảng 23 | `experiments/figures/fig05_version_step_change.png`, `experiments/figures/fig04_chrome_timeline.png`, `experiments/results/E1_drift/` |
+| Bảng 8 | `experiments/results/F_final/lab_families.csv` |
+| Bảng 11 | `experiments/results/F_final/leakage_summary.csv`, `experiments/results/F_final/leakage_val_test.csv` |
+| Bảng 21, Bảng 22 | `experiments/results/crosscheck/` |
+| Bảng 24, Bảng 25 | `experiments/results/E2_clustering/clustering_summary.csv` |
+| Hình 9, Bảng 26 | `experiments/figures/fig08_tau_sweep.png`, `experiments/results/E3_detection/tau_sweep_summary.csv`, `experiments/results/F_final/tau_star.csv` |
+| Hình 10, Hình 12, Bảng 27 | `experiments/figures/fig14_so_sanh_mo_hinh.png`, `experiments/figures/fig15_ma_tran_nham_lan.png`, `experiments/results/F_final/baselines_summary.csv` |
+| Hình 11, Bảng 28 | `experiments/figures/fig18_bootstrap.png`, `experiments/results/F_final/bootstrap_paired.csv`, `experiments/results/F_final/baselines_mcnemar.csv` |
+| Hình 13 | `experiments/figures/fig09_ablation.png`, `experiments/results/E3_detection/ablation_summary.csv` |
+| Hình 14 | `experiments/figures/fig17_do_ben.png`, `experiments/results/F_final/robust_learning_curve.csv`, `experiments/results/F_final/robust_gap.csv` |
+| Hình 15 | `experiments/figures/fig16_shap.png`, `experiments/results/F_final/shap_values.csv` |
+| Hình 16, Bảng 30 | `experiments/figures/fig10_popularity_visibility.png`, `experiments/results/E4_paper_analogs/popularity_visibility_heatmap.csv`, `experiments/results/E4_paper_analogs/ja4db_coverage_lab.csv` |
+| Bảng 29 | `experiments/results/G_external/*_transfer_summary.csv`, `experiments/results/G_external/*_adapt_summary.csv` |
+| Bảng 31 | `experiments/results/perf/extraction_benchmark.csv` |
+| Bảng 33 | output cell [13] của `notebooks/01_dung_lai_bai_bao.ipynb` |
 
 Số liệu tổng hợp mà báo cáo đọc vào nằm ở `experiments/results/so_lieu_tong_hop.json`; bảng kết quả dạng văn bản ở `docs/06_ket_qua_thuc_nghiem.md`.
