@@ -1,0 +1,39 @@
+Capturing on 'Adapter for loopback traffic capture'
+File: E:\DDisk\AnToanThongTin\GK\data\raw\lab\_session.pcapng
+Packets captured: 5633
+Packets received/dropped on interface 'Adapter for loopback traffic capture': 5633/0 (pcap:0/dumpcap:0/flushed:0/ps_ifdrop:0) (100.0%)
+33 job, 296 phiên
+  chromium_hs_120                 8.7s  lib=
+  chromium_hs_124                12.0s  lib=
+  chromium_hs_131                11.8s  lib=
+  chromium_hs_138                11.8s  lib=
+  chromium_hs_145                 9.2s  lib=
+  chromium_hs_153                 9.2s  lib=
+  chromium_chrome_153            10.7s  lib=
+  chromium_edge_153               4.8s  lib=
+  python_urllib_3.8.10            3.6s  lib=OpenSSL 1.1.1k  25 Mar 2021 | PY=3.8.10
+  python_urllib_3.9.13            3.7s  lib=OpenSSL 1.1.1n  15 Mar 2022 | PY=3.9.13
+  python_urllib_3.10.11           3.6s  lib=OpenSSL 1.1.1t  7 Feb 2023 | PY=3.10.11
+  python_urllib_3.11              3.9s  lib=OpenSSL 3.0.13 30 Jan 2024 | PY=3.11.9
+  python_urllib_3.12              3.8s  lib=OpenSSL 3.0.15 3 Sep 2024 | PY=3.12.8
+  python_urllib_3.13              3.6s  lib=OpenSSL 3.0.15 3 Sep 2024 | PY=3.13.2
+  python_urllib_3.14              3.4s  lib=OpenSSL 3.0.19 27 Jan 2026 | PY=3.14.4
+  python_requests_3.14            5.7s  lib=OpenSSL 3.0.19 27 Jan 2026 | PY=3.14.4
+  node_https_16                   6.1s  lib=OpenSSL 1.1.1v+quic | NODE=v16.20.2
+  node_https_18                   6.2s  lib=OpenSSL 3.0.16 | NODE=v18.20.8
+  node_https_20                   5.8s  lib=OpenSSL 3.0.19 | NODE=v20.20.2
+  node_https_22                   5.5s  lib=OpenSSL 3.5.8 | NODE=v22.23.3
+  node_https_24                   3.1s  lib=OpenSSL 3.5.5 | NODE=v24.14.1
+  schannel_curl_mingw             2.4s  lib=
+  schannel_curl_windows           2.2s  lib=
+  schannel_powershell_5.1         4.8s  lib=
+  schannel_pwsh_7                 6.3s  lib=
+  opensslcli_default             12.0s  lib=
+  anom_scanner_openssl           11.9s  lib=
+  anom_legacy_tls10               3.8s  lib=
+  anom_python_custom              2.8s  lib=OpenSSL 3.0.19 27 Jan 2026 | PY=3.14.4
+  anom_node_custom                2.8s  lib=OpenSSL 3.5.5 | NODE=v24.14.1
+  anom_raw_minimal                2.7s  lib=handcrafted-minimal | seed=0
+  anom_raw_legacy                 2.6s  lib=handcrafted-legacy | seed=0
+  anom_raw_randomized             2.7s  lib=handcrafted-randomized | seed=1000; handcrafted-randomized |
+Xong: E:\DDisk\AnToanThongTin\GK\data\raw\lab

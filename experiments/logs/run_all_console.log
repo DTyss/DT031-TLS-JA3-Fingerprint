@@ -1,0 +1,7 @@
+[OK] -m ja3lab.extract --dataset zeek --root data/raw/zeek/testing/btest/Traces --out  (17.6s)
+[OK] -m ja3lab.extract --dataset ja4 --root data/raw/ja4/pcap --out data/processed/ja  (1.0s)
+[OK] -m ja3lab.extract --dataset lab --root data/raw/lab --out data/processed/lab_cli  (0.8s)
+[OK] scripts/build_manifest.py --check  (1.0s)
+[OK] scripts/build_dataset.py  (1.6s)
+[LỖI] scripts/crosscheck_references.py  (226.8s)
+Dừng. Xem log: E:\DDisk\AnToanThongTin\GK\experiments\logs\run_all_20260924_195704.log

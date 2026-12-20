@@ -1,0 +1,35 @@
+dataset,pcap_glob,ja4_regex,family,app,version,stack,role,source,confidence,evidence
+zeek,tls/chrome-34-google.pcap,,chromium,chrome,34,NSS/BoringSSL,benign,filename,high,tên trace ghi Chrome 34
+zeek,tls/tls13draft16-chrome55.0.2879.0-canary*.pcap,,chromium,chrome,55,BoringSSL,benign,filename,high,tên trace ghi Chrome 55 canary
+zeek,tls/chrome-63.0.3211.0-canary-tls_experiment.pcap,,chromium,chrome,63,BoringSSL,benign,filename,high,tên trace ghi Chrome 63 canary
+zeek,tls/tls13draft23-chrome67.0.3368.0-canary.pcap,,chromium,chrome,67,BoringSSL,benign,filename,high,tên trace ghi Chrome 67 canary
+zeek,tls/chrome-1250-tls-x25519-kyber.pcap,,chromium,chrome,125,BoringSSL,benign,filename+ja4db,high,tên trace + JA4 khớp 'Chromium Browser' trong ja4plus-mapping
+zeek,tls/tls13-ech.pcap,,chromium,chrome,~118,BoringSSL,benign,ja4db,high,JA4 khớp 'Chromium Browser' (ECH) trong ja4plus-mapping
+zeek,tls/signed_certificate_timestamp*.pcap,t00d,chromium,chrome,~60,BoringSSL,benign,inference,medium,GREASE + TLS1.3 draft năm 2017; JA3 trùng Chrome 63 canary
+zeek,tls/tls13draft16-ff52.a01*.pcap,,firefox,firefox,52,NSS,benign,filename,high,tên trace ghi Firefox 52 alpha (gồm cả ClientHello fallback)
+zeek,tls/client-certificate.pcap,,firefox,firefox,~110,NSS,benign,ja4db-partial,medium,phần b JA4 (5b57614c22b0) trùng Mozilla Firefox trong ja4plus-mapping
+zeek,tls/tls-1.2-stream-keylog.pcap,,firefox,firefox,~98,NSS,benign,ja4db-partial,medium,phần b JA4 trùng Mozilla Firefox; cùng JA3 với client-certificate.pcap
+zeek,http/connect-with-header.pcap,,firefox,firefox,~41,NSS,benign,inference,low,11 cipher + h2 năm 2015; cùng JA3 với tls-early-alert.pcap
+zeek,tls/tls-early-alert.pcap,,firefox,firefox,~41,NSS,benign,inference,low,cùng JA3 với connect-with-header.pcap
+zeek,tls/openjdk-25.0.2-zeek.org.pcap,,java,openjdk,25.0.2,JSSE,benign,filename,high,tên trace + tệp .java đi kèm
+zeek,tls/tls13_wolfssl.pcap,,wolfssl,wolfssl-example,,wolfSSL,benign,filename,high,tên trace ghi wolfSSL
+zeek,globus-url-copy*.pcap,,globus,globus-url-copy,,OpenSSL(GSI),benign,filename,high,tên trace ghi globus-url-copy
+zeek,tls/heartbleed*.pcap,,attack-heartbleed,heartbleed-exploit,,custom,anomalous,filename,high,trace ghi lại tấn công Heartbleed (CVE-2014-0160) từ phía client
+zeek,rdp/rdp-*.pcap,,schannel,mstsc,,Schannel,benign,filename+protocol,medium,RDP client Windows dùng Schannel
+zeek,postgresql/psql-*.pcap,,openssl-app,psql,,OpenSSL,benign,filename,medium,client psql (libpq/OpenSSL)
+zeek,mysql/*.pcap,,openssl-app,mysql-client,,OpenSSL,benign,filename,medium,client MySQL
+zeek,ftp/ftp-auth-tls.pcap,,openssl-app,ftp-client,,OpenSSL,benign,filename,low,FTP AUTH TLS; JA4 trùng ldap-starttls (OpenSSL 3.x)
+zeek,ldap/ldap-starttls.pcap,,openssl-app,ldap-client,,OpenSSL,benign,filename,low,LDAP StartTLS; JA4 trùng ftp-auth-tls
+zeek,tls/*-starttls.pcap,t12i9105,openssl-cli,s_client,1.0.2,OpenSSL,benign,inference,medium,91 cipher mặc định OpenSSL 1.0.2 s_client -starttls
+zeek,tls/CVE-2015-3194.pcap,,openssl-cli,s_client,1.0.2,OpenSSL,unknown,inference,medium,JA3 trùng s_client 1.0.2; client là nạn nhân (cert độc) nên không gán vai trò tấn công
+zeek,tls/*-starttls.pcap,t12i8006,openssl-cli,s_client,1.0.1,OpenSSL,benign,inference,medium,80 cipher mặc định OpenSSL 1.0.1
+zeek,tls/tls1.2*.pcap,,openssl-cli,s_client,1.0.1,OpenSSL,benign,inference,medium,cùng cipher-hash 15c493246000 với OpenSSL 1.0.1
+zeek,tls/google-duplicate.pcap,,openssl-cli,s_client,1.0.1,OpenSSL,benign,inference,medium,cùng JA3 với tls1.2.pcap
+zeek,tls/tls-expired-cert.pcap,,openssl-cli,s_client,1.0.1,OpenSSL,benign,inference,medium,cùng JA3 với tls1.2.pcap
+zeek,smtp.pcap,,apple,securetransport,,SecureTransport,benign,inference,low,SNI *.icloud.com
+zeek,tls/tls-fragmented-handshake.pcap.gz,,apple,securetransport,,SecureTransport,benign,inference,low,JA4 trùng smtp.pcap (icloud)
+ja4,tls12.pcap,,firefox,firefox,~120,NSS,benign,sni+ja4db-partial,high,SNI contile.services.mozilla.com + cipher-hash Firefox
+ja4,*,t12d190800_d83cc789557e_7af1ed941c26,schannel,wininet,,Schannel,benign,ja4db,high,JA4 khớp WinINET Windows 10/11 trong ja4plus-mapping
+ja4,*,t12d1909h2_d83cc789557e,schannel,winhttp-app,,Schannel,benign,inference,medium,cùng cipher-hash Schannel với WinINET
+ja4,badcurveball.pcap,,chromium,chrome,~79,BoringSSL,benign,inference,medium,cipher-hash 46e7e9700bed trùng Chrome 63/67 (Zeek)
+ja4,*,t13[di]15\d\d.._8daaf6152771_,chromium,chromium-browser,,BoringSSL,benign,ja4db-partial,medium,cipher-hash 8daaf6152771 của Chromium + GREASE

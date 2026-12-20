@@ -1,0 +1,2736 @@
+{
+ "quality": {
+  "zeek": {
+   "files": 809,
+   "packets": 299163,
+   "tcp_streams": 3199,
+   "files_with_clienthello": 74,
+   "clienthellos_raw": 98,
+   "duplicates_removed": 4,
+   "clienthellos": 94,
+   "parse_errors": 1,
+   "sslv2_hellos": 2,
+   "unique_ja3": 62,
+   "unique_ja3n": 60,
+   "unique_ja4": 62,
+   "with_grease_pct": 11.7,
+   "with_sni_pct": 39.4,
+   "multi_segment_pct": 0.0,
+   "tls_version_dist": {
+    "12": 45,
+    "13": 20,
+    "10": 14,
+    "00": 13,
+    "11": 2
+   },
+   "role_dist": {
+    "benign": 46,
+    "unknown": 43,
+    "anomalous": 5
+   },
+   "confidence_dist": {
+    "none": 42,
+    "medium": 24,
+    "high": 22,
+    "low": 6
+   },
+   "year_min": 2007,
+   "year_max": 2026
+  },
+  "ja4": {
+   "files": 39,
+   "packets": 9099,
+   "tcp_streams": 479,
+   "files_with_clienthello": 15,
+   "clienthellos_raw": 162,
+   "duplicates_removed": 66,
+   "clienthellos": 96,
+   "parse_errors": 0,
+   "sslv2_hellos": 0,
+   "unique_ja3": 90,
+   "unique_ja3n": 14,
+   "unique_ja4": 15,
+   "with_grease_pct": 86.5,
+   "with_sni_pct": 99.0,
+   "multi_segment_pct": 1.0,
+   "tls_version_dist": {
+    "13": 85,
+    "12": 7,
+    "10": 4
+   },
+   "role_dist": {
+    "benign": 89,
+    "unknown": 7
+   },
+   "confidence_dist": {
+    "medium": 85,
+    "none": 7,
+    "high": 4
+   },
+   "year_min": 2013,
+   "year_max": 2026
+  },
+  "lab": {
+   "files": 33,
+   "packets": 5552,
+   "tcp_streams": 654,
+   "files_with_clienthello": 33,
+   "clienthellos_raw": 326,
+   "duplicates_removed": 0,
+   "clienthellos": 326,
+   "parse_errors": 0,
+   "sslv2_hellos": 0,
+   "unique_ja3": 142,
+   "unique_ja3n": 32,
+   "unique_ja4": 23,
+   "with_grease_pct": 36.2,
+   "with_sni_pct": 95.1,
+   "multi_segment_pct": 0.0,
+   "tls_version_dist": {
+    "13": 278,
+    "12": 32,
+    "10": 16
+   },
+   "role_dist": {
+    "benign": 270,
+    "anomalous": 56
+   },
+   "confidence_dist": {
+    "exact": 326
+   },
+   "year_min": 2026,
+   "year_max": 2026,
+   "imbalance_benign_to_anomalous": 4.82
+  },
+  "all": {
+   "clienthellos": 516,
+   "unique_ja3": 293,
+   "unique_ja4": 95,
+   "labelled_known_role": 466
+  }
+ },
+ "crosscheck": [
+  [
+   "Zeek traces",
+   "97",
+   "92/92",
+   "92/92",
+   "90/90",
+   "96/97",
+   "97/97"
+  ],
+  [
+   "FoxIO JA4",
+   "152",
+   "152/152",
+   "150/152",
+   "148/148",
+   "30/30",
+   "30/30"
+  ],
+  [
+   "LAB",
+   "326",
+   "326/326",
+   "268/326",
+   "0/0",
+   "326/326",
+   "326/326"
+  ]
+ ],
+ "coverage": [
+  [
+   "Zeek traces (809 tệp)",
+   "97",
+   "93",
+   "90",
+   "103",
+   "23"
+  ],
+  [
+   "FoxIO JA4 (39 tệp)",
+   "152",
+   "152",
+   "148",
+   "30",
+   "51"
+  ]
+ ],
+ "crosscheck_raw": {
+  "tshark": "TShark (Wireshark) 4.6.8 (v4.6.8-0-ge677bf052328).",
+  "datasets": {
+   "zeek": {
+    "files": 809,
+    "ours_streams_with_clienthello": 97,
+    "tshark_tcp_streams_with_clienthello": 93,
+    "tshark_udp_quic_clienthellos_out_of_scope": 23,
+    "pyja3_streams_with_clienthello": 90,
+    "pyja3_files_aborted": 0,
+    "matched_ours_tshark": 92,
+    "only_ours_vs_tshark": 5,
+    "only_tshark": 1,
+    "ja3_agree_tshark": 92,
+    "ja4_agree_tshark": 92,
+    "matched_ours_pyja3": 90,
+    "ja3_agree_pyja3": 90,
+    "only_ours_vs_pyja3": 7,
+    "only_pyja3": 0,
+    "seconds_tshark": 203.69,
+    "seconds_pyja3": 3.71
+   },
+   "ja4": {
+    "files": 39,
+    "ours_streams_with_clienthello": 152,
+    "tshark_tcp_streams_with_clienthello": 152,
+    "tshark_udp_quic_clienthellos_out_of_scope": 51,
+    "pyja3_streams_with_clienthello": 148,
+    "pyja3_files_aborted": 0,
+    "matched_ours_tshark": 152,
+    "only_ours_vs_tshark": 0,
+    "only_tshark": 0,
+    "ja3_agree_tshark": 152,
+    "ja4_agree_tshark": 150,
+    "matched_ours_pyja3": 148,
+    "ja3_agree_pyja3": 148,
+    "only_ours_vs_pyja3": 4,
+    "only_pyja3": 0,
+    "seconds_tshark": 9.75,
+    "seconds_pyja3": 0.14
+   },
+   "lab": {
+    "files": 33,
+    "ours_streams_with_clienthello": 326,
+    "tshark_tcp_streams_with_clienthello": 326,
+    "tshark_udp_quic_clienthellos_out_of_scope": 0,
+    "pyja3_streams_with_clienthello": 0,
+    "pyja3_files_aborted": 0,
+    "matched_ours_tshark": 326,
+    "only_ours_vs_tshark": 0,
+    "only_tshark": 0,
+    "ja3_agree_tshark": 326,
+    "ja4_agree_tshark": 268,
+    "matched_ours_pyja3": 0,
+    "ja3_agree_pyja3": 0,
+    "only_ours_vs_pyja3": 326,
+    "only_pyja3": 0,
+    "seconds_tshark": 8.26,
+    "seconds_pyja3": 0.04
+   }
+  }
+ },
+ "zeek_raw": {
+  "zeek": {
+   "image_id": "sha256:f661517074a37a58b132c1b533f65b898d1ca292f0a716a5271781e20f30387d",
+   "seconds_wall_docker": null,
+   "zeek_ssl_rows": 134,
+   "zeek_rows_with_ja3": 132,
+   "zeek_tcp_rows_with_ja3": 103,
+   "zeek_udp_rows_with_ja3_out_of_scope": 29,
+   "ours_streams": 97,
+   "matched": 97,
+   "only_ours": 0,
+   "only_zeek": 6,
+   "ja3_agree": 96,
+   "ja4_agree": 97,
+   "ja3s_agree_where_both": 87,
+   "seconds_wall_estimated_from_log_mtime": 1869
+  },
+  "ja4": {
+   "image_id": "sha256:f661517074a37a58b132c1b533f65b898d1ca292f0a716a5271781e20f30387d",
+   "seconds_wall_docker": null,
+   "zeek_ssl_rows": 82,
+   "zeek_rows_with_ja3": 82,
+   "zeek_tcp_rows_with_ja3": 30,
+   "zeek_udp_rows_with_ja3_out_of_scope": 52,
+   "ours_streams": 152,
+   "matched": 30,
+   "only_ours": 122,
+   "only_zeek": 0,
+   "ja3_agree": 30,
+   "ja4_agree": 30,
+   "ja3s_agree_where_both": 30,
+   "seconds_wall_estimated_from_log_mtime": 67
+  },
+  "lab": {
+   "image_id": "sha256:f661517074a37a58b132c1b533f65b898d1ca292f0a716a5271781e20f30387d",
+   "seconds_wall_docker": 99.99,
+   "zeek_ssl_rows": 326,
+   "zeek_rows_with_ja3": 326,
+   "zeek_tcp_rows_with_ja3": 326,
+   "zeek_udp_rows_with_ja3_out_of_scope": 0,
+   "ours_streams": 326,
+   "matched": 326,
+   "only_ours": 0,
+   "only_zeek": 0,
+   "ja3_agree": 326,
+   "ja4_agree": 326,
+   "ja3s_agree_where_both": 286
+  },
+  "note": "zeek/ja4: lần chạy đầu chưa đo thời gian; ước lượng = chênh lệch mtime thư mục log đầu/cuối. Chỉ so khớp dòng ssl.log có proto=tcp (QUIC/DTLS ngoài phạm vi). Lệch JA3 ở DS-Z: tls/hrr.pcap – gói zkg ja3 cộng dồn extension của 2 ClientHello trong cùng kết nối. LAB: pcap tách lại với snaplen 262144 (bản đầu dùng snaplen 1500 khiến Zeek coi gói loopback lớn là bị cắt)."
+ },
+ "bench": [
+  [
+   "ja4",
+   "ja3lab",
+   "3",
+   "0,82 ± 0,03",
+   "11.059",
+   "196,9",
+   "0,8",
+   "162"
+  ],
+  [
+   "ja4",
+   "pyja3",
+   "3",
+   "0,62 ± 0,04",
+   "14.780",
+   "240,4",
+   "0,3",
+   "148"
+  ],
+  [
+   "lab",
+   "ja3lab",
+   "3",
+   "0,56 ± 0,04",
+   "9.957",
+   "584,7",
+   "1,1",
+   "326"
+  ],
+  [
+   "lab",
+   "pyja3",
+   "3",
+   "0,18 ± 0,00",
+   "30.397",
+   "0,0",
+   "0,2",
+   "0"
+  ],
+  [
+   "zeek",
+   "ja3lab",
+   "3",
+   "21,28 ± 0,27",
+   "14.060",
+   "4,6",
+   "3,4",
+   "98"
+  ],
+  [
+   "zeek",
+   "pyja3",
+   "3",
+   "16,06 ± 0,10",
+   "18.627",
+   "5,7",
+   "1,5",
+   "91"
+  ]
+ ],
+ "bench_hw": {
+  "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "cores": "20",
+  "ram_gb": "15.7",
+  "python": "3.14.4",
+  "os": "Windows-11-10.0.26200-SP0"
+ },
+ "steps": [
+  [
+   "chromium",
+   "hs 120.0.6099.109 → hs 124.0.6367.207",
+   "đổi",
+   "đổi",
+   "giữ",
+   "0,037",
+   "+groups[X25519Kyber768Draft00]"
+  ],
+  [
+   "chromium",
+   "hs 124.0.6367.207 → hs 131.0.6778.264",
+   "đổi",
+   "đổi",
+   "giữ",
+   "0,060",
+   "+groups[X25519MLKEM768]; -groups[X25519Kyber768Draft00]"
+  ],
+  [
+   "chromium",
+   "hs 131.0.6778.264 → hs 138.0.7204.183",
+   "đổi",
+   "đổi",
+   "đổi",
+   "0,035",
+   "+extensions[application_settings]; -extensions[application_settings(old)]"
+  ],
+  [
+   "chromium",
+   "hs 138.0.7204.183 → hs 145.0.7632.117",
+   "đổi",
+   "giữ",
+   "giữ",
+   "0,000",
+   "(chỉ khác thứ tự)"
+  ],
+  [
+   "chromium",
+   "hs 145.0.7632.117 → hs 153.0.8010.52",
+   "đổi",
+   "giữ",
+   "đổi",
+   "0,041",
+   "+sig_algs[mldsa44, mldsa65, mldsa87]"
+  ],
+  [
+   "chromium-apps@153",
+   "hs 153.0.8010.52 → chrome 153.0.8010.53",
+   "đổi",
+   "đổi",
+   "đổi",
+   "0,018",
+   "+extensions[0xca34]"
+  ],
+  [
+   "chromium-apps@153",
+   "chrome 153.0.8010.53 → msedge 153.0.4234.48",
+   "đổi",
+   "đổi",
+   "đổi",
+   "0,018",
+   "-extensions[0xca34]"
+  ],
+  [
+   "python",
+   "urllib 3.8.10 → urllib 3.9.13",
+   "giữ",
+   "giữ",
+   "giữ",
+   "0,000",
+   "(chỉ khác thứ tự)"
+  ],
+  [
+   "python",
+   "urllib 3.9.13 → urllib 3.10.11",
+   "đổi",
+   "đổi",
+   "đổi",
+   "0,193",
+   "-ciphers[0x002f, 0x0033, 0x0035, 0x0039, 0x003c, 0x003d, 0x009c, 0x009d, 0xc009, 0xc00a, 0xc013, 0xc014, 0xccaa]; +extensions[alpn]; -sig_algs[rsa_pkcs1_sha1, dsa_sha1, ecdsa_sha1]; -versions[TLS1.0, TLS1.1]"
+  ],
+  [
+   "python",
+   "urllib 3.10.11 → urllib 3.11",
+   "đổi",
+   "đổi",
+   "giữ",
+   "0,075",
+   "+groups[ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192]"
+  ],
+  [
+   "python",
+   "urllib 3.11 → urllib 3.12",
+   "giữ",
+   "giữ",
+   "giữ",
+   "0,000",
+   "(chỉ khác thứ tự)"
+  ],
+  [
+   "python",
+   "urllib 3.12 → urllib 3.13",
+   "giữ",
+   "giữ",
+   "giữ",
+   "0,000",
+   "(chỉ khác thứ tự)"
+  ],
+  [
+   "python",
+   "urllib 3.13 → urllib 3.14",
+   "giữ",
+   "giữ",
+   "giữ",
+   "0,000",
+   "(chỉ khác thứ tự)"
+  ],
+  [
+   "python-apps@3.14",
+   "urllib 3.14 → requests 3.14",
+   "đổi",
+   "đổi",
+   "đổi",
+   "0,023",
+   "-extensions[session_ticket]"
+  ],
+  [
+   "node",
+   "https 16.20.2 → https 18.20.8",
+   "đổi",
+   "đổi",
+   "đổi",
+   "0,095",
+   "+groups[ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192]; -sig_algs[rsa_pkcs1_sha1, dsa_sha1, ecdsa_sha1]"
+  ],
+  [
+   "node",
+   "https 18.20.8 → https 20.20.2",
+   "giữ",
+   "giữ",
+   "giữ",
+   "0,000",
+   "(chỉ khác thứ tự)"
+  ],
+  [
+   "node",
+   "https 20.20.2 → https 22.23.3",
+   "đổi",
+   "đổi",
+   "đổi",
+   "0,152",
+   "-ciphers[0x00ff, 0xc0a0, 0xc0a1, 0xc0a2, 0xc0a3, 0xc0ae, 0xc0af]; +extensions[renegotiation_info]; +groups[X25519MLKEM768]; -groups[ffdhe4096, ffdhe6144, ffdhe8192]; +sig_algs[ecdsa_brainpoolP256r1tls13_sha256, ecdsa_brainpoolP384r1tls13_sha384, ecdsa_brainpoolP512r1tls13_sha512, mldsa44, mldsa65, mldsa87]"
+  ],
+  [
+   "node",
+   "https 22.23.3 → https 24",
+   "giữ",
+   "giữ",
+   "giữ",
+   "0,000",
+   "(chỉ khác thứ tự)"
+  ],
+  [
+   "schannel-apps",
+   "curl_mingw 8.11.0 → curl_windows 8.21.0",
+   "đổi",
+   "đổi",
+   "đổi",
+   "0,050",
+   "+extensions[alpn]; -versions[TLS1.0, TLS1.1]"
+  ],
+  [
+   "schannel-apps",
+   "curl_windows 8.21.0 → powershell 5.1",
+   "đổi",
+   "đổi",
+   "đổi",
+   "0,050",
+   "-extensions[alpn]; +versions[TLS1.0, TLS1.1]"
+  ],
+  [
+   "schannel-apps",
+   "powershell 5.1 → pwsh 7.6",
+   "giữ",
+   "giữ",
+   "giữ",
+   "0,000",
+   "(chỉ khác thứ tự)"
+  ]
+ ],
+ "e1": {
+  "lab_chromium_sessions_unique_ja3_share": 1.0,
+  "lab_chromium_unique_ja4_per_job_mean": 1.38,
+  "nonchromium_benign_unique_ja3_per_job_mean": 1.0,
+  "version_step_change_rate": {
+   "ja3_changed": 0.6,
+   "ja3n_changed": 0.467,
+   "ja4_changed": 0.333,
+   "ja4_ab_changed": 0.133,
+   "profile_changed": 0.533
+  },
+  "chrome_timeline_versions": [
+   "34",
+   "55",
+   "~60",
+   "63",
+   "67",
+   "~79",
+   "~118",
+   "120.0.6099.109",
+   "124.0.6367.207",
+   "125",
+   "131.0.6778.264",
+   "138.0.7204.183",
+   "145.0.7632.117",
+   "153.0.8010.52"
+  ]
+ },
+ "timeline": [
+  [
+   "Chrome 34",
+   "zeek 2014",
+   "t12d2011s3_8dd61975155f_06a4338d0495",
+   "20",
+   "11",
+   "–",
+   ""
+  ],
+  [
+   "Chrome 55",
+   "zeek 2016",
+   "t00i1714h2_67e6df579eba_1c40c51c0bfd",
+   "17",
+   "14",
+   "0,480",
+   "+ciphers[0x009d, 0xc02c, 0xc030, 0xcca8, 0xcca9]; -ciphers[0x0004, 0x0005, 0x0032, 0x0033, 0x0039, 0x009e, 0xc007, 0xc011]; +extensions[padding, extended_master_secret, token_binding, key_share(draft), supported_versions]; -extensions[server_name, next_protocol_negotiation]; +groups[x25519]; -groups[secp521r1]; +sig_algs[rsa_pkcs1_sha512, ecdsa_secp521r1_sha512, rsa_pss_rsae_sha256, rsa_pss_rsae_sha384, rsa_pss_rsae_sha512]; -sig_algs[dsa_sha1, dsa_sha256]; +versions[TLS1.0, TLS1.1, TLS1.3-draft14]"
+  ],
+  [
+   "Chrome ~60",
+   "zeek 2017",
+   "t00d1616h2_46e7e9700bed_8cbc9340e09a",
+   "16",
+   "16",
+   "0,190",
+   "+ciphers[0x1301, 0x1302, 0x1303]; -ciphers[0xc009, 0xc00a, 0xcc13, 0xcc14]; +extensions[server_name, psk_key_exchange_modes]; -sig_algs[ecdsa_sha1, ecdsa_secp521r1_sha512]; +versions[TLS1.3-draft18]; -versions[TLS1.3-draft14]"
+  ],
+  [
+   "Chrome 63",
+   "zeek 2017",
+   "t00d1616h2_46e7e9700bed_8cbc9340e09a",
+   "16",
+   "16",
+   "0,020",
+   "+versions[TLS1.3-experiment(0x7e01)]; -versions[TLS1.3-draft18]"
+  ],
+  [
+   "Chrome 67",
+   "zeek 2018",
+   "t00d1616h2_46e7e9700bed_420f9a5d0665",
+   "16",
+   "16",
+   "0,055",
+   "+extensions[key_share]; -extensions[key_share(draft)]; +versions[TLS1.3-draft23]; -versions[TLS1.3-experiment(0x7e01)]"
+  ],
+  [
+   "Chrome ~79",
+   "ja4 2020",
+   "t13d1615h2_46e7e9700bed_45f260be83e2",
+   "16",
+   "15",
+   "0,073",
+   "+extensions[compress_certificate]; -extensions[token_binding, channel_id]; +versions[TLS1.3]; -versions[TLS1.3-draft23]"
+  ],
+  [
+   "Chrome ~118",
+   "zeek 2023",
+   "t13d1517h2_8daaf6152771_b1ff8ab2d16f",
+   "15",
+   "17",
+   "0,096",
+   "-ciphers[0x000a]; +extensions[application_settings(old), encrypted_client_hello]; -sig_algs[rsa_pkcs1_sha1]; -versions[TLS1.0, TLS1.1]"
+  ],
+  [
+   "Chrome 120",
+   "LAB",
+   "t13d1516h2_8daaf6152771_02713d6af862",
+   "15",
+   "16",
+   "0,018",
+   "-extensions[padding]"
+  ],
+  [
+   "Chrome 124",
+   "LAB",
+   "t13d1516h2_8daaf6152771_02713d6af862",
+   "15",
+   "16",
+   "0,037",
+   "+groups[X25519Kyber768Draft00]"
+  ],
+  [
+   "Chrome 125",
+   "zeek 2024",
+   "t13d1516h2_8daaf6152771_02713d6af862",
+   "15",
+   "16",
+   "0,000",
+   "(chỉ khác thứ tự)"
+  ],
+  [
+   "Chrome 131",
+   "LAB",
+   "t13d1516h2_8daaf6152771_02713d6af862",
+   "15",
+   "16",
+   "0,060",
+   "+groups[X25519MLKEM768]; -groups[X25519Kyber768Draft00]"
+  ],
+  [
+   "Chrome 138",
+   "LAB",
+   "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "15",
+   "16",
+   "0,035",
+   "+extensions[application_settings]; -extensions[application_settings(old)]"
+  ],
+  [
+   "Chrome 145",
+   "LAB",
+   "t13d1516h2_8daaf6152771_d8a2da3f94cd",
+   "15",
+   "16",
+   "0,000",
+   "(chỉ khác thứ tự)"
+  ],
+  [
+   "Chrome 153",
+   "LAB",
+   "t13d1516h2_8daaf6152771_806a8c22fdea",
+   "15",
+   "16",
+   "0,041",
+   "+sig_algs[mldsa44, mldsa65, mldsa87]"
+  ]
+ ],
+ "sess": [
+  [
+   "anom_legacy_tls10",
+   "anomalous",
+   "8",
+   "1",
+   "1",
+   "1",
+   ""
+  ],
+  [
+   "anom_node_custom",
+   "anomalous",
+   "8",
+   "1",
+   "1",
+   "1",
+   "OpenSSL 3.5.5 | NODE=v24.14.1"
+  ],
+  [
+   "anom_python_custom",
+   "anomalous",
+   "8",
+   "1",
+   "1",
+   "1",
+   "OpenSSL 3.0.19 27 Jan 2026 | PY=3.14.4"
+  ],
+  [
+   "anom_raw_legacy",
+   "anomalous",
+   "8",
+   "1",
+   "1",
+   "1",
+   "handcrafted-legacy | seed=0"
+  ],
+  [
+   "anom_raw_minimal",
+   "anomalous",
+   "8",
+   "1",
+   "1",
+   "1",
+   "handcrafted-minimal | seed=0"
+  ],
+  [
+   "anom_raw_randomized",
+   "anomalous",
+   "8",
+   "8",
+   "8",
+   "1",
+   "handcrafted-randomized | seed=1000; handcrafted-randomized | seed=1001; handcrafted-randomized | seed=1002; handcrafted-randomized | seed=1003; handcrafted-randomized | seed=1004; handcrafted-randomized | seed=1005; handcrafted-randomized | seed=1006; handcrafted-randomized | seed=1007"
+  ],
+  [
+   "anom_scanner_openssl",
+   "anomalous",
+   "8",
+   "1",
+   "1",
+   "1",
+   ""
+  ],
+  [
+   "chromium_chrome_153",
+   "benign",
+   "26",
+   "26",
+   "2",
+   "2",
+   ""
+  ],
+  [
+   "chromium_edge_153",
+   "benign",
+   "20",
+   "20",
+   "2",
+   "2",
+   ""
+  ],
+  [
+   "chromium_hs_120",
+   "benign",
+   "12",
+   "12",
+   "2",
+   "2",
+   ""
+  ],
+  [
+   "chromium_hs_124",
+   "benign",
+   "12",
+   "12",
+   "1",
+   "1",
+   ""
+  ],
+  [
+   "chromium_hs_131",
+   "benign",
+   "12",
+   "12",
+   "1",
+   "1",
+   ""
+  ],
+  [
+   "chromium_hs_138",
+   "benign",
+   "12",
+   "12",
+   "1",
+   "1",
+   ""
+  ],
+  [
+   "chromium_hs_145",
+   "benign",
+   "12",
+   "12",
+   "1",
+   "1",
+   ""
+  ],
+  [
+   "chromium_hs_153",
+   "benign",
+   "12",
+   "12",
+   "1",
+   "1",
+   ""
+  ],
+  [
+   "node_https_16",
+   "benign",
+   "8",
+   "1",
+   "1",
+   "1",
+   "OpenSSL 1.1.1v+quic | NODE=v16.20.2"
+  ],
+  [
+   "node_https_18",
+   "benign",
+   "8",
+   "1",
+   "1",
+   "1",
+   "OpenSSL 3.0.16 | NODE=v18.20.8"
+  ],
+  [
+   "node_https_20",
+   "benign",
+   "8",
+   "1",
+   "1",
+   "1",
+   "OpenSSL 3.0.19 | NODE=v20.20.2"
+  ],
+  [
+   "node_https_22",
+   "benign",
+   "8",
+   "1",
+   "1",
+   "1",
+   "OpenSSL 3.5.8 | NODE=v22.23.3"
+  ],
+  [
+   "node_https_24",
+   "benign",
+   "8",
+   "1",
+   "1",
+   "1",
+   "OpenSSL 3.5.5 | NODE=v24.14.1"
+  ],
+  [
+   "opensslcli_default",
+   "benign",
+   "8",
+   "1",
+   "1",
+   "1",
+   ""
+  ],
+  [
+   "python_requests_3.14",
+   "benign",
+   "8",
+   "1",
+   "1",
+   "1",
+   "OpenSSL 3.0.19 27 Jan 2026 | PY=3.14.4"
+  ],
+  [
+   "python_urllib_3.10.11",
+   "benign",
+   "8",
+   "1",
+   "1",
+   "1",
+   "OpenSSL 1.1.1t  7 Feb 2023 | PY=3.10.11"
+  ],
+  [
+   "python_urllib_3.11",
+   "benign",
+   "8",
+   "1",
+   "1",
+   "1",
+   "OpenSSL 3.0.13 30 Jan 2024 | PY=3.11.9"
+  ],
+  [
+   "python_urllib_3.12",
+   "benign",
+   "8",
+   "1",
+   "1",
+   "1",
+   "OpenSSL 3.0.15 3 Sep 2024 | PY=3.12.8"
+  ],
+  [
+   "python_urllib_3.13",
+   "benign",
+   "8",
+   "1",
+   "1",
+   "1",
+   "OpenSSL 3.0.15 3 Sep 2024 | PY=3.13.2"
+  ],
+  [
+   "python_urllib_3.14",
+   "benign",
+   "8",
+   "1",
+   "1",
+   "1",
+   "OpenSSL 3.0.19 27 Jan 2026 | PY=3.14.4"
+  ],
+  [
+   "python_urllib_3.8.10",
+   "benign",
+   "8",
+   "1",
+   "1",
+   "1",
+   "OpenSSL 1.1.1k  25 Mar 2021 | PY=3.8.10"
+  ],
+  [
+   "python_urllib_3.9.13",
+   "benign",
+   "8",
+   "1",
+   "1",
+   "1",
+   "OpenSSL 1.1.1n  15 Mar 2022 | PY=3.9.13"
+  ],
+  [
+   "schannel_curl_mingw",
+   "benign",
+   "8",
+   "1",
+   "1",
+   "1",
+   ""
+  ],
+  [
+   "schannel_curl_windows",
+   "benign",
+   "8",
+   "1",
+   "1",
+   "1",
+   ""
+  ],
+  [
+   "schannel_powershell_5.1",
+   "benign",
+   "16",
+   "1",
+   "1",
+   "1",
+   ""
+  ],
+  [
+   "schannel_pwsh_7",
+   "benign",
+   "8",
+   "1",
+   "1",
+   "1",
+   ""
+  ]
+ ],
+ "lifetime": [
+  [
+   "chromium",
+   "ja3n",
+   "6",
+   "4",
+   "1,50"
+  ],
+  [
+   "chromium",
+   "ja4",
+   "6",
+   "3",
+   "2,00"
+  ],
+  [
+   "chromium",
+   "profile_key",
+   "6",
+   "5",
+   "1,20"
+  ],
+  [
+   "python",
+   "ja3n",
+   "7",
+   "3",
+   "2,33"
+  ],
+  [
+   "python",
+   "ja4",
+   "7",
+   "2",
+   "3,50"
+  ],
+  [
+   "python",
+   "profile_key",
+   "7",
+   "3",
+   "2,33"
+  ],
+  [
+   "node",
+   "ja3n",
+   "5",
+   "3",
+   "1,67"
+  ],
+  [
+   "node",
+   "ja4",
+   "5",
+   "3",
+   "1,67"
+  ],
+  [
+   "node",
+   "profile_key",
+   "5",
+   "3",
+   "1,67"
+  ]
+ ],
+ "cluster": {
+  "lab_family": [
+   [
+    "ja3",
+    "1,000",
+    "0,413",
+    "0,585",
+    "0,633",
+    "0,202",
+    "119,0"
+   ],
+   [
+    "ja3n",
+    "1,000",
+    "0,587",
+    "0,740",
+    "0,781",
+    "0,430",
+    "29,8"
+   ],
+   [
+    "ja4",
+    "1,000",
+    "0,555",
+    "0,714",
+    "0,796",
+    "0,408",
+    "22,8"
+   ],
+   [
+    "ja4_ab",
+    "1,000",
+    "0,756",
+    "0,861",
+    "0,869",
+    "0,680",
+    "18,0"
+   ],
+   [
+    "phân cấp τ=0.1",
+    "1,000",
+    "0,721",
+    "0,838",
+    "0,894",
+    "0,667",
+    "15,0"
+   ],
+   [
+    "phân cấp τ=0.15",
+    "0,976",
+    "0,905",
+    "0,940",
+    "0,929",
+    "0,885",
+    "13,0"
+   ],
+   [
+    "phân cấp τ=0.2",
+    "0,976",
+    "0,953",
+    "0,964",
+    "0,949",
+    "0,906",
+    "12,0"
+   ],
+   [
+    "phân cấp τ=0.25",
+    "0,953",
+    "0,953",
+    "0,953",
+    "0,936",
+    "0,900",
+    "11,0"
+   ],
+   [
+    "phân cấp τ=0.3",
+    "0,953",
+    "1,000",
+    "0,976",
+    "0,955",
+    "0,922",
+    "10,0"
+   ],
+   [
+    "phân cấp τ=0.4",
+    "0,689",
+    "1,000",
+    "0,816",
+    "0,775",
+    "0,592",
+    "7,0"
+   ]
+  ],
+  "lab_stack": [
+   [
+    "ja3",
+    "1,000",
+    "0,221",
+    "0,361",
+    "0,445",
+    "0,109",
+    "119,0"
+   ],
+   [
+    "ja3n",
+    "1,000",
+    "0,395",
+    "0,566",
+    "0,568",
+    "0,246",
+    "29,8"
+   ],
+   [
+    "ja4",
+    "1,000",
+    "0,343",
+    "0,510",
+    "0,580",
+    "0,232",
+    "22,8"
+   ],
+   [
+    "ja4_ab",
+    "1,000",
+    "0,520",
+    "0,684",
+    "0,645",
+    "0,417",
+    "18,0"
+   ],
+   [
+    "phân cấp τ=0.1",
+    "1,000",
+    "0,484",
+    "0,652",
+    "0,667",
+    "0,408",
+    "15,0"
+   ],
+   [
+    "phân cấp τ=0.15",
+    "0,976",
+    "0,669",
+    "0,794",
+    "0,685",
+    "0,584",
+    "13,0"
+   ],
+   [
+    "phân cấp τ=0.2",
+    "0,976",
+    "0,669",
+    "0,794",
+    "0,702",
+    "0,602",
+    "12,0"
+   ],
+   [
+    "phân cấp τ=0.25",
+    "0,976",
+    "0,669",
+    "0,794",
+    "0,713",
+    "0,608",
+    "11,0"
+   ],
+   [
+    "phân cấp τ=0.3",
+    "0,976",
+    "0,740",
+    "0,842",
+    "0,746",
+    "0,662",
+    "10,0"
+   ],
+   [
+    "phân cấp τ=0.4",
+    "0,854",
+    "0,858",
+    "0,856",
+    "0,673",
+    "0,594",
+    "7,0"
+   ]
+  ],
+  "public_family": [
+   [
+    "ja3",
+    "1,000",
+    "0,170",
+    "0,290",
+    "0,427",
+    "0,010",
+    "98,4"
+   ],
+   [
+    "ja3n",
+    "1,000",
+    "0,632",
+    "0,775",
+    "0,662",
+    "0,515",
+    "36,6"
+   ],
+   [
+    "ja4",
+    "1,000",
+    "0,592",
+    "0,743",
+    "0,639",
+    "0,467",
+    "39,6"
+   ],
+   [
+    "ja4_ab",
+    "1,000",
+    "0,641",
+    "0,781",
+    "0,677",
+    "0,550",
+    "34,6"
+   ],
+   [
+    "phân cấp τ=0.1",
+    "1,000",
+    "0,763",
+    "0,865",
+    "0,782",
+    "0,742",
+    "24,0"
+   ],
+   [
+    "phân cấp τ=0.15",
+    "1,000",
+    "0,778",
+    "0,875",
+    "0,797",
+    "0,760",
+    "22,0"
+   ],
+   [
+    "phân cấp τ=0.2",
+    "1,000",
+    "0,803",
+    "0,891",
+    "0,833",
+    "0,806",
+    "19,0"
+   ],
+   [
+    "phân cấp τ=0.25",
+    "1,000",
+    "0,854",
+    "0,921",
+    "0,863",
+    "0,817",
+    "16,0"
+   ],
+   [
+    "phân cấp τ=0.3",
+    "0,975",
+    "0,915",
+    "0,944",
+    "0,882",
+    "0,899",
+    "14,0"
+   ],
+   [
+    "phân cấp τ=0.4",
+    "0,907",
+    "0,941",
+    "0,923",
+    "0,812",
+    "0,805",
+    "10,0"
+   ]
+  ]
+ },
+ "mixed": [
+  [
+   "2",
+   "{'anom_raw_randomized': 8, 'chromium': 118}",
+   "126"
+  ],
+  [
+   "5",
+   "{'openssl-cli': 8, 'python': 16}",
+   "24"
+  ]
+ ],
+ "det": {
+  "S1_temporal": [
+   [
+    "JA3 mới",
+    "0,274 [0,256; 0,292]",
+    "1,000",
+    "0,430",
+    "0,669 [0,633; 0,709]",
+    "106,4",
+    "74,4",
+    "0,149",
+    "0,8"
+   ],
+   [
+    "JA3 hiếm (k=2)",
+    "0,274 [0,256; 0,292]",
+    "1,000",
+    "0,430",
+    "0,669 [0,633; 0,709]",
+    "106,4",
+    "74,4",
+    "0,149",
+    "0,4"
+   ],
+   [
+    "JA3N mới",
+    "0,300 [0,278; 0,322]",
+    "1,000",
+    "0,461",
+    "0,591 [0,555; 0,631]",
+    "97,4",
+    "16,2",
+    "0,674",
+    "0,3"
+   ],
+   [
+    "JA4 mới",
+    "0,300 [0,278; 0,322]",
+    "1,000",
+    "0,461",
+    "0,591 [0,555; 0,631]",
+    "97,4",
+    "12,8",
+    "0,551",
+    "0,3"
+   ],
+   [
+    "Blocklist SSLBL",
+    "n/a [n/a; n/a]",
+    "0,000",
+    "0,000",
+    "0,000 [0,000; 0,000]",
+    "0,0",
+    "0,0",
+    "n/a",
+    "0,3"
+   ],
+   [
+    "Tương đồng 2 tầng (đề xuất)",
+    "1,000 [1,000; 1,000]",
+    "0,710",
+    "0,820",
+    "0,000 [0,000; 0,000]",
+    "20,6",
+    "5,6",
+    "1,000",
+    "28,5"
+   ]
+  ],
+  "S2_random": [
+   [
+    "JA3 mới",
+    "0,321 [0,280; 0,350]",
+    "1,000",
+    "0,485",
+    "0,557 [0,484; 0,649]",
+    "91,8",
+    "59,8",
+    "0,185",
+    "0,7"
+   ],
+   [
+    "JA3 hiếm (k=2)",
+    "0,321 [0,280; 0,350]",
+    "1,000",
+    "0,485",
+    "0,557 [0,484; 0,649]",
+    "91,8",
+    "59,8",
+    "0,185",
+    "0,4"
+   ],
+   [
+    "JA3N mới",
+    "0,499 [0,393; 0,602]",
+    "1,000",
+    "0,656",
+    "0,295 [0,184; 0,432]",
+    "62,4",
+    "14,8",
+    "0,743",
+    "0,3"
+   ],
+   [
+    "JA4 mới",
+    "0,649 [0,475; 0,816]",
+    "1,000",
+    "0,768",
+    "0,183 [0,071; 0,325]",
+    "49,8",
+    "9,6",
+    "0,747",
+    "0,3"
+   ],
+   [
+    "Blocklist SSLBL",
+    "n/a [n/a; n/a]",
+    "0,000",
+    "0,000",
+    "0,000 [0,000; 0,000]",
+    "0,0",
+    "0,0",
+    "n/a",
+    "0,3"
+   ],
+   [
+    "Tương đồng 2 tầng (đề xuất)",
+    "0,957 [0,870; 1,000]",
+    "0,793",
+    "0,854",
+    "0,015 [0,000; 0,044]",
+    "24,6",
+    "6,2",
+    "0,975",
+    "31,4"
+   ]
+  ]
+ },
+ "det_n": {
+  "S1_temporal": {
+   "n_train": 62,
+   "n_val": 111,
+   "n_test": 144,
+   "n_anom": 29
+  },
+  "S2_random": {
+   "n_train": 81,
+   "n_val": 95,
+   "n_test": 141,
+   "n_anom": 29
+  }
+ },
+ "tau_star": [
+  {
+   "scenario": "S1_temporal",
+   "seed": 0,
+   "tau_star": 0.4059,
+   "val_f1": 1.0,
+   "n_train": 62,
+   "n_val": 105,
+   "n_val_anomalous": 18,
+   "val_anomalous_jobs": "anom_node_custom,anom_raw_legacy,anom_raw_minimal",
+   "n_test": 150,
+   "n_test_anomalous": 29
+  },
+  {
+   "scenario": "S1_temporal",
+   "seed": 1,
+   "tau_star": 0.2018,
+   "val_f1": 0.8,
+   "n_train": 62,
+   "n_val": 105,
+   "n_val_anomalous": 18,
+   "val_anomalous_jobs": "anom_legacy_tls10,anom_raw_randomized,anom_scanner_openssl",
+   "n_test": 150,
+   "n_test_anomalous": 29
+  },
+  {
+   "scenario": "S1_temporal",
+   "seed": 2,
+   "tau_star": 0.3512,
+   "val_f1": 1.0,
+   "n_train": 62,
+   "n_val": 119,
+   "n_val_anomalous": 18,
+   "val_anomalous_jobs": "anom_legacy_tls10,anom_raw_legacy,anom_raw_minimal",
+   "n_test": 136,
+   "n_test_anomalous": 29
+  },
+  {
+   "scenario": "S1_temporal",
+   "seed": 3,
+   "tau_star": 0.2018,
+   "val_f1": 1.0,
+   "n_train": 62,
+   "n_val": 105,
+   "n_val_anomalous": 18,
+   "val_anomalous_jobs": "anom_legacy_tls10,anom_python_custom,anom_scanner_openssl",
+   "n_test": 150,
+   "n_test_anomalous": 29
+  },
+  {
+   "scenario": "S1_temporal",
+   "seed": 4,
+   "tau_star": 0.2883,
+   "val_f1": 1.0,
+   "n_train": 62,
+   "n_val": 119,
+   "n_val_anomalous": 18,
+   "val_anomalous_jobs": "anom_node_custom,anom_python_custom,anom_raw_legacy",
+   "n_test": 136,
+   "n_test_anomalous": 29
+  },
+  {
+   "scenario": "S2_random",
+   "seed": 0,
+   "tau_star": 0.1731,
+   "val_f1": 1.0,
+   "n_train": 62,
+   "n_val": 105,
+   "n_val_anomalous": 18,
+   "val_anomalous_jobs": "anom_node_custom,anom_raw_minimal,anom_scanner_openssl",
+   "n_test": 150,
+   "n_test_anomalous": 29
+  },
+  {
+   "scenario": "S2_random",
+   "seed": 1,
+   "tau_star": 0.1508,
+   "val_f1": 1.0,
+   "n_train": 89,
+   "n_val": 82,
+   "n_val_anomalous": 18,
+   "val_anomalous_jobs": "anom_node_custom,anom_raw_legacy,anom_scanner_openssl",
+   "n_test": 146,
+   "n_test_anomalous": 29
+  },
+  {
+   "scenario": "S2_random",
+   "seed": 2,
+   "tau_star": 0.3028,
+   "val_f1": 1.0,
+   "n_train": 89,
+   "n_val": 90,
+   "n_val_anomalous": 18,
+   "val_anomalous_jobs": "anom_legacy_tls10,anom_raw_legacy,anom_raw_minimal",
+   "n_test": 138,
+   "n_test_anomalous": 29
+  },
+  {
+   "scenario": "S2_random",
+   "seed": 3,
+   "tau_star": 0.0562,
+   "val_f1": 1.0,
+   "n_train": 97,
+   "n_val": 82,
+   "n_val_anomalous": 18,
+   "val_anomalous_jobs": "anom_raw_legacy,anom_raw_randomized,anom_scanner_openssl",
+   "n_test": 138,
+   "n_test_anomalous": 29
+  },
+  {
+   "scenario": "S2_random",
+   "seed": 4,
+   "tau_star": 0.3426,
+   "val_f1": 1.0,
+   "n_train": 68,
+   "n_val": 114,
+   "n_val_anomalous": 18,
+   "val_anomalous_jobs": "anom_node_custom,anom_python_custom,anom_raw_legacy",
+   "n_test": 135,
+   "n_test_anomalous": 29
+  }
+ ],
+ "mcnemar": [
+  [
+   "S1_temporal",
+   "JA3 mới",
+   "77,4",
+   "8,4",
+   "5/5",
+   "7.03e-11"
+  ],
+  [
+   "S1_temporal",
+   "JA3N mới",
+   "68,4",
+   "8,4",
+   "5/5",
+   "8.06e-09"
+  ],
+  [
+   "S1_temporal",
+   "JA4 mới",
+   "68,4",
+   "8,4",
+   "5/5",
+   "8.06e-09"
+  ],
+  [
+   "S2_random",
+   "JA3 mới",
+   "61,2",
+   "6,0",
+   "5/5",
+   "2.79e-07"
+  ],
+  [
+   "S2_random",
+   "JA3N mới",
+   "31,8",
+   "6,0",
+   "3/5",
+   "2.15e-01"
+  ],
+  [
+   "S2_random",
+   "JA4 mới",
+   "19,2",
+   "6,0",
+   "3/5",
+   "5.03e-01"
+  ]
+ ],
+ "errors": [
+  [
+   "S1_temporal",
+   "FN",
+   "anom_raw_randomized",
+   "CHANGED",
+   "chromium",
+   "24",
+   "0,075"
+  ],
+  [
+   "S1_temporal",
+   "FN",
+   "anom_scanner_openssl",
+   "CHANGED",
+   "node",
+   "18",
+   "0,252"
+  ],
+  [
+   "S2_random",
+   "FN",
+   "anom_raw_randomized",
+   "CHANGED",
+   "chromium",
+   "24",
+   "0,094"
+  ],
+  [
+   "S2_random",
+   "FN",
+   "anom_scanner_openssl",
+   "CHANGED",
+   "node",
+   "6",
+   "0,252"
+  ],
+  [
+   "S2_random",
+   "FP",
+   "node_https_16",
+   "NOVEL",
+   "node",
+   "8",
+   "0,095"
+  ]
+ ],
+ "status_s1": [
+  [
+   "anomalous",
+   "anom_legacy_tls10",
+   "NOVEL",
+   "6",
+   "0,550",
+   "python"
+  ],
+  [
+   "anomalous",
+   "anom_python_custom",
+   "NOVEL",
+   "6",
+   "0,425",
+   "node"
+  ],
+  [
+   "anomalous",
+   "anom_raw_randomized",
+   "CHANGED",
+   "6",
+   "0,075",
+   "chromium"
+  ],
+  [
+   "anomalous",
+   "anom_scanner_openssl",
+   "CHANGED",
+   "6",
+   "0,252",
+   "node"
+  ],
+  [
+   "anomalous",
+   "heartbleed (Zeek)",
+   "NOVEL",
+   "5",
+   "0,717",
+   "python"
+  ],
+  [
+   "benign",
+   "chromium_chrome_153",
+   "CHANGED",
+   "26",
+   "0,093",
+   "chromium"
+  ],
+  [
+   "benign",
+   "chromium_edge_153",
+   "CHANGED",
+   "20",
+   "0,077",
+   "chromium"
+  ],
+  [
+   "benign",
+   "chromium_hs_120",
+   "KNOWN",
+   "3",
+   "0,000",
+   "chromium"
+  ],
+  [
+   "benign",
+   "chromium_hs_124",
+   "KNOWN",
+   "3",
+   "0,000",
+   "chromium"
+  ],
+  [
+   "benign",
+   "chromium_hs_131",
+   "KNOWN",
+   "3",
+   "0,000",
+   "chromium"
+  ],
+  [
+   "benign",
+   "chromium_hs_153",
+   "CHANGED",
+   "12",
+   "0,076",
+   "chromium"
+  ],
+  [
+   "benign",
+   "node_https_16",
+   "KNOWN",
+   "2",
+   "0,000",
+   "node"
+  ],
+  [
+   "benign",
+   "node_https_18",
+   "KNOWN",
+   "2",
+   "0,000",
+   "node"
+  ],
+  [
+   "benign",
+   "node_https_20",
+   "KNOWN",
+   "2",
+   "0,000",
+   "node"
+  ],
+  [
+   "benign",
+   "node_https_22",
+   "CHANGED",
+   "8",
+   "0,152",
+   "node"
+  ],
+  [
+   "benign",
+   "opensslcli_default",
+   "KNOWN",
+   "2",
+   "0,000",
+   "openssl-cli"
+  ],
+  [
+   "benign",
+   "python_urllib_3.10.11",
+   "KNOWN",
+   "2",
+   "0,000",
+   "python"
+  ],
+  [
+   "benign",
+   "python_urllib_3.11",
+   "KNOWN",
+   "2",
+   "0,000",
+   "python"
+  ],
+  [
+   "benign",
+   "python_urllib_3.13",
+   "KNOWN",
+   "8",
+   "0,000",
+   "python"
+  ],
+  [
+   "benign",
+   "python_urllib_3.14",
+   "KNOWN",
+   "8",
+   "0,000",
+   "python"
+  ],
+  [
+   "benign",
+   "python_urllib_3.8.10",
+   "KNOWN",
+   "2",
+   "0,000",
+   "python"
+  ],
+  [
+   "benign",
+   "python_urllib_3.9.13",
+   "KNOWN",
+   "2",
+   "0,000",
+   "python"
+  ],
+  [
+   "benign",
+   "schannel_curl_mingw",
+   "KNOWN",
+   "2",
+   "0,000",
+   "schannel"
+  ],
+  [
+   "benign",
+   "schannel_powershell_5.1",
+   "KNOWN",
+   "4",
+   "0,000",
+   "schannel"
+  ],
+  [
+   "benign",
+   "schannel_pwsh_7",
+   "KNOWN",
+   "8",
+   "0,000",
+   "schannel"
+  ]
+ ],
+ "status_s1_grouped": [
+  [
+   "anomalous",
+   "anom_legacy_tls10",
+   "NOVEL",
+   "6",
+   "0,550",
+   "python"
+  ],
+  [
+   "anomalous",
+   "anom_python_custom",
+   "NOVEL",
+   "6",
+   "0,425",
+   "node"
+  ],
+  [
+   "anomalous",
+   "anom_raw_randomized",
+   "CHANGED",
+   "6",
+   "0,075",
+   "chromium"
+  ],
+  [
+   "anomalous",
+   "anom_scanner_openssl",
+   "CHANGED",
+   "6",
+   "0,252",
+   "node"
+  ],
+  [
+   "anomalous",
+   "heartbleed (Zeek)",
+   "NOVEL",
+   "5",
+   "0,717",
+   "python,schannel"
+  ],
+  [
+   "benign",
+   "họ chromium",
+   "CHANGED",
+   "58",
+   "0,084",
+   "chromium"
+  ],
+  [
+   "benign",
+   "họ chromium",
+   "KNOWN",
+   "9",
+   "0,000",
+   "chromium"
+  ],
+  [
+   "benign",
+   "họ node",
+   "CHANGED",
+   "8",
+   "0,152",
+   "node"
+  ],
+  [
+   "benign",
+   "họ node",
+   "KNOWN",
+   "6",
+   "0,000",
+   "node"
+  ],
+  [
+   "benign",
+   "họ openssl-cli",
+   "KNOWN",
+   "2",
+   "0,000",
+   "openssl-cli"
+  ],
+  [
+   "benign",
+   "họ python",
+   "KNOWN",
+   "24",
+   "0,000",
+   "python"
+  ],
+  [
+   "benign",
+   "họ schannel",
+   "KNOWN",
+   "14",
+   "0,000",
+   "schannel"
+  ]
+ ],
+ "changed": {
+  "changed_events": 510,
+  "changed_benign_share": 0.8588,
+  "changed_attribution_accuracy": 0.8588,
+  "benign_new_version_events": 1139
+ },
+ "ablation": [
+  [
+   "S1_temporal",
+   "configured",
+   "1,000",
+   "0,710",
+   "0,820"
+  ],
+  [
+   "S1_temporal",
+   "uniform",
+   "1,000",
+   "0,628",
+   "0,745"
+  ],
+  [
+   "S1_temporal",
+   "drop_ciphers",
+   "1,000",
+   "0,669",
+   "0,774"
+  ],
+  [
+   "S1_temporal",
+   "drop_extensions",
+   "1,000",
+   "0,669",
+   "0,783"
+  ],
+  [
+   "S1_temporal",
+   "drop_groups",
+   "1,000",
+   "0,710",
+   "0,820"
+  ],
+  [
+   "S1_temporal",
+   "drop_sig_algs",
+   "0,942",
+   "0,710",
+   "0,786"
+  ],
+  [
+   "S1_temporal",
+   "drop_versions",
+   "1,000",
+   "0,710",
+   "0,820"
+  ],
+  [
+   "S1_temporal",
+   "drop_ec_point_formats",
+   "1,000",
+   "0,710",
+   "0,820"
+  ],
+  [
+   "S2_random",
+   "configured",
+   "0,957",
+   "0,793",
+   "0,854"
+  ],
+  [
+   "S2_random",
+   "uniform",
+   "0,938",
+   "0,793",
+   "0,842"
+  ],
+  [
+   "S2_random",
+   "drop_ciphers",
+   "0,938",
+   "0,752",
+   "0,804"
+  ],
+  [
+   "S2_random",
+   "drop_extensions",
+   "0,938",
+   "0,793",
+   "0,842"
+  ],
+  [
+   "S2_random",
+   "drop_groups",
+   "1,000",
+   "0,752",
+   "0,850"
+  ],
+  [
+   "S2_random",
+   "drop_sig_algs",
+   "0,957",
+   "0,793",
+   "0,854"
+  ],
+  [
+   "S2_random",
+   "drop_versions",
+   "0,957",
+   "0,793",
+   "0,854"
+  ],
+  [
+   "S2_random",
+   "drop_ec_point_formats",
+   "0,957",
+   "0,793",
+   "0,854"
+  ]
+ ],
+ "tau": [
+  [
+   "S1_temporal",
+   "0,05",
+   "0,363",
+   "1,000",
+   "0,528",
+   "0,463"
+  ],
+  [
+   "S1_temporal",
+   "0,10",
+   "0,701",
+   "0,835",
+   "0,760",
+   "0,089"
+  ],
+  [
+   "S1_temporal",
+   "0,15",
+   "0,750",
+   "0,835",
+   "0,789",
+   "0,070"
+  ],
+  [
+   "S1_temporal",
+   "0,20",
+   "1,000",
+   "0,835",
+   "0,908",
+   "0,000"
+  ],
+  [
+   "S1_temporal",
+   "0,25",
+   "1,000",
+   "0,835",
+   "0,908",
+   "0,000"
+  ],
+  [
+   "S1_temporal",
+   "0,30",
+   "1,000",
+   "0,710",
+   "0,820",
+   "0,000"
+  ],
+  [
+   "S1_temporal",
+   "0,40",
+   "1,000",
+   "0,710",
+   "0,820",
+   "0,000"
+  ],
+  [
+   "S1_temporal",
+   "0,50",
+   "1,000",
+   "0,586",
+   "0,722",
+   "0,000"
+  ],
+  [
+   "S2_random",
+   "0,05",
+   "0,753",
+   "1,000",
+   "0,853",
+   "0,095"
+  ],
+  [
+   "S2_random",
+   "0,10",
+   "0,957",
+   "0,917",
+   "0,930",
+   "0,015"
+  ],
+  [
+   "S2_random",
+   "0,15",
+   "0,948",
+   "0,835",
+   "0,884",
+   "0,015"
+  ],
+  [
+   "S2_random",
+   "0,20",
+   "1,000",
+   "0,835",
+   "0,908",
+   "0,000"
+  ],
+  [
+   "S2_random",
+   "0,25",
+   "1,000",
+   "0,835",
+   "0,908",
+   "0,000"
+  ],
+  [
+   "S2_random",
+   "0,30",
+   "1,000",
+   "0,793",
+   "0,879",
+   "0,000"
+  ],
+  [
+   "S2_random",
+   "0,40",
+   "1,000",
+   "0,752",
+   "0,850",
+   "0,000"
+  ],
+  [
+   "S2_random",
+   "0,50",
+   "1,000",
+   "0,586",
+   "0,730",
+   "0,000"
+  ]
+ ],
+ "e4": {
+  "spearman_popularity_benign": [
+   -0.201,
+   0.11434716473015849
+  ],
+  "spearman_visibility_benign": [
+   0.175,
+   0.17012355417904151
+  ],
+  "cti": {
+   "sslbl_entries": 97,
+   "sslbl_reasons": {
+    "Tofsee": 45,
+    "Adware": 24,
+    "TrickBot": 9,
+    "Dridex": 4,
+    "Quakbot": 2,
+    "Gozi": 2,
+    "Adwind": 2,
+    "JBifrost": 1,
+    "TorrentLocker": 1,
+    "Ransomware.Troldesh": 1
+   },
+   "sslbl_lastseen_year_dist": {
+    "2018": 9,
+    "2019": 15,
+    "2020": 19,
+    "2021": 54
+   },
+   "hits_total": 1,
+   "hits_by_role": {
+    "unknown": 1
+   },
+   "hits_by_family": {
+    "unknown": 1
+   }
+  },
+  "ja4db_exact_coverage_lab_benign": 0.133,
+  "abused_service_sessions": 4,
+  "abused_service_esld": {
+   "amazonaws.com": 3,
+   "github.com": 1
+  }
+ },
+ "ja4db": [
+  [
+   "chromium",
+   "118",
+   "30,5%",
+   "100,0%"
+  ],
+  [
+   "node",
+   "40",
+   "0,0%",
+   "0,0%"
+  ],
+  [
+   "openssl-cli",
+   "8",
+   "0,0%",
+   "0,0%"
+  ],
+  [
+   "python",
+   "64",
+   "0,0%",
+   "75,0%"
+  ],
+  [
+   "schannel",
+   "40",
+   "0,0%",
+   "100,0%"
+  ]
+ ],
+ "sslbl_hits": [
+  [
+   "zeek",
+   "tls/certificate-with-sct.pcap",
+   "fd80fa9c6120cdeea8520510f3c644ac",
+   "Tofsee",
+   "2021-08-11"
+  ]
+ ],
+ "cost": [
+  [
+   "pairwise_distance",
+   "25",
+   "2,79"
+  ],
+  [
+   "pairwise_distance",
+   "50",
+   "11,19"
+  ],
+  [
+   "pairwise_distance",
+   "75",
+   "22,90"
+  ],
+  [
+   "pairwise_distance",
+   "98",
+   "38,97"
+  ],
+  [
+   "cluster_ja3",
+   "516",
+   "0,13"
+  ],
+  [
+   "cluster_ja4",
+   "516",
+   "0,11"
+  ],
+  [
+   "cluster_hier",
+   "516",
+   "48,21"
+  ]
+ ],
+ "jobs": [
+  [
+   "chromium_hs_120",
+   "chromium",
+   "chrome-headless-shell",
+   "120.0.6099.109",
+   "BoringSSL",
+   "benign",
+   "12",
+   ""
+  ],
+  [
+   "chromium_hs_124",
+   "chromium",
+   "chrome-headless-shell",
+   "124.0.6367.207",
+   "BoringSSL",
+   "benign",
+   "12",
+   ""
+  ],
+  [
+   "chromium_hs_131",
+   "chromium",
+   "chrome-headless-shell",
+   "131.0.6778.264",
+   "BoringSSL",
+   "benign",
+   "12",
+   ""
+  ],
+  [
+   "chromium_hs_138",
+   "chromium",
+   "chrome-headless-shell",
+   "138.0.7204.183",
+   "BoringSSL",
+   "benign",
+   "12",
+   ""
+  ],
+  [
+   "chromium_hs_145",
+   "chromium",
+   "chrome-headless-shell",
+   "145.0.7632.117",
+   "BoringSSL",
+   "benign",
+   "12",
+   ""
+  ],
+  [
+   "chromium_hs_153",
+   "chromium",
+   "chrome-headless-shell",
+   "153.0.8010.52",
+   "BoringSSL",
+   "benign",
+   "12",
+   ""
+  ],
+  [
+   "chromium_chrome_153",
+   "chromium",
+   "chrome",
+   "153.0.8010.53",
+   "BoringSSL",
+   "benign",
+   "12",
+   ""
+  ],
+  [
+   "chromium_edge_153",
+   "chromium",
+   "msedge",
+   "153.0.4234.48",
+   "BoringSSL",
+   "benign",
+   "12",
+   ""
+  ],
+  [
+   "python_urllib_3.8.10",
+   "python",
+   "urllib",
+   "3.8.10",
+   "OpenSSL",
+   "benign",
+   "8",
+   "OpenSSL 1.1.1k  25 Mar 2021 | PY=3.8.10"
+  ],
+  [
+   "python_urllib_3.9.13",
+   "python",
+   "urllib",
+   "3.9.13",
+   "OpenSSL",
+   "benign",
+   "8",
+   "OpenSSL 1.1.1n  15 Mar 2022 | PY=3.9.13"
+  ],
+  [
+   "python_urllib_3.10.11",
+   "python",
+   "urllib",
+   "3.10.11",
+   "OpenSSL",
+   "benign",
+   "8",
+   "OpenSSL 1.1.1t  7 Feb 2023 | PY=3.10.11"
+  ],
+  [
+   "python_urllib_3.11",
+   "python",
+   "urllib",
+   "3.11",
+   "OpenSSL",
+   "benign",
+   "8",
+   "OpenSSL 3.0.13 30 Jan 2024 | PY=3.11.9"
+  ],
+  [
+   "python_urllib_3.12",
+   "python",
+   "urllib",
+   "3.12",
+   "OpenSSL",
+   "benign",
+   "8",
+   "OpenSSL 3.0.15 3 Sep 2024 | PY=3.12.8"
+  ],
+  [
+   "python_urllib_3.13",
+   "python",
+   "urllib",
+   "3.13",
+   "OpenSSL",
+   "benign",
+   "8",
+   "OpenSSL 3.0.15 3 Sep 2024 | PY=3.13.2"
+  ],
+  [
+   "python_urllib_3.14",
+   "python",
+   "urllib",
+   "3.14",
+   "OpenSSL",
+   "benign",
+   "8",
+   "OpenSSL 3.0.19 27 Jan 2026 | PY=3.14.4"
+  ],
+  [
+   "python_requests_3.14",
+   "python",
+   "requests",
+   "3.14",
+   "OpenSSL",
+   "benign",
+   "8",
+   "OpenSSL 3.0.19 27 Jan 2026 | PY=3.14.4"
+  ],
+  [
+   "node_https_16",
+   "node",
+   "https",
+   "16.20.2",
+   "OpenSSL",
+   "benign",
+   "8",
+   "OpenSSL 1.1.1v+quic | NODE=v16.20.2"
+  ],
+  [
+   "node_https_18",
+   "node",
+   "https",
+   "18.20.8",
+   "OpenSSL",
+   "benign",
+   "8",
+   "OpenSSL 3.0.16 | NODE=v18.20.8"
+  ],
+  [
+   "node_https_20",
+   "node",
+   "https",
+   "20.20.2",
+   "OpenSSL",
+   "benign",
+   "8",
+   "OpenSSL 3.0.19 | NODE=v20.20.2"
+  ],
+  [
+   "node_https_22",
+   "node",
+   "https",
+   "22.23.3",
+   "OpenSSL",
+   "benign",
+   "8",
+   "OpenSSL 3.5.8 | NODE=v22.23.3"
+  ],
+  [
+   "node_https_24",
+   "node",
+   "https",
+   "24",
+   "OpenSSL",
+   "benign",
+   "8",
+   "OpenSSL 3.5.5 | NODE=v24.14.1"
+  ],
+  [
+   "schannel_curl_mingw",
+   "schannel",
+   "curl_mingw",
+   "8.11.0",
+   "Schannel",
+   "benign",
+   "8",
+   ""
+  ],
+  [
+   "schannel_curl_windows",
+   "schannel",
+   "curl_windows",
+   "8.21.0",
+   "Schannel",
+   "benign",
+   "8",
+   ""
+  ],
+  [
+   "schannel_powershell_5.1",
+   "schannel",
+   "powershell",
+   "5.1",
+   "Schannel",
+   "benign",
+   "8",
+   ""
+  ],
+  [
+   "schannel_pwsh_7",
+   "schannel",
+   "pwsh",
+   "7.6",
+   "Schannel",
+   "benign",
+   "8",
+   ""
+  ],
+  [
+   "opensslcli_default",
+   "openssl-cli",
+   "s_client",
+   "3.2.3",
+   "OpenSSL",
+   "benign",
+   "8",
+   ""
+  ],
+  [
+   "anom_scanner_openssl",
+   "anomaly-scanner",
+   "s_client ALL:COMPLEMENTOFALL",
+   "3.2.3",
+   "OpenSSL",
+   "anomalous",
+   "8",
+   ""
+  ],
+  [
+   "anom_legacy_tls10",
+   "anomaly-legacy",
+   "s_client -tls1",
+   "3.2.3",
+   "OpenSSL",
+   "anomalous",
+   "8",
+   ""
+  ],
+  [
+   "anom_python_custom",
+   "anomaly-script",
+   "python custom ctx",
+   "3.14",
+   "OpenSSL",
+   "anomalous",
+   "8",
+   "OpenSSL 3.0.19 27 Jan 2026 | PY=3.14.4"
+  ],
+  [
+   "anom_node_custom",
+   "anomaly-script",
+   "node custom ctx",
+   "24",
+   "OpenSSL",
+   "anomalous",
+   "8",
+   "OpenSSL 3.5.5 | NODE=v24.14.1"
+  ],
+  [
+   "anom_raw_minimal",
+   "anomaly-customstack",
+   "handcrafted minimal",
+   "1",
+   "none",
+   "anomalous",
+   "8",
+   "handcrafted-minimal | seed=0"
+  ],
+  [
+   "anom_raw_legacy",
+   "anomaly-customstack",
+   "handcrafted legacy-export",
+   "1",
+   "none",
+   "anomalous",
+   "8",
+   "handcrafted-legacy | seed=0"
+  ],
+  [
+   "anom_raw_randomized",
+   "anomaly-ja3evasion",
+   "handcrafted randomized",
+   "1",
+   "none",
+   "anomalous",
+   "8",
+   "handcrafted-randomized | seed=1000; handcrafted-"
+  ]
+ ],
+ "manifest": {
+  "ja3lab_version": "1.0.0",
+  "python": "3.14.4",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "config_sha256": "ebf3f74c5a93ad03643896520e2f2f9c56885345fc1b834e26d6190b6a5ca443",
+  "dataset_sha256": "49add8fcceefd0e256c9876f4c5ba29d0e6e2e76ce46e081fbfebfa86c356408",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "finished_utc": "2026-12-06T13:19:39Z",
+  "experiments": [
+   "E3"
+  ],
+  "pip_freeze_lines": 0
+ }
+}

@@ -1,0 +1,11 @@
+scenario,seed,tau_star,val_f1,n_train,n_val,n_val_anomalous,val_anomalous_jobs,n_test,n_test_anomalous
+S1_temporal,0,0.4059,1.0,62,105,18,"anom_node_custom,anom_raw_legacy,anom_raw_minimal",150,29
+S1_temporal,1,0.2018,0.8,62,105,18,"anom_legacy_tls10,anom_raw_randomized,anom_scanner_openssl",150,29
+S1_temporal,2,0.3512,1.0,62,119,18,"anom_legacy_tls10,anom_raw_legacy,anom_raw_minimal",136,29
+S1_temporal,3,0.2018,1.0,62,105,18,"anom_legacy_tls10,anom_python_custom,anom_scanner_openssl",150,29
+S1_temporal,4,0.2883,1.0,62,119,18,"anom_node_custom,anom_python_custom,anom_raw_legacy",136,29
+S2_random,0,0.1731,1.0,62,105,18,"anom_node_custom,anom_raw_minimal,anom_scanner_openssl",150,29
+S2_random,1,0.1508,1.0,89,82,18,"anom_node_custom,anom_raw_legacy,anom_scanner_openssl",146,29
+S2_random,2,0.3028,1.0,89,90,18,"anom_legacy_tls10,anom_raw_legacy,anom_raw_minimal",138,29
+S2_random,3,0.0562,1.0,97,82,18,"anom_raw_legacy,anom_raw_randomized,anom_scanner_openssl",138,29
+S2_random,4,0.3426,1.0,68,114,18,"anom_node_custom,anom_python_custom,anom_raw_legacy",135,29

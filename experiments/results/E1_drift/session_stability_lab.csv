@@ -1,0 +1,34 @@
+job_id,family,app,version,role,sessions,lib_detail,unique_ja3,modal_share_ja3,unique_ja3n,modal_share_ja3n,unique_ja4,modal_share_ja4,unique_ja4_ab,modal_share_ja4_ab,unique_profile_key,modal_share_profile_key,modal_ja4,multi_segment_hellos
+anom_legacy_tls10,anomaly-legacy,s_client -tls1,3.2.3,anomalous,8,,1,1.0,1,1.0,1,1.0,1,1.0,1,1.0,t10d090600_c491f621fb4c_195413a0cc0f,0
+anom_node_custom,anomaly-script,node custom ctx,24,anomalous,8,OpenSSL 3.5.5 | NODE=v24.14.1,1,1.0,1,1.0,1,1.0,1,1.0,1,1.0,t12d030500_03e80547d04c_dd2006f5fa1e,0
+anom_python_custom,anomaly-script,python custom ctx,3.14,anomalous,8,OpenSSL 3.0.19 27 Jan 2026 | PY=3.14.4,1,1.0,1,1.0,1,1.0,1,1.0,1,1.0,t12i040600_436b065bc8c6_3c5a66c06c35,0
+anom_raw_legacy,anomaly-customstack,handcrafted legacy-export,1,anomalous,8,handcrafted-legacy | seed=0,1,1.0,1,1.0,1,1.0,1,1.0,1,1.0,t10i090000_3a58f6b540e0_000000000000,0
+anom_raw_minimal,anomaly-customstack,handcrafted minimal,1,anomalous,8,handcrafted-minimal | seed=0,1,1.0,1,1.0,1,1.0,1,1.0,1,1.0,t12d040200_10ce57e24189_bc98f8e001b5,0
+anom_raw_randomized,anomaly-ja3evasion,handcrafted randomized,1,anomalous,8,handcrafted-randomized | seed=1000; handcrafted-randomized | seed=1001; handcrafted-randomized | seed=1002; handcrafted-randomized | seed=1003; handcrafted-randomized | seed=1004; handcrafted-randomized | seed=1005; handcrafted-randomized | seed=1006; handcrafted-randomized | seed=1007,8,0.125,8,0.125,1,1.0,1,1.0,1,1.0,t13d1512h1_8daaf6152771_0988277d4e88,0
+anom_scanner_openssl,anomaly-scanner,s_client ALL:COMPLEMENTOFALL,3.2.3,anomalous,8,,1,1.0,1,1.0,1,1.0,1,1.0,1,1.0,t12d900700_3a9b1be58a3d_9dcce43328e0,0
+chromium_chrome_153,chromium,chrome,153.0.8010.53,benign,26,,26,0.038,2,0.846,2,0.846,2,0.846,2,0.846,t13d1517h2_8daaf6152771_cb7bf5808d99,0
+chromium_edge_153,chromium,msedge,153.0.4234.48,benign,20,,20,0.05,2,0.95,2,0.95,2,0.95,2,0.95,t13d1516h2_8daaf6152771_806a8c22fdea,0
+chromium_hs_120,chromium,chrome-headless-shell,120.0.6099.109,benign,12,,12,0.083,2,0.583,2,0.583,2,0.583,2,0.583,t13d1516h2_8daaf6152771_02713d6af862,0
+chromium_hs_124,chromium,chrome-headless-shell,124.0.6367.207,benign,12,,12,0.083,1,1.0,1,1.0,1,1.0,1,1.0,t13d1516h2_8daaf6152771_02713d6af862,0
+chromium_hs_131,chromium,chrome-headless-shell,131.0.6778.264,benign,12,,12,0.083,1,1.0,1,1.0,1,1.0,1,1.0,t13d1516h2_8daaf6152771_02713d6af862,0
+chromium_hs_138,chromium,chrome-headless-shell,138.0.7204.183,benign,12,,12,0.083,1,1.0,1,1.0,1,1.0,1,1.0,t13d1516h2_8daaf6152771_d8a2da3f94cd,0
+chromium_hs_145,chromium,chrome-headless-shell,145.0.7632.117,benign,12,,12,0.083,1,1.0,1,1.0,1,1.0,1,1.0,t13d1516h2_8daaf6152771_d8a2da3f94cd,0
+chromium_hs_153,chromium,chrome-headless-shell,153.0.8010.52,benign,12,,12,0.083,1,1.0,1,1.0,1,1.0,1,1.0,t13d1516h2_8daaf6152771_806a8c22fdea,0
+node_https_16,node,https,16.20.2,benign,8,OpenSSL 1.1.1v+quic | NODE=v16.20.2,1,1.0,1,1.0,1,1.0,1,1.0,1,1.0,t13d591000_a33745022dd6_5ac7197df9d2,0
+node_https_18,node,https,18.20.8,benign,8,OpenSSL 3.0.16 | NODE=v18.20.8,1,1.0,1,1.0,1,1.0,1,1.0,1,1.0,t13d591000_a33745022dd6_1f22a2ca17c4,0
+node_https_20,node,https,20.20.2,benign,8,OpenSSL 3.0.19 | NODE=v20.20.2,1,1.0,1,1.0,1,1.0,1,1.0,1,1.0,t13d591000_a33745022dd6_1f22a2ca17c4,0
+node_https_22,node,https,22.23.3,benign,8,OpenSSL 3.5.8 | NODE=v22.23.3,1,1.0,1,1.0,1,1.0,1,1.0,1,1.0,t13d521100_b262b3658495_8e6e362c5eac,0
+node_https_24,node,https,24,benign,8,OpenSSL 3.5.5 | NODE=v24.14.1,1,1.0,1,1.0,1,1.0,1,1.0,1,1.0,t13d521100_b262b3658495_8e6e362c5eac,0
+opensslcli_default,openssl-cli,s_client,3.2.3,benign,8,,1,1.0,1,1.0,1,1.0,1,1.0,1,1.0,t13d311100_e8f1e7e78f70_ea55d4dd83c9,0
+python_requests_3.14,python,requests,3.14,benign,8,OpenSSL 3.0.19 27 Jan 2026 | PY=3.14.4,1,1.0,1,1.0,1,1.0,1,1.0,1,1.0,t13d1812h1_85036bcba153_b26ce05bbdd6,0
+python_urllib_3.10.11,python,urllib,3.10.11,benign,8,OpenSSL 1.1.1t  7 Feb 2023 | PY=3.10.11,1,1.0,1,1.0,1,1.0,1,1.0,1,1.0,t13d1813h1_85036bcba153_d339722ba4af,0
+python_urllib_3.11,python,urllib,3.11,benign,8,OpenSSL 3.0.13 30 Jan 2024 | PY=3.11.9,1,1.0,1,1.0,1,1.0,1,1.0,1,1.0,t13d1813h1_85036bcba153_d339722ba4af,0
+python_urllib_3.12,python,urllib,3.12,benign,8,OpenSSL 3.0.15 3 Sep 2024 | PY=3.12.8,1,1.0,1,1.0,1,1.0,1,1.0,1,1.0,t13d1813h1_85036bcba153_d339722ba4af,0
+python_urllib_3.13,python,urllib,3.13,benign,8,OpenSSL 3.0.15 3 Sep 2024 | PY=3.13.2,1,1.0,1,1.0,1,1.0,1,1.0,1,1.0,t13d1813h1_85036bcba153_d339722ba4af,0
+python_urllib_3.14,python,urllib,3.14,benign,8,OpenSSL 3.0.19 27 Jan 2026 | PY=3.14.4,1,1.0,1,1.0,1,1.0,1,1.0,1,1.0,t13d1813h1_85036bcba153_d339722ba4af,0
+python_urllib_3.8.10,python,urllib,3.8.10,benign,8,OpenSSL 1.1.1k  25 Mar 2021 | PY=3.8.10,1,1.0,1,1.0,1,1.0,1,1.0,1,1.0,t13d311200_e8f1e7e78f70_550dd089df7a,0
+python_urllib_3.9.13,python,urllib,3.9.13,benign,8,OpenSSL 1.1.1n  15 Mar 2022 | PY=3.9.13,1,1.0,1,1.0,1,1.0,1,1.0,1,1.0,t13d311200_e8f1e7e78f70_550dd089df7a,0
+schannel_curl_mingw,schannel,curl_mingw,8.11.0,benign,8,,1,1.0,1,1.0,1,1.0,1,1.0,1,1.0,t13d201100_2b729b4bf6f3_36bf25f296df,0
+schannel_curl_windows,schannel,curl_windows,8.21.0,benign,8,,1,1.0,1,1.0,1,1.0,1,1.0,1,1.0,t13d2012h1_2b729b4bf6f3_36bf25f296df,0
+schannel_powershell_5.1,schannel,powershell,5.1,benign,16,,1,1.0,1,1.0,1,1.0,1,1.0,1,1.0,t13d201100_2b729b4bf6f3_36bf25f296df,0
+schannel_pwsh_7,schannel,pwsh,7.6,benign,8,,1,1.0,1,1.0,1,1.0,1,1.0,1,1.0,t13d201100_2b729b4bf6f3_36bf25f296df,0

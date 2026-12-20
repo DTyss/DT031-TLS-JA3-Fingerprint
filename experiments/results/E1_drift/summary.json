@@ -1,0 +1,28 @@
+{
+  "lab_chromium_sessions_unique_ja3_share": 1.0,
+  "lab_chromium_unique_ja4_per_job_mean": 1.38,
+  "nonchromium_benign_unique_ja3_per_job_mean": 1.0,
+  "version_step_change_rate": {
+    "ja3_changed": 0.6,
+    "ja3n_changed": 0.467,
+    "ja4_changed": 0.333,
+    "ja4_ab_changed": 0.133,
+    "profile_changed": 0.533
+  },
+  "chrome_timeline_versions": [
+    "34",
+    "55",
+    "~60",
+    "63",
+    "67",
+    "~79",
+    "~118",
+    "120.0.6099.109",
+    "124.0.6367.207",
+    "125",
+    "131.0.6778.264",
+    "138.0.7204.183",
+    "145.0.7632.117",
+    "153.0.8010.52"
+  ]
+}

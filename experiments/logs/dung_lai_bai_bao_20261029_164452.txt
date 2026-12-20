@@ -1,0 +1,12 @@
+chay_luc: 2026-10-29T16:44:52
+ket_thuc: 2026-10-29T16:46:25
+may: DTys
+python: 3.14.4
+threatfox: {'file': 'threatfox_full_20240109.zip', 'sha256': '85296c23e1387ad8b1597ae0be0de5e442dda750ceb24623c74d21496e2319ca', 'chi_dau': 1146184, 'nguoi_bao_cao': 240}
+tranco: {'id': '827JV', 'sha256': 'f7943c34f685c986b5be47d3c2ab9a8d61b7e9138e98f5bf6df69e96593fcb3f'}
+virustotal_da_tra: 491
+virustotal_phu_bao_cao: 0.9613
+esld_ma_doc: 79996
+esld_tranco: 1389
+dich_vu_bi_lam_dung: 1313
+so_sanh: [{'Chỉ số': 'Giữ lại sau khi lọc theo mã độc', 'Bài báo (CTA)': '77%', 'Dựng lại (ThreatFox)': '99,2%'}, {'Chỉ số': 'eSLD nằm trong Tranco (trước VirusTotal)', 'Bài báo (CTA)': '1,6%', 'Dựng lại (ThreatFox)': '1,7%'}, {'Chỉ số': 'Dịch vụ bị lạm dụng / toàn bộ eSLD', 'Bài báo (CTA)': '2,2%', 'Dựng lại (ThreatFox)': '1,6%'}, {'Chỉ số': 'Báo cáo có domain bị lạm dụng', 'Bài báo (CTA)': '33,1%', 'Dựng lại (ThreatFox)': '11,6%'}, {'Chỉ số': 'URL nằm trên dịch vụ bị lạm dụng', 'Bài báo (CTA)': '20,9%', 'Dựng lại (ThreatFox)': '5,2%'}, {'Chỉ số': 'Trung vị số báo cáo (bị lạm dụng / toàn bộ)', 'Bài báo (CTA)': '3 / 1', 'Dựng lại (ThreatFox)': '2 / 1'}, {'Chỉ số': 'Trung vị số ngày được báo cáo', 'Bài báo (CTA)': '27 / 1', 'Dựng lại (ThreatFox)': '0 / 0'}, {'Chỉ số': 'Domain chỉ một nguồn báo cáo', 'Bài báo (CTA)': '97,1%', 'Dựng lại (ThreatFox)': '96,6%'}, {'Chỉ số': 'C&C ở dịch vụ bị lạm dụng', 'Bài báo (CTA)': '58,2%', 'Dựng lại (ThreatFox)': '61,6%'}, {'Chỉ số': 'Tải nội dung ở dịch vụ bị lạm dụng', 'Bài báo (CTA)': '25,7%', 'Dựng lại (ThreatFox)': '38,4%'}, {'Chỉ số': 'C&C ở toàn bộ domain', 'Bài báo (CTA)': '84,6%', 'Dựng lại (ThreatFox)': '38,9%'}, {'Chỉ số': 'Top 20 tên miền con: bị lạm dụng / DNS động', 'Bài báo (CTA)': '11 / 6', 'Dựng lại (ThreatFox)': '16 / 12'}, {'Chỉ số': 'Trùng tên với Bảng 3 của bài báo', 'Bài báo (CTA)': '11 domain', 'Dựng lại (ThreatFox)': '6 domain'}, {'Chỉ số': 'URL còn hoạt động sau gần 3 tháng (RQ4)', 'Bài báo (CTA)': '91,9% / 60,1%', 'Dựng lại (ThreatFox)': 'Không chạy (phải truy cập URL độc)'}]

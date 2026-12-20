@@ -1,0 +1,32 @@
+{
+  "downloaded_at_utc": "2026-09-24T11:41:43+00:00",
+  "sources": {
+    "zeek": {
+      "repo": "https://github.com/zeek/zeek.git",
+      "commit": "138eb412a27035d3a7af6c65222e9347ba389295",
+      "paths": [
+        "/testing/btest/Traces/",
+        "/COPYING"
+      ],
+      "license": "BSD-3-Clause (Zeek COPYING)"
+    },
+    "ja4": {
+      "repo": "https://github.com/FoxIO-LLC/ja4.git",
+      "commit": "16b96d95c220762cf658f67d678cda2aac95c81e",
+      "paths": [
+        "/pcap/",
+        "/rust/ja4/src/snapshots/",
+        "/ja4plus-mapping.csv",
+        "/LICENSE",
+        "/LICENSE-JA4",
+        "/License FAQ.md",
+        "/python/"
+      ],
+      "license": "JA4 (TLS client) BSD-3-Clause; JA4+ khác theo FoxIO License 1.1 (chỉ dùng phi thương mại)"
+    },
+    "sslbl": {
+      "url": "https://sslbl.abuse.ch/blacklist/ja3_fingerprints.csv",
+      "license": "abuse.ch Terms of Use (CC0)"
+    }
+  }
+}

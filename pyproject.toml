@@ -1,0 +1,18 @@
+[project]
+name = "ja3lab"
+version = "1.0.0"
+description = "DT031 – Phân tích fingerprint TLS/JA3 trong phát hiện client bất thường"
+requires-python = ">=3.11"
+authors = [{ name = "Nguyễn Thành Danh" }]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"
+filterwarnings = ["ignore::UserWarning", "ignore::DeprecationWarning"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

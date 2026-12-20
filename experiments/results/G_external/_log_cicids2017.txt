@@ -1,0 +1,31 @@
+   cicids2017/Wednesday-workingHours: 1 tệp, 13788878 gói, 66305 ClientHello
+== cicids2017: {'clienthello': 66305, 'lanh_tinh': 66304, 'bat_thuong': 1, 'profile_lanh_tinh': 39, 'profile_bat_thuong': 1, 'nhom_lanh_tinh': 14, 'nhom_bat_thuong': 1, 'profile_chung': 1}
+Traceback (most recent call last):
+  File "E:\DDisk\AnToanThongTin\DT031_Project\experiments\run_external.py", line 298, in <module>
+  File "E:\DDisk\AnToanThongTin\DT031_Project\experiments\run_external.py", line 290, in main
+    summary = OUT / "summary.json"
+              ^^^^^^^^^^^^^^^^^
+  File "E:\DDisk\AnToanThongTin\DT031_Project\experiments\run_external.py", line 274, in run_dataset
+    R.save(raw, OUT / f"{name}_raw.csv")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\DDisk\AnToanThongTin\DT031_Project\.venv\Lib\site-packages\pandas\util\_decorators.py", line 336, in wrapper
+    return func(*args, **kwargs)
+  File "E:\DDisk\AnToanThongTin\DT031_Project\.venv\Lib\site-packages\pandas\core\frame.py", line 10835, in groupby
+    return DataFrameGroupBy(
+        obj=self,
+    ...<6 lines>...
+        dropna=dropna,
+    )
+  File "E:\DDisk\AnToanThongTin\DT031_Project\.venv\Lib\site-packages\pandas\core\groupby\groupby.py", line 1095, in __init__
+    grouper, exclusions, obj = get_grouper(
+                               ~~~~~~~~~~~^
+        obj,
+        ^^^^
+    ...<4 lines>...
+        dropna=self.dropna,
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\DDisk\AnToanThongTin\DT031_Project\.venv\Lib\site-packages\pandas\core\groupby\grouper.py", line 901, in get_grouper
+    raise KeyError(gpr)
+KeyError: 'model'

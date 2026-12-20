@@ -1,0 +1,32 @@
+# Môi trường và tệp sinh ra khi chạy
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+dist/
+*.pcapng.tmp
+
+# Khoá API và thông tin bí mật: không bao giờ đưa lên GitHub
+.secrets/
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Bộ cài client và chứng chỉ LAB (tải lại bằng scripts/lab/fetch_clients.py)
+tools/
+
+# Dữ liệu công khai tải lại được, dung lượng lớn (xem README)
+data/raw/zeek/
+data/raw/ja4/
+data/raw/external/
+data/raw/circl_osint/
+data/raw/tranco/
+data/raw/abusech/
+data/raw/abusech_2023/
+data/raw/lab/_session*
+data/processed/external/
+
+# Log thô của Zeek khi đối chiếu
+experiments/results/crosscheck/zeek_*/logs/

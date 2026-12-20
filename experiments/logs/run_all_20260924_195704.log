@@ -1,0 +1,55 @@
+
+$ python -m ja3lab.extract --dataset zeek --root data/raw/zeek/testing/btest/Traces --out data/processed/zeek_clienthellos.csv
+zeek: 809 tệp, 299163 gói, 98 ClientHello, 1 lỗi, 17.27s, peak 4.5 MiB
+[OK] -m ja3lab.extract --dataset zeek --root data/raw/zeek/testing/btest/Traces --out  (17.6s)
+
+$ python -m ja3lab.extract --dataset ja4 --root data/raw/ja4/pcap --out data/processed/ja4_clienthellos.csv
+ja4: 39 tệp, 9099 gói, 162 ClientHello, 0 lỗi, 0.68s, peak 0.8 MiB
+[OK] -m ja3lab.extract --dataset ja4 --root data/raw/ja4/pcap --out data/processed/ja  (1.0s)
+
+$ python -m ja3lab.extract --dataset lab --root data/raw/lab --out data/processed/lab_clienthellos.csv
+lab: 33 tệp, 5552 gói, 326 ClientHello, 0 lỗi, 0.47s, peak 1.1 MiB
+[OK] -m ja3lab.extract --dataset lab --root data/raw/lab --out data/processed/lab_cli  (0.8s)
+
+$ python scripts/build_manifest.py --check
+882/882 tệp khớp manifest
+[OK] scripts/build_manifest.py --check  (1.0s)
+
+$ python scripts/build_dataset.py
+zeek {"files": 809, "packets": 299163, "tcp_streams": 3199, "files_with_clienthello": 74, "clienthellos_raw": 98, "duplicates_removed": 4, "clienthellos": 94, "parse_errors": 1, "sslv2_hellos": 2, "unique_ja3": 62, "unique_ja3n": 60, "unique_ja4": 62, "with_grease_pct": 11.7, "with_sni_pct": 39.4, "multi_segment_pct": 0.0, "tls_version_dist": {"12": 45, "13": 20, "10": 14, "00": 13, "11": 2}, "role_dis
+ja4 {"files": 39, "packets": 9099, "tcp_streams": 479, "files_with_clienthello": 15, "clienthellos_raw": 162, "duplicates_removed": 66, "clienthellos": 96, "parse_errors": 0, "sslv2_hellos": 0, "unique_ja3": 90, "unique_ja3n": 14, "unique_ja4": 15, "with_grease_pct": 86.5, "with_sni_pct": 99.0, "multi_segment_pct": 1.0, "tls_version_dist": {"13": 85, "12": 7, "10": 4}, "role_dist": {"benign": 89, "unk
+lab {"files": 33, "packets": 5552, "tcp_streams": 654, "files_with_clienthello": 33, "clienthellos_raw": 326, "duplicates_removed": 0, "clienthellos": 326, "parse_errors": 0, "sslv2_hellos": 0, "unique_ja3": 142, "unique_ja3n": 32, "unique_ja4": 23, "with_grease_pct": 36.2, "with_sni_pct": 95.1, "multi_segment_pct": 0.0, "tls_version_dist": {"13": 278, "12": 32, "10": 16}, "role_dist": {"benign": 270,
+all {"clienthellos": 516, "unique_ja3": 293, "unique_ja4": 95, "labelled_known_role": 466}
+[OK] scripts/build_dataset.py  (1.6s)
+
+$ python scripts/crosscheck_references.py
+zeek {"files": 809, "ours_streams_with_clienthello": 97, "tshark_tcp_streams_with_clienthello": 93, "tshark_udp_quic_clienthellos_out_of_scope": 23, "pyja3_streams_with_clienthello": 90, "pyja3_files_aborted": 0, "matched_ours_tshark": 92, "only_ours_vs_tshark": 5, "only_tshark": 1, "ja3_agree_tshark": 92, "ja4_agree_tshark": 92, "matched_ours_pyja3": 90, "ja3_agree_pyja3": 90, "only_ours_vs_pyja3": 7, "only_pyja3": 0, "seconds_tshark": 203.53, "seconds_pyja3": 3.69}
+ja4 {"files": 39, "ours_streams_with_clienthello": 152, "tshark_tcp_streams_with_clienthello": 152, "tshark_udp_quic_clienthellos_out_of_scope": 51, "pyja3_streams_with_clienthello": 148, "pyja3_files_aborted": 0, "matched_ours_tshark": 152, "only_ours_vs_tshark": 0, "only_tshark": 0, "ja3_agree_tshark": 152, "ja4_agree_tshark": 150, "matched_ours_pyja3": 148, "ja3_agree_pyja3": 148, "only_ours_vs_pyja3": 4, "only_pyja3": 0, "seconds_tshark": 9.8, "seconds_pyja3": 0.14}
+Traceback (most recent call last):
+  File "E:\DDisk\AnToanThongTin\GK\scripts\crosscheck_references.py", line 147, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "E:\DDisk\AnToanThongTin\GK\scripts\crosscheck_references.py", line 117, in main
+    m2 = o1.merge(sf1, on=key, how="outer", indicator=True)
+  File "E:\DDisk\AnToanThongTin\GK\.venv\Lib\site-packages\pandas\core\frame.py", line 12902, in merge
+    return merge(
+        self,
+    ...<10 lines>...
+        validate=validate,
+    )
+  File "E:\DDisk\AnToanThongTin\GK\.venv\Lib\site-packages\pandas\core\reshape\merge.py", line 385, in merge
+    op = _MergeOperation(
+        left_df,
+    ...<10 lines>...
+        validate=validate,
+    )
+  File "E:\DDisk\AnToanThongTin\GK\.venv\Lib\site-packages\pandas\core\reshape\merge.py", line 1018, in __init__
+    ) = self._get_merge_keys()
+        ~~~~~~~~~~~~~~~~~~~~^^
+  File "E:\DDisk\AnToanThongTin\GK\.venv\Lib\site-packages\pandas\core\reshape\merge.py", line 1620, in _get_merge_keys
+    right_keys.append(right._get_label_or_level_values(rk))
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "E:\DDisk\AnToanThongTin\GK\.venv\Lib\site-packages\pandas\core\generic.py", line 1764, in _get_label_or_level_values
+    raise KeyError(key)
+KeyError: 'pcap'
+[LỖI] scripts/crosscheck_references.py  (226.8s)

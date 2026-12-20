@@ -1,0 +1,26 @@
+[get] chrome_headless_shell 120.0.6099.109 <- https://storage.googleapis.com/chrome-for-testing-public/120.0.6099.109/win64/chrome-headless-shell-win64.zip
+  chrome_headless_shell  120.0.6099.109      84.4 MiB  04c671bef00965da  n/a
+[get] chrome_headless_shell 124.0.6367.207 <- https://storage.googleapis.com/chrome-for-testing-public/124.0.6367.207/win64/chrome-headless-shell-win64.zip
+  chrome_headless_shell  124.0.6367.207      84.2 MiB  13418ae6a28cbde5  n/a
+[get] chrome_headless_shell 131.0.6778.264 <- https://storage.googleapis.com/chrome-for-testing-public/131.0.6778.264/win64/chrome-headless-shell-win64.zip
+  chrome_headless_shell  131.0.6778.264     101.0 MiB  83720edec5a520fd  n/a
+[get] chrome_headless_shell 138.0.7204.183 <- https://storage.googleapis.com/chrome-for-testing-public/138.0.7204.183/win64/chrome-headless-shell-win64.zip
+  chrome_headless_shell  138.0.7204.183     104.7 MiB  560b2829a691e329  n/a
+[get] chrome_headless_shell 145.0.7632.117 <- https://storage.googleapis.com/chrome-for-testing-public/145.0.7632.117/win64/chrome-headless-shell-win64.zip
+  chrome_headless_shell  145.0.7632.117     109.1 MiB  881889cf95ae2d2d  n/a
+[get] chrome_headless_shell 153.0.8010.52 <- https://storage.googleapis.com/chrome-for-testing-public/153.0.8010.52/win64/chrome-headless-shell-win64.zip
+  chrome_headless_shell  153.0.8010.52      114.8 MiB  2f9f79949b9c054b  n/a
+[get] node 16.20.2 <- https://nodejs.org/dist/v16.20.2/node-v16.20.2-win-x64.zip
+  node                   16.20.2             25.7 MiB  f8bb35f6c08dc7bf  ok
+[get] node 18.20.8 <- https://nodejs.org/dist/v18.20.8/node-v18.20.8-win-x64.zip
+  node                   18.20.8             27.4 MiB  1a1e40260a6facba  ok
+[get] node 20.20.2 <- https://nodejs.org/dist/v20.20.2/node-v20.20.2-win-x64.zip
+  node                   20.20.2             28.9 MiB  dc3700fdd57a63ee  ok
+[get] node 22.23.3 <- https://nodejs.org/dist/v22.23.3/node-v22.23.3-win-x64.zip
+  node                   22.23.3             33.9 MiB  2b0ff57b049cda1b  ok
+[get] python_embed 3.8.10 <- https://www.python.org/ftp/python/3.8.10/python-3.8.10-embed-amd64.zip
+  python_embed           3.8.10               7.8 MiB  abbe314e9b41603d  n/a
+[get] python_embed 3.9.13 <- https://www.python.org/ftp/python/3.9.13/python-3.9.13-embed-amd64.zip
+  python_embed           3.9.13               8.2 MiB  938a1f3b80d58032  n/a
+[get] python_embed 3.10.11 <- https://www.python.org/ftp/python/3.10.11/python-3.10.11-embed-amd64.zip
+  python_embed           3.10.11              8.2 MiB  608619f861907562  n/a

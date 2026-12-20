@@ -1,0 +1,6 @@
+scenario,kind,dataset,job_id,family,status,nearest_family,events,mean_distance
+S1_temporal,FN,lab,anom_raw_randomized,anomaly-ja3evasion,CHANGED,chromium,24,0.075
+S1_temporal,FN,lab,anom_scanner_openssl,anomaly-scanner,CHANGED,node,18,0.2517
+S2_random,FN,lab,anom_raw_randomized,anomaly-ja3evasion,CHANGED,chromium,24,0.09375
+S2_random,FN,lab,anom_scanner_openssl,anomaly-scanner,CHANGED,node,6,0.2517
+S2_random,FP,lab,node_https_16,node,NOVEL,node,8,0.0946

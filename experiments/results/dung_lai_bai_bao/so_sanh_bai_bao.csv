@@ -1,0 +1,15 @@
+﻿Chỉ số,Bài báo (CTA),Dựng lại (ThreatFox)
+Giữ lại sau khi lọc theo mã độc,77%,"99,2%"
+eSLD nằm trong Tranco (trước VirusTotal),"1,6%","1,7%"
+Dịch vụ bị lạm dụng / toàn bộ eSLD,"2,2%","1,6%"
+Báo cáo có domain bị lạm dụng,"33,1%","11,6%"
+URL nằm trên dịch vụ bị lạm dụng,"20,9%","5,2%"
+Trung vị số báo cáo (bị lạm dụng / toàn bộ),3 / 1,2 / 1
+Trung vị số ngày được báo cáo,27 / 1,0 / 0
+Domain chỉ một nguồn báo cáo,"97,1%","96,6%"
+C&C ở dịch vụ bị lạm dụng,"58,2%","61,6%"
+Tải nội dung ở dịch vụ bị lạm dụng,"25,7%","38,4%"
+C&C ở toàn bộ domain,"84,6%","38,9%"
+Top 20 tên miền con: bị lạm dụng / DNS động,11 / 6,16 / 12
+Trùng tên với Bảng 3 của bài báo,11 domain,6 domain
+URL còn hoạt động sau gần 3 tháng (RQ4),"91,9% / 60,1%",Không chạy (phải truy cập URL độc)

@@ -1,0 +1,44 @@
+{
+  "spearman_popularity_benign": [
+    -0.201,
+    0.11434716473015849
+  ],
+  "spearman_visibility_benign": [
+    0.175,
+    0.17012355417904151
+  ],
+  "cti": {
+    "sslbl_entries": 97,
+    "sslbl_reasons": {
+      "Tofsee": 45,
+      "Adware": 24,
+      "TrickBot": 9,
+      "Dridex": 4,
+      "Quakbot": 2,
+      "Gozi": 2,
+      "Adwind": 2,
+      "JBifrost": 1,
+      "TorrentLocker": 1,
+      "Ransomware.Troldesh": 1
+    },
+    "sslbl_lastseen_year_dist": {
+      "2018": 9,
+      "2019": 15,
+      "2020": 19,
+      "2021": 54
+    },
+    "hits_total": 1,
+    "hits_by_role": {
+      "unknown": 1
+    },
+    "hits_by_family": {
+      "unknown": 1
+    }
+  },
+  "ja4db_exact_coverage_lab_benign": 0.133,
+  "abused_service_sessions": 4,
+  "abused_service_esld": {
+    "amazonaws.com": 3,
+    "github.com": 1
+  }
+}

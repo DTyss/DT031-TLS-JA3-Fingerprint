@@ -1,0 +1,4 @@
+dataset,clienthello,profile_duy_nhat,lanh_tinh,bat_thuong,chua_ro,ch_len_min,ch_len_trung_vi,ch_len_max,cipher_trung_vi,extension_trung_vi
+ja4,96,14,89,0,7,110,508.0,2030,15.0,16.0
+lab,326,26,270,56,0,89,508.0,2259,15.0,12.0
+zeek,94,62,46,5,43,41,268.5,1747,29.0,6.0

@@ -1,0 +1,2 @@
+dataset,pcap,family,app,version,role,ja3,ja3_md5,reason,firstseen,lastseen
+zeek,tls/certificate-with-sct.pcap,unknown,,,unknown,fd80fa9c6120cdeea8520510f3c644ac,fd80fa9c6120cdeea8520510f3c644ac,Tofsee,2018-03-11 09:34:30,2021-08-11 12:34:00

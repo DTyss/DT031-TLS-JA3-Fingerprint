@@ -1,0 +1,5 @@
+dataset,pcap,sni,esld,family,app,role,ja4
+zeek,postgresql/psql-aws-ssl-preferred.pcap,database-1.cyx4x7yvdoay.us-east-1.rds.amazonaws.com,amazonaws.com,openssl-app,psql,benign,t13d311000_e8f1e7e78f70_1f22a2ca17c4
+zeek,postgresql/psql-aws-ssl-require-15432.pcap,database-1.cyx4x7yvdoay.us-east-1.rds.amazonaws.com,amazonaws.com,openssl-app,psql,benign,t13d311000_e8f1e7e78f70_1f22a2ca17c4
+zeek,postgresql/psql-aws-ssl-require.pcap,database-1.cyx4x7yvdoay.us-east-1.rds.amazonaws.com,amazonaws.com,openssl-app,psql,benign,t13d311000_e8f1e7e78f70_1f22a2ca17c4
+ja4,https3-301-get.pcap,www.github.com,github.com,unknown,,unknown,t10d230100_6a57a6f57151_000000000000

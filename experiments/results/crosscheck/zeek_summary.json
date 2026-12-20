@@ -1,0 +1,50 @@
+{
+  "zeek": {
+    "image_id": "sha256:f661517074a37a58b132c1b533f65b898d1ca292f0a716a5271781e20f30387d",
+    "seconds_wall_docker": null,
+    "zeek_ssl_rows": 134,
+    "zeek_rows_with_ja3": 132,
+    "zeek_tcp_rows_with_ja3": 103,
+    "zeek_udp_rows_with_ja3_out_of_scope": 29,
+    "ours_streams": 97,
+    "matched": 97,
+    "only_ours": 0,
+    "only_zeek": 6,
+    "ja3_agree": 96,
+    "ja4_agree": 97,
+    "ja3s_agree_where_both": 87,
+    "seconds_wall_estimated_from_log_mtime": 1869
+  },
+  "ja4": {
+    "image_id": "sha256:f661517074a37a58b132c1b533f65b898d1ca292f0a716a5271781e20f30387d",
+    "seconds_wall_docker": null,
+    "zeek_ssl_rows": 82,
+    "zeek_rows_with_ja3": 82,
+    "zeek_tcp_rows_with_ja3": 30,
+    "zeek_udp_rows_with_ja3_out_of_scope": 52,
+    "ours_streams": 152,
+    "matched": 30,
+    "only_ours": 122,
+    "only_zeek": 0,
+    "ja3_agree": 30,
+    "ja4_agree": 30,
+    "ja3s_agree_where_both": 30,
+    "seconds_wall_estimated_from_log_mtime": 67
+  },
+  "lab": {
+    "image_id": "sha256:f661517074a37a58b132c1b533f65b898d1ca292f0a716a5271781e20f30387d",
+    "seconds_wall_docker": 99.99,
+    "zeek_ssl_rows": 326,
+    "zeek_rows_with_ja3": 326,
+    "zeek_tcp_rows_with_ja3": 326,
+    "zeek_udp_rows_with_ja3_out_of_scope": 0,
+    "ours_streams": 326,
+    "matched": 326,
+    "only_ours": 0,
+    "only_zeek": 0,
+    "ja3_agree": 326,
+    "ja4_agree": 326,
+    "ja3s_agree_where_both": 286
+  },
+  "note": "zeek/ja4: lần chạy đầu chưa đo thời gian; ước lượng = chênh lệch mtime thư mục log đầu/cuối. Chỉ so khớp dòng ssl.log có proto=tcp (QUIC/DTLS ngoài phạm vi). Lệch JA3 ở DS-Z: tls/hrr.pcap – gói zkg ja3 cộng dồn extension của 2 ClientHello trong cùng kết nối. LAB: pcap tách lại với snaplen 262144 (bản đầu dùng snaplen 1500 khiến Zeek coi gói loopback lớn là bị cắt)."
+}

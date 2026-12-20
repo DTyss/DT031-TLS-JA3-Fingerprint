@@ -1,0 +1,11 @@
+nam,cong_trinh,nhiem_vu,chi_so,gia_tri,nhom,doi,trich_abstract
+2016,Husák và cộng sự,nhận diện client HTTPS từ danh sách cipher suite,nhận diện,95.4,da_biet,10.1186/s13635-016-0030-7,"retrieve client types from 95.4 % of HTTPS network traffic"
+2018,Sirinam và cộng sự,nhận diện website qua Tor (closed world),accuracy,98.0,da_biet,10.1145/3243734.3243768,"attains over 98% accuracy on Tor traffic without defenses"
+2019,Liu và cộng sự (FS-Net),phân loại 18 ứng dụng,TPR,99.14,da_biet,10.1109/INFOCOM.2019.8737507,"99.14% TPR, 0.05% FPR"
+2020,van Ede và cộng sự (FlowPrint),nhận diện ứng dụng di động,accuracy,89.2,da_biet,10.14722/ndss.2020.24412,"app recognition ... accuracy of 89.2%"
+2022,Lin và cộng sự (ET-BERT),phân loại dịch vụ trên CSTNET-TLS 1.3,F1,97.4,da_biet,10.1145/3485447.3512217,"CSTNET-TLS 1.3 to 97.4%"
+2023,Luxemburk và Čejka,phân loại dịch vụ TLS (CESNET-TLS22),accuracy,97.04,da_biet,10.1016/j.comnet.2022.109467,"achieved 97.04% classification accuracy"
+2018,Taylor và cộng sự,nhận diện 110 ứng dụng sau 6 tháng,accuracy,96.0,chua_thay,10.1109/TIFS.2017.2737970,"identify them six months later with up to 96% accuracy"
+2018,Sirinam và cộng sự,nhận diện website qua Tor (open world),recall,94.0,chua_thay,10.1145/3243734.3243768,"0.99 precision and 0.94 recall on undefended traffic"
+2020,van Ede và cộng sự (FlowPrint),phát hiện ứng dụng chưa từng thấy,precision,93.5,chua_thay,10.14722/ndss.2020.24412,"detect previously unseen apps with a precision of 93.5%"
+2023,Luxemburk và Čejka,phát hiện dịch vụ chưa từng thấy (FPR 5%),tỉ lệ phát hiện,91.94,chua_thay,10.1016/j.comnet.2022.109467,"detected 91.94% of unknown services with 5% false positive rate"

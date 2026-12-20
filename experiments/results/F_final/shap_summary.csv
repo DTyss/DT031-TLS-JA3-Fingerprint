@@ -1,0 +1,5 @@
+scenario,status,ciphers,extensions,groups,sig_algs,versions,ec_point_formats
+S1_temporal,CHANGED,0.0226,0.056,0.0078,0.03,0.0036,0.0
+S1_temporal,NOVEL,0.2365,0.1775,0.069,0.0926,0.0352,0.0017
+S2_random,CHANGED,0.0057,0.0276,0.007,0.0026,0.0032,0.0
+S2_random,NOVEL,0.2452,0.1978,0.0826,0.1022,0.0357,0.0098

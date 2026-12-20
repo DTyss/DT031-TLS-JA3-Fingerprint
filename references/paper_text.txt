@@ -1,0 +1,1381 @@
+
+
+===== PAGE 1 =====
+Computers & Security 149 (2025) 104182
+ContentslistsavailableatScienceDirect
+Computers&Security
+journalhomepage:www.elsevier.com/locate/cose
+Webofshadows:Investigatingmalwareabuseofinternetservices
+MauroAllegrettaa,GiuseppeSiracusanob,RobertoGonzálezb,MarcoGramagliaa,∗,
+JuanCaballeroc
+aUniversityCarlosIIIofMadrid,AvenidaUniversidad30,Leganés,28911,Madrid,Spain
+bNECLaboratoriesEurope,Kurfürsten-Anlage36,Heidelberg,69115,Baden-Württemberg,Germany
+cIMDEASoftwareInstitute,CampusMontegancedos/n,PozuelodeAlarcon,28223,Madrid,Spain
+A R T I C L E I N F O A B S T R A C T
+Keywords: Internet Web and cloud services are routinely abused by malware, but the breadth of this abuse has not
+CTI beenthoroughlyinvestigated.Inthiswork,wequantitativelyinvestigatethisabusebyleveragingdatafrom
+Malware theCyberThreatAlliance(CTA),where36securityvendorssharethreatintelligence.WeanalyzeCTAdata
+collected over 4 years from January 2020 until December 2023 comprising over one billion cyber-security
+observationsfromwhereweextract7.7MURLsand1.8Mdomainsrelatedtomalware.Wecomplementthis
+datasetwithanactivemeasurementwhereweperiodicallyattempttodownloadthecontentpointedoutby
+33,876recentlyreportedmaliciousURLs.
+Weinvestigatethefollowingquestions.HowgeneralizedismalwareabuseofInternetservices?Howdo
+domainsofabusedInternetservicesdiffer?ForwhatpurposeareInternetservicesabused?andHowlongdo
+maliciousresourcesremainactive?
+Amongothers,weuncoverabroadabuseaffecting22KdomainsofInternetservices,thatInternetservices
+arelargelyabusedforenablingmalwaredistribution,andthatmaliciouscontentinInternetservicesremains
+activelongerthanonmaliciousdomains.
+1. Introduction With this practical security problem in mind, a wealth of research
+has explored malware and the network infrastructure that supports it
+The Internet has woven itself into the fabric of modern society, (e.g.,Bayer et al.,2009;Canali et al.,2013;Nappa et al.,2013;Rossow
+shaping the way we work, communicate, and entertain. A key role et al., 2013; Kührer et al., 2014; Lindorfer et al., 2014; Wang et al.,
+for this transformation has been played by the advent of Web and
+2014; Metcalf and Spring, 2015; Thomas et al., 2016; Lever et al.,
+cloud services (Internet services for short), whose versatile nature
+2017; Cozzi et al., 2018; Ugarte-Pedrero et al., 2019; Li et al., 2019;
+has revolutionized data storage, application hosting, and collaborative
+Alrawi et al.,2021;Huh et al.,2022;van Liebergen et al.,2023;Yao
+workflows. However, the benefits that Internet services offer in terms
+et al.,2023). These works often report malware abusing a specific type
+of cost, infrastructure sharing, and ease for setting up new services,
+have also been noticed by attackers that are increasingly abusing them
+of Internet service such as cloud hosting services where attackers can
+for setting up the infrastructure needed to support their malware-based
+obtain cheap virtual machines (Nappa et al.,2013;Canali et al.,2013;
+nefarious goals (Anon,2024a,b,c) Wang et al.,2014;Liao et al.,2016), dynamic DNS providers offering
+As a result, one important security concern that comes with the free subdomains (Lever et al.,2017), and social networks (Roy et al.,
+abuse of Internet services is that it significantly hampers the effec- 2021). However, none of these works focused on investigating the scope
+tiveness of widely deployed defences such as blocklists, which need to of the abuse of Internet services by malware. Most related to this goal
+carefully gauge how to block malicious resources in benign services, is recent research byYao et al.(2023) that proposed a concolic engine
+as the side effects of blocking the service may be significant, or even to run malware, identify the benign Web applications the malware
+disruptive, so the abuse needs to be reported to the service provider and connects to, and classify the type of abuse by the malware. The authors
+the attack can continue until the provider verifies the abuse and takes run 10K malware samples identifying the abuse of 29 Web applications.
+action. Furthermore, abusing Internet services allows the attackers
+Despite the value of their findings, malware likely abuses a much larger
+to swiftly reconstruct their infrastructure even when the malicious
+number of benign services and it is not efficient to run malware samples
+resource is taken down.
+∗ Corresponding author.
+E-mail address: mgramagl@it.uc3m.es(M. Gramaglia).
+https://doi.org/10.1016/j.cose.2024.104182
+Received 12 July 2024; Received in revised form 27 September 2024; Accepted 24 October 2024
+Available online 4 November 2024
+0167-4048/© 2024 The Authors. Published by Elsevier Ltd. This is an open access article under the CC BY-NC license ( http://creativecommons.org/licenses/by-
+nc/4.0/ ).
+
+===== PAGE 2 =====
+M. Allegretta et al. Computers & Security 149 (2025) 104182
+to discover them. Thus, a broader analysis of the problem is necessary 2. CTA dataset
+to complement their results.
+To address this issue, in this work, we leverage the privileged To provide a large-scale, longitudinal view of the usage of public
+vantage point of the threat exchange of the Cyber Threat Alliance cloud services for malware spreading we leverage CTI data coming
+(CTA) (Anon, 2023a), a not-for-profit organization that comprises 36 from the Cyber Threat Alliance (CTA) (Anon, 2023a). CTA is a non-
+cybersecurity solution providers. In the CTA threat exchange, members
+profit organization of cybersecurity providers whose goal is to share
+share their threat intelligence, generating over 10 million cybersecurity
+threat intelligence directly among the members, as opposed to through
+observations monthly. Those observations are collected from real-world
+a central third party like VirusTotal (VT) (Anon, 2023b). Currently,
+36 worldwide members belong to the CTA including antivirus vendors,
+scenarios worldwide through an amalgamation of sources including
+network device manufacturers, CTI aggregators, and network operators.
+endpoint security solutions, honeypots, and security operation cen-
+We obtain data from the CTA exchange where CTA members share the
+ters (SOCs). We analyze data from the CTA exchange collected over
+threat intelligence.
+4 years from January 2020 until December 2023. The data comprises
+Our CTA exchange dataset spans 4 years from the start of January
+over one billion STIX objects from where we extract 112M malware-
+2020 through the end of 2023. Data in the CTA exchange is shared us-
+related indicators namely URLs, domains, IP addresses, and file hashes.
+ing the Structured Threat Information Expression (STIX) format (Anon,
+We focus our analysis on the network infrastructure abused by the 2023c) version 2.0. STIX uses a graph model with two primary object
+malware, specifically on the 7.7M URLs and 1.8M domains in our types: STIX Domain Objects (SDOs) correspond to the graph nodes
+malware-related dataset. Using this dataset we answer the following and STIX Relationship Objects (SROs) are the edges. Our STIX dataset
+main research questions: comprises over one billion objects: 486M SDOs connected by 615M
+(RQ1) How effectively a looking glass such as the CTA exchange SROs.
+can capture the malware abuse of Internet services? Our analysis Fig. 1illustrates the total number of objects submitted each month
+uncovers 22K domains of Internet services being abused by malware, a to the CTA exchange over our study period, with each object having a
+much larger impact that was indicated by prior work (Yao et al.,2023). unique identifier and data fields that depend on its type. We observe
+While only 2.2% of all the domains associated with a malware incident that the total volume remains pretty stable over time, maintaining a
+belong to Internet Services, they account for one-third of all reports monthly object count always exceeding 10M.
+that include a domain and 20.9% of the reported URLs. The figure also includes the volume of submissions for the four
+(RQ2) What are the differences between domains of abused In-
+object types most relevant to this work:
+ternet services and malicious domains?Domains of Internet services • The Indicator SDO contains a pattern that can be used to de-
+achieve higher popularity (i.e., are reported more often) and higher
+tect attacks. For example, the pattern network-traffic:protocols
+visibility (i.e., are reported by more CTA members) than malicious = ‘UDP’ AND ipv4-addr:value = ‘112.184.32.238’ AND network-
+domains. Domains of abused Internet services receive a median of three traffic:dst_port = ‘7724’ captures traffic being sent to IP address
+reports and have a median reporting period (i.e., days from the first to 112.184.32.238 on destination port 7724/udp. An Indicator ob-
+the last report) of 27 days, compared to a median of one report and a ject may contain multiple cyber-observables, which is how STIX
+single day for all reported domains. refers to indicators of compromise (IOCs) such as IP addresses,
+(RQ3) For what purpose are Internet services abused?We clas- URLs, domain names, and file hashes.
+sify the usage of domains using the attack patterns CTA members assign • TheMalwareSDO contains the name assigned to a malicious sam-
+to them. We observe 58.2% domains of Internet services linked to ple by the CTA member that contributes to the object. This name
+command-and-control (C&C), 25.7% to malicious content downloads, typically corresponds to either the label returned for a sample by
+and 15.9% to other attacks. In contrast, across all reported domains, a specific security product (e.g., Win.Trojan.Agent-1388676) or a
+84.6% are linked to C&C and 7.2% to malicious content downloads. cleaned family name (e.g., Ramnit).
+We also examine the file extension in the 7.7M reported URLs finding • The Attack Pattern SDO captures Tactics, Techniques, and Pro-
+that the most prevalent content are Windows executables (30.0%), cedures (TTPs) employed by the attackers such as ‘‘Malicious
+webpages (16.4%), Word documents (8.3%), archives (3.6%), PDF
+Software Download’’ or ‘‘Custom Command And Control’’, along
+documents (2.9%), and images (2.1% including JPEG and PNG).
+with an optional identifier from an external TTP taxonomy like
+CAPEC (Anon,2023d).
+(RQ4) How long do malicious resources remain active? To
+• TheRelationshipSRO captures a link between a source SDO and
+address this question we perform an active measurement where we
+a target SDO. The most common relationship type is Indica-
+attempt to download the content pointed by 33,876 recently reported
+tor:indicates:Malware (47% of all relationships) which assigns
+URLs. We find that only 14.7% of the URLs are active by the time
+a malware name to an Indicator object, followed by Indica-
+they are reported to CTA, that 77% of those active URLs belong to
+tor:indicates:AttackPattern (39%) that assigns an attack pattern
+Internet services, and that active URLs decay slowly with 84.6% of
+to an Indicator object.
+them being still active nearly 3 months after they were reported.
+Our results show that malicious content in Internet services remains
+Each object can specify its origin using two fields. The standard
+active longer compared to all reported domains. For attackers, abusing
+created_by_ref STIX field contains the ID of the organization that first
+Internet services not only lowers the infrastructure cost but also allows
+created the object, which may not be a CTA member. In 2021, the
+CTA added a custom x_cta_submitted_by field that captures the ID of
+them to safeguard their malicious resources for longer.
+the CTA member that submits the object. According to this field, there
+Overall the paper is structured as follows: in Section 2 we discuss
+were 31 CTA contributing members in 2021, 36 in 2022, and 35 in
+the data we analyze in this work: the dataset obtained by the CTA,
+2023. The number of object creators was slightly larger: 21 in 2020,
+and the related STIX ecosystem, describing the methodology we used
+39 in 2021, 46 in 2022, and 36 in 2023. As we detail in Section 5,
+to distinguish between malicious and abused services. In Section3we we acknowledge that this data source comes from a set of well-defined
+characterize properties of the abused services domains. In Section 4 publishers which is covering a large fraction of the possible threats, but
+we focus on the analysis of the URLs extracted from the CTA dataset, it may also be biased towards malicious domains and popular abused
+discussing their lifespan and content. We discuss in Section5the Ethics service that have been reported more often by the members. While this
+and Limitations of our work, and in Section6we review related works. makes the takeaways of this paper suitable for the Threat Intelligence
+We conclude in Section 7 summarizing the takeaways addressing the landscape, its generalization to the whole Internet should be further
+research questions. analyzed.
+2
+
+===== PAGE 3 =====
+M. Allegretta et al. Computers & Security 149 (2025) 104182
+Fig. 1. Top STIX Object types.
+Table 1 cyberattacks and because malicious files are the most reported IOCs in
+Unique IOC values extracted from STIX Indicator objects before and after filtering CTA.
+for malware-related IOCs.
+To focus on the malware, we filter the full IOC dataset by keeping
+IOC Full Filtered
+only IOCs extracted from Indicator SDOs that are linked to a Malware
+File (SHA256) 98,614,650 97,280,703 SDO through a Relationship SRO. The right side ofTable 1summarizes
+URL 9,031,822 7,748,618
+the filtered dataset. The filter retains 77% of the IOCs (highlighting that
+IP 9,418,455 3,669,596
+FQDN 15,144,619 2,003,275 malware-related IOCs dominate the CTA data), reducing the number of
+eSLD 13,941,508 1,797,382 IOCs from 146M to 112M. The largest reduction is in the number of
+Total 146,151,054 112,499,574 FQDNs, which are most often reported without an associated malware
+object. This effect is due to the CTA members not reporting a malware
+name for this IOC type, as they are associated with threats other
+than malware, such as Domain Generation Algorithms (DGAs). After
+2.1. IOC dataset
+a thorough analysis of this item, we reduce by 84.4% the number of
+FQDNs. As we will analyze in Section3.4the heterogeneity of the type
+The most important information contained in the CTA are theIndi-
+of attacks and exclusion of those related to malware download (such as
+cator SDOs associated with a specific threat. Indicator objects contain
+Command and Control) as a consequence of the filtering methodology
+a pattern field defining a detection rule for malicious behavior. We
+impact on the number of IP addresses retained by the malware-related
+use regular expressions to extract from the pattern field the IOCs,
+IOC dataset with almost a 60% reduction
+namely file hashes, URLs, fully qualified domain names (FQDNs), and
+IP addresses. CTA members can report malicious files using different
+2.3. Abused services dataset
+hashes. We extract SHA256 file hashes (98M), MD5 (83M), SHA1
+(84M), SHA512 (12M), and SHA384 (7M). Most often, the same file
+To answer the research questions we pose, we need to understand to
+is reported with multiple hashes in the same pattern, but it is also
+what extent the abuse of benign Internet services by malware happens
+possible that different CTA members report different hashes for the
+at scale. As a first step we decide to identify Internet services by their
+same sample. Thus, we use the number of unique SHA256 file hashes as domain (i.e., eSLD). For clarity throughout the paper we use the term
+a lower bound on the number of distinct malicious files in the dataset. abused serviceto refer to an Internet service where an attacker has up-
+Table 1 summarizes our IOC dataset, which comprises 146M dis- loaded some content that may violate the service’s terms of use (ToU) or
+tinct IOC values. The most commonly reported IOC types are files the legislation of the hosting country. Abused services cover two cases.
+with 98M (SHA256) file hashes, followed by 15.1M FQDNs, 9.4M IP First, many Internet services allow users to upload content that becomes
+addresses, and 9M URLs. FQDNs and IP addresses can be reported by publicly available through a URL of the Internet service. Examples
+themselves (15.1M and 9.4M, respectively) or inside URLs (455K and of such services include image-hosting services (e.g., InstagramAnon,
+401K respectively). 2024d, Flickr Anon, 2024e), cloud storage services for hosting varied
+From each FQDN, we extract its Effective Second Level Domain file types (e.g., MEGA Anon, 2024f, Google Drive Anon, 2024g), and
+(eSLD) that corresponds to the part of the FQDN that identifies a realm blog hosting services (e.g., Blogspot, Blogger Anon, 2024h). In some
+of administrative autonomy, authority, or control within the Internet. cases, the Internet service leases an entire subdomain to a user, so that
+For example, the eSLD for www.amazon.com is amazon.com and the all URLs under that subdomain point to content the user may have
+eSLD for www.amazon.co.uk is amazon.co.uk. We extract the eSLD uploaded (e.g., myblog.blogspot.com). For services that allow user-
+from an FQDN using the tldextract library (Anon, 2023e), which uploaded content, if the user uploads malicious content (e.g., a malware
+uses Mozilla’s Public Suffix List (Mozilla,2023) for identifying the eSLD executable) we consider that the Internet service is being abused.
+boundary. Overall, the 15.1M FQDNs belong to 13.9M eSLDs. Second, an abused service may be a compromised domain on which
+attackers exploit a vulnerability (e.g., stored XSS, weak credentials) that
+2.2. Malware filtered dataset allows them to upload content. Since the domain was compromised,
+and may not even be designed to host user-uploaded content, the
+In addition to the extracted IOCs, the CTA dataset is also a rich domain is abused.
+source of threat intelligence about a variety of cyberattacks such as Thus, to answerRQ1we apply a popular approach for identifying
+malware, phishing, and vulnerability exploitation. While there is a benign and malicious domains. We first query a service like VirusTotal
+broad range of analyses that could be performed using it, we focus (VT) (Anon, 2023b) that scans user-reported domains using multiple
+on malware because malware is a fundamental enabler for many other security tools, applying a threshold on the number of detections the
+3
+
+===== PAGE 4 =====
+M. Allegretta et al. Computers & Security 149 (2025) 104182
+Fig. 2. Most reported abuse domains.
+domain receives (e.g.,Peng et al.,2019). Instead, for an abused service, Table 2
+detections should happen in specific URLs or subdomains pointing to Top 20 domains by number of reports.
+the malicious uploaded content. However, if the domain queried to VT eSLD Tranco rank Reports Creators Top20
+corresponds to the eSLD of an Internet service, then it could have no baiming728.com ✗ 1,173,111 1 1.0
+(or very low) detections, as the service itself is benign. Unfortunately, cloudfront.net 106 688,266 12 46.0
+we cannot query all 1.8M eSLDs in our malware-filtered dataset to
+a
+lc
+l
+i
+i
+r
+y
+c
+u
+.n
+n
+e
+cs
+t
+.com 3
+✗
+53 6
+3
+8
+6
+2
+3
+,
+,
+2
+7
+0
+7
+7
+5
+1
+4
+1 2
+1
+3
+1
+.
+.
+0
+0
+VT since this number is beyond our VT API query limit. To address dealbigdata.com ✗ 224,613 6 6.0
+this issue, we first use the Tranco 1M domain popularity list (Pochat glzip.com 562,118 203,169 7 12.0
+et al.,2018) to identify 27,028 (1.6%) domains that have been reported discordapp.com 820 190,353 12 41.0
+to the CTA, are related to a malware SDO, and belong to popular
+mediafire.com 291 171,953 12 33.0
+kpzip.com 680,346 167,937 7 14.0
+Internet services.1 Since it is possible that some malicious domains
+netai.net 121,129 164,772 6 14.0
+could have made it into the Tranco list, we then query these 27K blackievirus.com ✗ 155,790 4 9.0
+domains to VT and remove domains with at least four detections. We yolox.net ✗ 144,360 5 7.0
+use a threshold larger than zero to account for potential erroneous tietuku.com 969,836 139,394 5 17.0
+detections by security tools, as recommended by prior work (Zhu et al.,
+zhongguohao123.com ✗ 123,183 6 12.0
+amazonaws.com 5 119,712 15 16.0
+2020). This filtering step leaves 22,480 domains that form ourabused zol.com.cn 794 107,222 7 12.0
+services dataset comprising popular domains that have received no or ddns.net 572 105,205 16 6.0
+very low detections, indicating that they are not malicious. Thus, we bejnz.com ✗ 89,652 4 5.0
+classify as abused-services eSLDs that are popular (i.e., in the Tranco
+ow5dirasuek.com ✗ 89,463 5 23.0
+migsel.com ✗ 85,373 4 7.0
+top 1M list) and not reported as malicious (i.e., not flagged by at least
+four security engines in VirusTotal).
+Furthermore, it is important to note that abused services do not
+necessarily need to be globally popular, i.e., may not appear in the or FQDN corresponding to each eSLD. We call each such Indicator
+Tranco list. For example, it is possible that abused domains are locally object a report for the domain. We observe that 71% of the domains
+popular (i.e., popular in specific geographic regions) but not popular are reported only once, 97.2% fewer than 10 times, and 99.3% under
+enough across all regions to make it into the Tranco list (Ruth et al., 100 times. Interestingly, while the majority of domains are reported
+2022a,b). It is also possible for attackers to abuse or compromise only once, or a mere few times, there are 111 domains that have
+little-known domains, e.g., new domains that still have not gained been reported in excess of 10,000 times. Within this group, 68 (61.3%)
+popularity. Thus, our abused domains dataset does not contain all domains are present in our abused domains dataset and 43 (38.7%)
+abused domains reported to the CTA, but rather a subset of those. Thus, are not. Overall, the median number of reports for abused domains
+as a quantitative answer toRQ1, we can say that there are at least 22K is three, while for all reported domains is only one. Furthermore,
+benign Internet services abused by malware, which is a lower bound while abused domains comprise only 2.2% of the reported domains,
+on the total number of abused services in the CTA data. they are responsible for one-third (33.1%) of all domain reports. Thus,
+domains for popular Internet services are reported more frequently
+3. Domain analysis likely because they provide for the attacker an easier and cheaper
+resource to use for hosting spoofed malicious content and also because
+After having identified the abused services in the previous section, in general they cannot be outright blocked at the domain level or URL
+we now analyze the differences between the 22K abused domains level, thus living for longer periods of time.
+and the entire set of malware-related domains reported to CTA in the Next, in Table 2 we present the 20 most frequently reported do-
+context of RQ2. Throughout this section, the terms domain and eSLD mains. For every listed domain, the table captures the rank in the
+will be used interchangeably and we will useFQDN to refer to domain Tranco list, the number of times it has been reported, the number of
+names inclusive of their respective subdomains. creators of those reports, and the number of months that the domain
+was within the top 20 most reported domains. The table contains three
+3.1. Domain popularity domains that are not in our abused domains dataset, but they stay
+fewer months among the most reported domains (11 months maximum)
+As a measure of the popularity of a domain within the CTA ex- compared to benign services (minimum of 12 months), possibly because
+change, we compute the frequency with which a domain is reported. they are removed from service or taken down.Fig. 2illustrates the top
+For this, we count the number of Indicator objects that feature a URL 10 abused domains for each month. Overall, the most reported abused
+domains display stability.
+As an alternative metric for domain popularity, we define the do-
+1 The Tranco list used is from March 22, 2023. main reporting period as the number of days between the first time and
+4
+
+===== PAGE 5 =====
+M. Allegretta et al. Computers & Security 149 (2025) 104182
+Fig. 3. CDF for the domain reporting period, i.e., number of days between first and last report for a domain. Dashes lines capture domains with more than 10 reports.
+Fig. 4. Heatmap of the probability of being an abused domain, according to the number of reports and the number of different publishers.
+the last time a domain is reported. Domains only reported once have a different sets of attackers, their cumulative abuse is more likely to be
+reporting period of zero.Fig. 3shows the CDF for the domain reporting observed and reported by security vendors.
+period for abused domains (solid red line), all reported domains (solid The results show very little overlap between what is reported by
+blue line), as well as for domains reported more than 10 times (dashed different CTA members, likely indicating that they observe largely
+lines). We observe that 39.7% of abused domains are reported only different cyberattacks. This underscores the crucial benefit of collab-
+once (indicating a reporting period of zero) compared to 74.1% for orative threat intelligence sharing to increase cyberattack coverage.
+overall domains. The median reporting period is 27 days for abused The fact that different security vendors largely collect disjoint sets of
+domains and a single day across all domains. When we filter out IOCs has been observed in prior work in the context of blocklists (Li
+very short-lived domains reported less than 10 times (represented with et al.,2019), two commercial threat intelligence feeds (Bouwman et al.,
+dashed lines), the median reporting period for abused domains jumps 2020a), and when comparing files in VT with those observed in the
+to 691 days compared to 275 days for all reported domains. telemetry of a large AV vendor (van Liebergen et al.,2023). However,
+our vantage point allows us to establish the disjoint visibility between
+3.2. Domain visibility
+36 security vendors, a much larger number of vendors than in previous
+works.
+Next, we investigate the visibility of the domains among CTA mem-
+3.3. Subdomains
+bers, i.e., the number of CTA members that report each domain. The
+vast majority of domains (97.1%) have been reported solely by one
+As a next step towards domain characterization, this section an-
+vendor, with 2.0% reported by two vendors, and a mere fraction
+alyzes the reported subdomains, i.e., FQDNs under the same eSLD.
+(less than 1%) by three or more vendors. Remarkably, there is no
+Overall, 99.7% of the domains in the filtered dataset do not have
+domain in the dataset reported by more than 16 vendors, even though
+any subdomain reported (beyond the domain itself). However, the
+there are 36 security vendors actively reporting. This limitation in the distribution has a long tail with 240 domains with more than 100
+reporting breadth encompasses even widely popular benign domains FQDNs reported. Of those, 104 (43.5%) are abused domains.
+(e.g.,amazonaws.com). Table 3shows the top 20 domains by number of subdomains. The
+Fig. 4offers a composite view of the domains (either abused or not) analysis of this results answers RQ3 as 11 of the 20 most abused
+offering an answer toRQ2in terms of popularity and visibility. The hor- domains inTable 3 correspond to 6 dynamic DNS providers (ddns.net,
+izontal axis captures domain visibility (i.e., the number of reporters), duckdns.org, no-ip.biz, eu.org, no-ip.org, hopto.org) that allow third
+while the vertical axis quantifies domain popularity (i.e., the number parties to lease subdomains under their domain. Thus, they are an
+of reports). Theheat color captures the percentage of domains in each example of a legitimate service that is abused in order to provide
+bucket that are in the abused domains dataset. This visualization shows a cheap and evasive way to spread malware as well as perpetrate
+a noticeable trend: domains that enjoy higher visibility and popularity another kind of attacks such as C2C communication from a victim to
+are more likely to be benign abused domains (as indicated by the yellow the mutable attacker’ servers subdomains (Anon,2024i), a web hosting
+color). Intuitively, since popular Internet services may be abused by platform (weebly.com), a free software download portal (05cg.com),
+5
+
+===== PAGE 6 =====
+M. Allegretta et al. Computers & Security 149 (2025) 104182
+Table 3 we summarize those attack patterns into 3 categories: Command and
+Top 20 domains by reported subdomains. Control (C&C), Download, and Other. Finally, we assign to each domain
+eSLD Tranco rank FQDN URL the attack pattern with the largest number of reports linked to the
+ddns.net 572 22,759 3977 domain. This approach can categorize 35.8% of the domains, with the
+zhongguohao123.com ✗ 10,937 71,880 remaining domains not being linked to any of the 30 attack patterns.
+weebly.com 206 7,936 12,008
+Fig. 5 shows the cumulative fraction of domains assigned to each
+duckdns.org 440 6,318 3489
+05cg.com 581,244 5,223 28,334 category where domains are sorted by decreasing the number of reports
+no-ip.biz 11,574 4,612 728 so that the most reported domains are added to the left of each subfig-
+bitbucket.com 131,054 4,418 178 ure. When considering all domains (rightmost point at x=100%), 58.2%
+readme.io 24,632 3,923 0 of abused domains are linked to C&C and 25.7% to downloads, with
+eu.org 4,103 3,607 329
+caohang.com.cn ✗ 3,373 8081 15.9% being linked to other attack patterns. For all reported domains
+ohtheigh.cc ✗ 3,372 0 (regardless of the domain being in the abused domains dataset), C&C
+liaochuo.com ✗ 3,078 5631 more clearly dominates being assigned to 84.6% of domains compared
+no-ip.org 7,553 3,066 548 to 7.2% in the Download category. Thus, most reported domains are
+cloudfront.net 106 2,889 363,362
+linked to C&C, but the fraction is lower for abused domains (58.2%)
+9xiazaiqi.com ✗ 2,666 4334
+secondphone.org ✗ 2,431 0 compared to all domains (84.6%), as abused domains are more often
+hopto.org 8,742 2,379 773 used for hosting malicious content (25.7% versus 7.2%). When consid-
+scdd.ru ✗ 2,365 2419 ering instead the most reported domains (points at x=10%), the fraction
+statinfo.cc ✗ 2,281 0 of domains linked to downloads is significantly larger with the most
+acq42.com ✗ 2,150 3009
+reported abused domains actually being linked more often to malicious
+downloads (47.4%) than to C&C (27.2%).
+a source code repository service (bitbucket.com), a service offering 3.5. Abused domain categorization
+hubs for developers to share documentation (readme.io), and a DDoS-
+protection service (cloudfront.net). The subdomains of these services In addition to the discussion in Section3, we analyze what kind of
+are being regularly abused by attackers in their activities. In cases services are being abused adding context toRQ3. To classify domains,
+where each subdomain clearly corresponds to a different user such as we leverage the information available in the 22K VT reports. VT runs
+in dynamic DNS services and theweebly.comhosting platform, the ma- user-submitted domains through various commercial providers that cat-
+licious subdomains could be added to blocklists operating at the FQDN egorize the domains into classes that roughly capture industrial sectors
+level, avoiding side effects on subdomains from other benign users. (e.g., Information Technology, Education, Games). We observe 11 such
+Otherwise, reporting the abusive subdomain to the domain owner is providers used by VT. For each provider, Fig. 6 shows the fraction
+the most viable option. of domains for which the provider outputs at least one category. The
+Interestingly, two of the domains not in our abused domains dataset provider with the highest coverage is Forcepoint, which classifies 82%
+(zhongguohao123.com, caohang.com.cn) share subdomain structure of the 22K domains, followed by Xcitum (72%), and BitDefender (68%).
+with 05cg.com domain. Their subdomains are composed of 5 digits A provider may output multiple categories for the same domain. To
+under the xc subdomain (e.g.,48156.xc.zhongguohao123.com,54373. obtain a category for each domain, we favor the coverage criteria.
+xc.caohang.com.cn,44702.xc.05cg.com). Manual analysis of their web- For each domain, we first assign the category from the provider with
+sites shows that these sites list the same ‘‘abuse’’ phone numbers the largest coverage (i.e., Forcepoint). If that provider does not return
+indicating that they are owned by the same entity, even if they list a category for the domain, we move to the next provider in terms
+different company names and Chinese ICP website registration identi- of coverage, and so on until a category is found. Since categories
+fiers. Using these subdomain patterns we identify a total of 39 domains used by each provider may not map one-to-one, we manually build a
+(summarized in Table 4) that belong to the operation as they share mapping to solve disagreements. Using this methodology, we are able
+Web content, abuse phone numbers, or historical TLS certificates. All to categorize 95% of the 22K domains into 63 categories. For each of
+these sites have a large number of reported URLs pointing to hosted these categories,Fig. 7shows the probability density function of being
+executables. We analyze URLs and the content they host in Section4. ranked in the specific range of the Tranco 1M list. Each domain is
+weighted by the number of reports it receives. The most popular cate-
+3.4. Domain usage gory is Information Technology (accounting for 21.0% of the domains),
+followed by Business/Economy (16.1%), Education (6.4%), and Adult
+To understand how domains are used by the attackers , and answer (6.1%). As highlighted earlier, in general we observe the distribution is
+toRQ3, we examine the Relationship SROs linking Indicator SDOs con- skewed towards higher ranks for most categories, showing how attacks
+taining domain IOCs with AttackPattern SDOs. For example, consider generally target highly popular domains. Exceptions are categories with
+a Relationship object that links an Indicator object, which contains significant geographical components such as News and Media, Business
+the domain discordapp.com and a file hash, with an Attack Pattern and Economy, Cultural Institutions, and Real Estate, all of which show
+SDO containing the ‘‘Malicious Software Download‘‘ attack pattern. In a more spread behavior.Table 5shows the top 5 reported domains for
+this case, we can associate the attack pattern todiscordapp.comsince the top 10 categories by total number of domains in the category. The
+the relationship likely indicates Discord is being abused to host the table captures the diverse range of popularity of abused domains, e.g., 6
+malicious file. Additional relationship objects may linkdiscordapp.com domains in the Tranco top 1K and 7 domains with a rank larger than
+to other attack patterns. 500,000.
+Overall, the dataset comprises 13.9M AttackPattern SDOs contain-
+ing 253,394 unique attack patterns. The large number of attack patterns 4. URL analysis
+(253K) is due to some CTA members creating patterns with unique
+identifiers in them such as ‘‘CVE-2018-20062-scanner-9e534d95-2d73- To go beyond flat block-listing and search for better-suited risk
+4b6d-8bf4-2a71546b03dd’’. Such attack patterns, as well as other cap- mitigation againstabused services, it is important to estimate how long
+turing behaviors observed during malware execution, are not related they can elude blocking and through which resources, answering both
+to domains. To address these issues, we first manually examine the RQ3andRQ4. In this section, we investigate how long malicious URLs
+attack patterns identifying 30 that are applicable to domains. Then, remain active after they are submitted to CTA and what kind of data
+6
+
+===== PAGE 7 =====
+M. Allegretta et al. Computers & Security 149 (2025) 104182
+Table 4
+Operation domains.
+eSLD Tranco Reports Creators FQDNs URLs First report Last report
+016272.com ✗ 851 2 54 66 2021-02-09 2022-10-29
+03nq.com ✗ 1,357 4 74 222 2020-03-06 2022-10-28
+05bq.com ✗ 9,672 3 213 1,910 2020-01-31 2023-01-13
+05cg.com 581,244 81,311 6 5,228 28,343 2020-02-23 2023-06-27
+08an.com ✗ 727 3 50 58 2020-03-04 2023-01-22
+17yyba.com ✗ 1,255 3 60 217 2020-02-23 2022-10-29
+222bz.com ✗ 3,874 2 55 390 2020-02-16 2022-10-29
+246546.com ✗ 3,917 3 202 291 2020-04-03 2022-10-29
+41gw.com ✗ 8,200 3 321 635 2020-02-26 2023-04-25
+7878j.com ✗ 201 2 5 19 2020-04-12 2022-10-31
+789msw.com ✗ 4,261 3 262 397 2020-01-29 2023-04-25
+7wkw.com ✗ 18,045 4 1,109 2,574 2020-02-24 2023-04-25
+987soft.com ✗ 1,521 3 56 124 2020-03-10 2023-04-25
+9xiazaiqi.com ✗ 35,343 5 2,668 4,335 2020-01-29 2023-06-17
+acq42.com ✗ 5,094 2 2,155 3,014 2020-07-27 2023-05-05
+ahyessoft.com ✗ 854 3 63 99 2020-03-04 2023-04-25
+cangpie.com ✗ 6,029 3 702 1,183 2020-03-03 2023-04-25
+caohang.com.cn ✗ 13,908 2 3,375 8,086 2020-08-31 2023-06-21
+chouchuai.com ✗ 6,818 4 786 1,954 2020-03-17 2023-04-25
+chuairan.com 129,707 10,652 4 636 3,117 2020-02-29 2023-03-18
+diafeng.cn ✗ 4 1 3 4 2020-08-21 2020-08-21
+gongnou.com ✗ 1,958 2 107 140 2020-06-29 2022-10-29
+hen360.com ✗ 1,393 4 437 608 2020-03-17 2023-04-25
+iziyo.com ✗ 1,851 3 74 380 2020-01-26 2022-10-29
+k70k.com ✗ 85 1 10 10 2021-07-30 2023-04-25
+liaochuo.com ✗ 14,432 4 3,075 5,630 2020-02-26 2023-05-29
+mieseng.com ✗ 19,715 6 746 4,404 2020-01-29 2023-06-22
+nszmz.com 164,440 1,973 3 177 351 2020-03-05 2023-01-13
+snwxn.com ✗ 2,098 3 229 514 2020-01-29 2023-04-25
+tduou.com ✗ 1,247 3 61 163 2020-03-03 2023-04-25
+tudown.com ✗ 7,943 3 297 566 2020-03-03 2023-04-25
+waizhuai.com ✗ 3,793 2 606 1,953 2020-03-11 2023-04-25
+xrzzk.com ✗ 3,637 3 306 810 2020-03-07 2023-04-25
+zhongguohao123.com ✗ 12,3125 6 10,942 71,958 2020-08-28 2023-06-29
+ziz66.com ✗ 3,913 4 220 65 2020-03-17 2023-04-25
+Fig. 5. Attack pattern assigned to abused domains (left) and all reported domains (right).
+they host. These questions cannot be solely answered by analyzing CTA Benign vs malicious. Of the 7.7M URLs, 2.7M (35.8%) contain domains
+data. Thus, we complement our analysis by periodically downloading that are not in the abuse list, 1.3M (17.18%) are abused domains, and
+the content of 33,876 URLs submitted to CTA. As a first step, we 3.6M (47.05%) contain an IP address. We measure the number of new
+analyze the 7,7M URLs in the filtered dataset in Section 4.1, present URLs of each type reported every month (Fig. 8), which shows that
+our download methodology in Section 4.2, analyze the availability of
+in many months more URLs are reported for abused domains than for
+the downloaded URLs in Section4.3, and examine the type of content
+other domains. We conclude that while abused domains are only 2.2%
+downloaded in Section 4.4 to provide additional analysis to the one
+obtained by the static IoC dataset.
+of all domains, they contribute a much larger fraction (20.9%) of the
+reported URLs.
+4.1. Reported URLs
+Popularity and visibility. Most URLs have few reports with 89.7% of
+Fig. 8presents the number of new URLs reported each month and
+the URLs being reported only once, 5.2% twice, and 5.1% three or
+the split into abused and IP addresses. We first analyze the 7.7M URLs more times. URLs are largely reported by a single CTA member (99.6%)
+in the filtered dataset examining the fraction of malicious and benign with only 0.4% URLs being reported by more than one member. We
+URLs, URL popularity and visibility, and the type of content they may conclude that similar to domains, CTA members observe largely disjoint
+host. sets of malicious URLs.
+7
+
+===== PAGE 8 =====
+M. Allegretta et al. Computers & Security 149 (2025) 104182
+Fig. 6. The fraction of covered 22K eSLD in the VT categorization engines.
+Type of content. As a first step towards answering what kind of con-
+tent the reported URLs host, we examine the file extension in the
+URLs. Of the 7.7M URLs, 85.3% have a filename with an extension.
+Table 6 shows the 10 most prevalent extensions. The most prevalent
+content are Windows executables (30.0% of all URLs including EXE
+and DLL), webpages (16.4%), documents (8.3% including DOC and
+DOCX), archives (3.6% including ZIP, RAR, and JAR), PDF documents
+(2.9%), and images (2.1% including JPEG and PNG). We also observe
+that the dataset is not specific to Windows as there are 1.1% URLs for
+Linux ELF executables. These results show that the reported URLs are
+most used for delivering malicious software, but they host many other
+types of content. Using the file extension for content identification has
+the advantage that we can identify the content hosted by currently
+inactive URLs, but it has some limitations such as that 17.9% of URLs
+do not have a file extension, that we cannot identify the content of
+archives, and that the attackers could change the extension for evasion.
+To address these limitations, we next present our methodology for
+downloading a subset of recently reported URLs.
+4.2. Download methodology
+As mentioned before we downloaded over a period of two months
+(from May 11, 2023, until July 11, 2023) all 33,876 URLs reported to
+CTA within 10 min of its appearance. Consequently, we expect our first
+download attempt to occur nearly simultaneously with other vendors
+that fetch data from CTA (except the one publishing the information).
+Furthermore, the URLs were added to a work list to be periodically
+re-downloaded as capacity was available. Over the two months, we
+collected 33,876 URLs belonging to 8,478 FQDNs and 6,022 eSLDs.
+The number of URLs per domain is low with 69.8% of the 6,022
+domains having only one URL, 489 (8.1%) have at least 5 URLs, and
+138 (2.3%) have at least 20 URLs. The number of downloads for each
+URL varies depending on the day they first appear in the CTA feed
+and the daily available capacity. Overall, our infrastructure performed
+105,309 download attempts, an average of 3.1 downloads per URL.
+To check the evolution over a longer time frame, in October 2023 we
+re-downloaded all URLs that were active on July 11.
+Table 7captures the fraction of URLs by protocol and whether the
+URLs belong to abused domains or not. Abused domains account for
+54.2% of the URLs reported over those two months. Thus, even if only
+2.2% of all domains in the filtered dataset are abused, over these two
+Fig. 7. The popularity of each category in the analyzed dataset. months abused domains contribute more than half of all reported URLs.
+8
+
+===== PAGE 9 =====
+M. Allegretta et al. Computers & Security 149 (2025) 104182
+Table 5
+Top 5 eSLDs for the most popular categories.
+Category eSLD Tranco rank Reports Creators
+cloudfront.net 106 688266 12
+aliyuncs.com 353 682,207 11
+Information technology glzip.com 562,118 203,169 7
+amazonaws.com 5 119,712 15
+7654.com 590,136 41,679 7
+zol.com.cn 794 107,222 7
+shzhanmeng.com 306,920 56,208 7
+Business/economy muxin.fun 375,114 31,073 7
+kkdownload.com 516,386 20,103 7
+xiangtatech.com 143,621 14,619 1
+uni-linz.ac.at 63,817 8,806 2
+caltech.edu 2,403 5,968 2
+Education cam.ac.uk 931 24,84 2
+ntp.org 588 1,927 2
+polytechnique.fr 33,407 1,719 2
+drsnysvet.cz 978,810 4,998 1
+jo-jo.ru 446,890 2,698 1
+Adult dating.com 47,049 2,252 1
+sadistic.pl 17,387 1,736 1
+ero-kawa.com 342,935 1,661 1
+6lugq4fy.com 61,550 25,029 3
+userdrive.me 170,411 7,009 2
+Media sharing dstud.io 154,485 5,293 3
+react.domains 183,521 4,154 1
+chinavipsoft.com 453,752 2,478 5
+flingtrainer.com 12279 12,332 4
+gry-online.pl 21,989 11,334 1
+Games gamedl.ru 120,995 7,424 2
+cheathappens.com 24,616 6,484 9
+taojike.com.cn 25,677 5,539 5
+suning.com 6,199 3,747 5
+ryokorouter.com 803,899 1,458 1
+Shopping blackhawk.com 179,943 625 1
+dmm.com 2,180 597 1
+befrugal.com 44,660 521 1
+wiocha.pl 125,331 18,379 1
+filmeserialeonline.org 13,477 1,802 1
+Entertainment 42.pl 15,540 1,299 2
+lostfilm-hd720.ru 51,387 1,252 1
+trainerscity.com 131,055 727 2
+netai.net 121,129 164,772 6
+hol.es 20,691 60,730 6
+Hosting comuf.com 188,706 59,605 3
+comxa.com 157,420 52,138 5
+host-ed.net 943,777 32,010 3
+ks.gov 11,060 431 1
+kemdikbud.go.id 4,029 238 3
+Government chinatax.gov.cn 147,634 235 1
+hcg.gov.cn 22,872 212 1
+biamt.edu.cn 21,086 207 1
+Fig. 8. New URLs reported each month (blue line), as well as the subset of those containing an abused domain (red line) and the subset containing an IP address (orange line).
+(For interpretation of the references to color in this figure legend, the reader is referred to the web version of this article.)
+9
+
+===== PAGE 10 =====
+M. Allegretta et al. Computers & Security 149 (2025) 104182
+Table 6
+Top 10 extensions in URLs of the filtered dataset. Table 9
+Extension All Abused Other Type of content downloaded from active URLs.
+exe 1,645,244 (21.23%) 523,652 (39.33%) 1,121,592 (17.48%)
+Type URLs Abused Other
+html 1,271,629 (16.41%) 20,591 (1.55%) 1,251,038 (19.50%) Archive 2,037 (43.0%) 1,784 (49.9%) 253 (23.2%)
+None 1,142,317 (14.74%) 188,797 (14.18%) 953,520 (14.86%) Executable 1,628 (34.3%) 1,236 (33.9%) 392 (36.0%)
+dll 681,434 (8.79%) 6,328 (0.48%) 675,106 (10.52%) Webpage 478 (10.1%) 251 (6.9%) 227 (20.8%)
+doc 484,011 (6.25%) 344 (0.03%) 483,667 (7.54%) Image 235 (5.0%) 125 (5.0%) 108 (9.9%)
+pdf 228,932 (2.95%) 37,763 (2.84%) 191,169 (2.98%) Other 362 (7.6%) 254 (7.0%) 110 (10.1%)
+rar 220,733 (2.85%) 176,726 (13.27%) 44,007 (0.69%)
+zip 187,924 (2.43%) 104,115 (7.82%) 83,809 (1.31%)
+docx 158,842 (2.05%) 101 (0.01%) 158,741 (2.47%)
+xls 154,506 (1.99%) 492 (0.04%) 154,014 (2.40%)
+were inactive. Of the initially active URLs, 254 (0.7% of all) became
+later inactive likely due to the malicious content being taken down. Of
+Table 7 the initially inactive URLs, 165 (0.5%) later became active, likely due to
+Split of downloaded URLs by protocol used. a transient download failure that was fixed.3 The results depict a clear
+URLs Abused Other
+dichotomy in the data: the bulk of the URLs were never active (84.8%)
+HTTP 19,370 (57.2%) 5,189 (15.3%) 9,317 (27.5%) or always active (14.0%) with only 0.7% transitioning from inactive
+HTTPS 14,506 (42.8%) 13,179 (38.9%) 6,191 (18.3%)
+to active. The fact that over 84% of the URLs are inactive by the time
+Total 33,876 (100%) 18,368 (54.2%) 15,508 (45.8%)
+they are reported points to short-lived URLs that become obsolete even
+before they are published. An alternative explanation would be that
+Table 8 the URLs are detected or reported too late by the CTA members. Of the
+URL availability from May 11, 2023, until July 11, 2023. inactive URLs, 19.0% had a status code of zero (i.e., the domain did not
+URLs Abused Other resolve or the request timed out), and the rest returned 4** (45.2%) or
+Inactive 28,717 (84.8%) 14,445 (78.6%) 14,272 (92.0%) 5** (35.8%) errors.
+A
+Be
+c
+c
+ti
+a
+v
+m
+e
+e inactive
+4
+2
+,
+5
+7
+4
+4 0
+(0
+(
+.7
+1
+%
+4.0
+)
+%) 3
+1
+,
+6
+6
+0
+5 0
+(0
+(
+.9
+1
+%
+9.9
+)
+%) 1
+9
+,
+4
+0 9
+(0
+0
+. 6
+(7
+%
+.0
+)
+%)
+There is a significant difference between the fraction of active
+Became active 165 (0.5%) 113 (0.6%) 52 (0.3%) content in benign services (19.9%) and malicious domains (7.0%).
+Thus, by abusing popular services attackers not only save in attack
+infrastructure but also increase the lifetime of their malicious content.
+This likely happens because benign domains cannot be blocked and
+A surprisingly high 14,506 (42.8%) URLs use HTTP, with the remaining
+it takes time for malicious content to be reported and removed from
+57.2% using HTTPS. There is a clear difference between abused services
+benign services.
+where HTTP comprises 27.7% of the URLs and other domains where
+HTTP constitutes 60.1%.
+We re-download the 4,740 URLs that were active on July 11 at the
+The download infrastructure uses the Splash headless browser beginning of October, finding that 4,010 URLs (84.6%) are still active.
+(Anon, 2023f). Redirects are followed from the initial URL observed Of the still active URLs, 3,355 belong to abused domains. Thus, after
+in the CTA feed to the final landing URL. If any URL in the redirection nearly 3 months, 91.9% of the URLs in abused Internet services are
+chain does not answer (e.g., domain does not resolve, no HTTP response still active, compared to 60.1% of the URLs for other domains. This
+is received) a status code of zero is returned.2 Otherwise, the status indicates that malicious content hosted in benign services decays more
+code and HTTP headers of the final response in the redirection chain slowly. This result again highlights the benefits for attackers of abusing
+are saved. If the final content is a webpage, its contents are saved in benign Internet services, as the malicious content hosted in benign
+an HTTP Archive (HAR) (Anon, 2023g) file, and a screenshot of the services is removed too slowly.
+webpage is taken. If the content is not a webpage (e.g., a URL directly
+pointing to an archive) the SHA256 hash of the content is computed Popular services with active URLs. Some of the abused popular services
+and the content is removed to minimize the storage requirements as have a significantly large fraction of active URLs.Fig. 9displays the top
+downloaded files can be large. The downloads are performed from a 20 abused domains (with at least 20 active URLs) sorted by fraction of
+university network. active URLs. Among these 20 domains, there are 6 download portals for
+free software (nirsoft.net,winfuture.de,pesk.top,diakov.net,kuai8box.
+4.3. URL availability com,soft98.ir), 4 game portals that provide game cheats (ggmania.com,
+flingtrainer.com, sharemods.com, gamedl.ru), 4 source code reposi-
+In this section, we move forward answering RQ4. We say that a tories (githubusercontent.com, sourceforge.net, bitbucket.org, github.
+URL isinactivewhen a download attempt happens if the received status com), 3 file lockers for storing any kind of file (anonfiles.com,filen.io,
+code is zero (i.e., the domain did not resolve or the request timed out) mediafire.com), a mail provider (mail.ru), an instant messaging tool
+or corresponds to an error (i.e., 4** or 5**). Alternatively, we say that (discordapp.com), and a DDoS protection service (cloudfront.net). Of
+a URL is active if the HTTP status code is 200 and some content was those, 19 domains have over 40% of the reported URLs still active and
+downloaded from the URL. A URL may return a 200 status code and only CloudFront has a very small fraction of active URLs. For example,
+a webpage indicating an error occurred, e.g., that the resource was
+all URLs in the gaming site ggmania.com are active, likely indicating
+not found. We build a regular expression to identify such error pages
+that content is never taken down from the website. The high active
+capturing error patterns empirically observed after manual inspection
+URL ratio of these 19 services points to differences in what content
+of the HTML and screenshots of those corner cases and change the
+they may consider malicious and how they may react to reports for
+status of the download to inactive when a match is found.
+removing malicious content.
+Table 8 summarizes the URL availability. On the first download
+attempt, only 4,994 (14.7%) URLs were active while 28,882 (85.3%)
+3 Still, our crawler can be evaded through cloaking on the IP address, as
+2 DNS resolutions use the public CloudFare (1.1.1.1) and Google (8.8.8.8) we crawl from a single subnet, as well as by requiring specific Referer values.
+name servers. We consider these cases as limiting factors of our methodology.
+10
+
+===== PAGE 11 =====
+M. Allegretta et al. Computers & Security 149 (2025) 104182
+Fig. 9. Top 20 domains (with at least 20 downloaded URLs) by fraction of active URLs.
+Fig. 10. Content downloaded from the top 20 domains by number of active URLs.
+4.4. Downloaded content 5. Limitations and ethics
+In this section, we analyze the type of content downloaded from the Selection bias. While data analyzed in this work offers an unprece-
+active URLs. By default, we label an active URL with the MIME type in dented vantage point to analyze malware operations in the wild, the
+the Content-Type header of the HTTP response. However, websites may conclusions are still subject to the quality of the data and the shar-
+return a 200 status code and a download webpage that requires clicking ing policies that CTA members implement. One potential bias in our
+a button to download the content. To classify these cases (without study is that our data comes from a single source: the CTA exchange.
+having to build a dedicated downloader for each website), for each However, we argue that each vendor can be considered a separate
+URL that returns a 200 status code and HTML content, if the URL has data source and that the aggregation of data from multiple vendors
+a filename with an extension then we label the URL instead with the increases the diversity and coverage of the data. Another concern is
+default MIME type for that extension. that most of the CTA members are based in Western countries, which
+Table 9 summarizes the type of content downloaded. The most could introduce a biased view towards attacks targeting those countries
+commonly downloaded content are archives (zip, rar, x-rar, x-rar- and popular services in those regions. We argue that, even if Western
+compressed, x-7z-compressed, x-zip-compressed) which comprise companies may dominate the CTA, some CTA members are interna-
+43.0% of the downloaded content, followed by executables (applica- tional companies with millions of customers in many countries across
+tion/binary, octet-stream, x-msdos-program, x-msdownload, x-ms-dos- different continents. While some locations may be over- and under-
+executable, x-dosexec) with 34.3%, webpages (10.1%), and images represented, we still expect fairly good geographical coverage. For
+(5.0%). Other types of content (e.g., PDF documents, JSON data) are example, previous academic works using telemetry data from a single
+collected from 7.6% of downloads. For the other domains, the distri- CTA member show that it covers over 200 ISO country codes (Dambra
+bution is different with executables (36.0%) being the most commonly et al., 2023; Kotzias et al., 2019). Of course, we cannot discard that
+downloaded content and webpages (20.8%) being nearly as popular as there could be a selection bias in the data vendors share with CTA,
+archives (23.2%). We decompress a subset of the downloaded archives e.g., if they shared data from North America, but not from Asia.
+from active URLs observing that they most often contain executables
+Evasion. Our crawler uses the User-Agent of a recent version of Chrome
+(possibly together with other files). Thus, most URLs reported in CTA
+and the Splash headless browser supports JavaScript. Still, our crawler
+are used for delivering malicious Windows executables, although a
+can be evaded through cloaking on the IP address, as we crawl from a
+variety of other content is also provided.
+single university subnet, as well as by requiring specific Referer values
+Fig. 10 shows the type of content downloaded from the same 20
+potentially affecting conclusion drawn forRQ3andRQ4.
+domains inFig. 9. The most frequently downloaded content per domain
+are archives (10 domains) and executables (8). Since the archives most Content type detection. Our analysis of the type of content being hosted
+often contain executables, the results again point to popular benign is based on the filename extension in the URLs and, for URLs that
+services being widely abused by attackers to host malicious executables. were active, on the MIME types returned by the HTTP servers in the
+11
+
+===== PAGE 12 =====
+M. Allegretta et al. Computers & Security 149 (2025) 104182
+Content-Type header. This approach allows us to guess the type of exchanges (Thomas et al., 2016; Bouwman et al., 2022). Our data
+content hosted by URLs that were inactive at the time of crawling. differs in coming from the CTA exchange where 36 security vendors
+However, it also has some limitations such as the file extension and the participate. In contrast to open exchanges (Bouwman et al., 2022),
+server-provided MIME type being spoofable by the attacker for evasion CTA members need to be vetted security vendors and are required to
+and the server-provided MIME type being potentially incorrect due contribute data.
+to server misconfigurations. To address these limitations, downloaded A common theme in works analyzing the malware network infras-
+content could be run through file type identification tools such as tructure is the abuse by malware of benign Internet services. These
+TRiD (Pontello,2024j). include cloud hosting services where attackers can obtain cheap vir-
+tual machines (Nappa et al., 2013; Canali et al., 2013; Wang et al.,
+Unpopular domains. Our analysis of the abuse of Internet services by
+2014; Liao et al., 2016), dynamic DNS providers offering free subdo-
+malware focuses on popular domains. As acknowledged in Section 2,
+mains (Lever et al.,2017), portals that host free software (Rivera et al.,
+our abused domains dataset is a subset of all abused domains reported
+2019), and social networks (Roy et al., 2021). Most related to our
+to CTA since we do not include domains outside of the Tranco top
+work is recent research by Yao et al. (2023) that runs 10K malware
+1M ranking. To estimate how much we may be leaving out, we have
+samples in a concolic engine to classify how malware abuses 29 Web
+downloaded the VT reports for 10K uniformly sample non-Tranco
+applications. Our work complements their analysis by uncovering a
+domains (rank > 1M). Of those 32% have zero detections and thus can
+much larger 22K Internet services abused by malware.
+safely be considered benign. This indicates that we may be significantly
+Also related are works studying the vectors through which
+underestimating the number of abused domains. To better estimate the
+malware and potentially unwanted programs (PUP) are distributed
+number of abused domains we could leverage ML classifiers to identify
+public domains and attacker-controlled domains (Maroofi et al.,2020;
+including drive-by-downloads (Wang et al., 2006; Provos et al.,
+De Silva et al.,2021). Unfortunately, those classifiers use features very
+2008; Nappa et al., 2013; Grier et al., 2012), pay-per-install (PPI)
+specific to their dataset (e.g., to VT reports inDe Silva et al.,2021) that
+networks (Caballero et al., 2011; Kotzias et al., 2016), download-
+cannot be directly extracted from our CTA dataset.
+ers (Invernizzi et al., 2014; Kwon et al., 2015; Ife et al., 2019),
+and mobile application markets (Kotzias et al.,2021). Our work does
+Reproducibility. While the CTA data is not publicly available, there are not analyze the kill chain leading to infections but instead analyzes
+36 CTA members with access to the data. Academic researchers could malware-related reported domains and URLs. Also related are works
+collaborate with any of those vendors to reproduce or re-evaluate our analyzing whether some IP ranges and autonomous systems host
+results. Furthermore, the CTA has a partnership program that allows unusually large amounts of malicious activity (Stone-Gross et al.,2009;
+other institutions to access the dataset (Anon, 2024k). It is important Shue et al., 2011; Wang et al., 2014). Since IP addresses are highly
+to note that while we argue for increased and more effective sharing of dynamic (e.g., due to hosting providers), our work instead focuses on
+CTI data, such sharing does not necessarily have to be done publicly. the analysis of malware-related domains and URLs.
+Making threat data public facilitates sharing. However, it is possible
+to increase threat data sharing without making threat data public. In 7. Takeaways and conclusions
+particular, the CTA is a private threat data sharing exchange, where
+members share data without making it publicly available. The more We have analyzed, from an empirical perspective, the network in-
+vendors that join, the greater the value of the CTA exchange. While frastructure used in malware-related cyberattacks and in particular the
+private data sharing is potentially not as impactful as public data abuse by malware of benign Internet services. We retain the following
+sharing, it is arguably better than no sharing. takeaways, which answer to ourRQsas follows.
+Ethics. Throughout this research, we have rigorously assessed the ethi- The abuse of Internet services is prevalent. We observe 22K Internet
+cal dimensions of our data collection, analysis, and subsequent presen-
+services being abused by malware-related activities, which is a lower
+tation. Our primary dataset is devoid of any personal or inappropriate
+bound on the total number of abused services reported to the CTA. This
+data, ensuring the safeguarding of privacy. At no point during this
+answer toRQ1and shows that the abuse is much more widespread than
+research were malware samples distributed or executed, ensuring the
+what was previously reported (Yao et al.,2023) and that limiting the
+safety and integrity of all systems involved. Furthermore, our active
+impact of malware-related activities requires the involvement of service
+data collection methodologies resulted in a negligible traffic incre-
+providers as domains of Internet services cannot be simply blocklisted
+ment for the services we contacted, ensuring no unintentional service
+by ISPs and corporate networks, as further discussed below.
+disruptions or performance degradation.
+Blocklist granularity. Blocklists are widely used to stop malicious com-
+6. Related work munication on the end networks quickly. Different blocklists (and
+different CTA members) may report domains at different granularities,
+A wealth of research has explored malware and the network infras- i.e., URL, FQDN, eSLD, SLD, or all of them. Given the wide abuse of
+tructure that supports it (e.g., Bayer et al., 2009; Canali et al., 2013; Internet services we observe, the blocklist granularity is fundamental
+Nappa et al.,2013;Rossow et al.,2013;Kührer et al.,2014;Lindorfer for understanding the side effects of blocking. For example, blocking
+et al., 2014; Wang et al., 2014; Metcalf and Spring, 2015; Thomas myproject.github.com significantly differs from blocking github.com.
+et al., 2016; Lever et al., 2017; Cozzi et al., 2018; Ugarte-Pedrero Currently, when a blocklist reports an eSLD, it is unclear if the reporter
+et al.,2019;Li et al.,2019;Alrawi et al.,2021;Huh et al.,2022;van considers the whole domain malicious/compromised or simply some
+Liebergen et al., 2023; Yao et al., 2023). One way to classify these (unspecified) resource. Blocklist granularity needs to be explicit. Our
+works is by the origin of the data they analyze. Some works run a large recommendation is that blocklist contributors (or CTA members in our
+number of malware samples in a sandbox and examine the network context) should always report at the finest granularity they can. In
+traffic the samples generate (Rossow et al., 2013; Lever et al., 2017; particular, it is always better to report a malicious URL than its FQDN,
+Yao et al., 2023). Other works obtain malware network indicators and it is better to report a malicious FQDN than its ESLD or SLD. This is
+from external blocklists (Kührer et al.,2014;Metcalf and Spring,2015; so because the coarser granularity can be later extracted during analysis
+Li et al., 2019), crowdsourced datasets (Moore and Clayton, 2008), from the more fine-grained data, while some contextual data is lost
+and commercial feeds (Ugarte-Pedrero et al., 2019; Bouwman et al., in the coarser granularity, e.g., that only some subdomains of an SLD
+2020b;van Liebergen et al.,2023). Most related to our work is recent may be malicious. Furthermore, the impact of blocking a domain is
+research that examines indicators shared through threat intelligence currently unknown. We need novel solutions to estimate such impact.
+12
+
+===== PAGE 13 =====
+M. Allegretta et al. Computers & Security 149 (2025) 104182
+Blocklisting limitations. As the answers toRQ3andRQ4suggest there Acknowledgements
+are cases where domain blocklists cannot work. For example,
+discordapp.comhosts content from different users on the same FQDN The work conducted by UC3M is supported by theSpanish Ministry
+and the URLs simply contain randomized identifiers. Domain blocklists of Economic Affairs and Digital Transformation through the UNICO 5G
+cannot block malicious content in Discord without totally blocking I+D project, 6G-RIEMANN. This work was also partially funded by the
+the Discord service. URL blocklists could work but they require MITM Spanish Government’s MCIN/AEI/10.13039/501100011033/ through
+interception given the prevalence of HTTPS traffic. grants TED2021-132464B-I00 (PRODIGY) and PID2022-142290OB-I00
+(ESPADA), co-funded by the European Union’s ESF, EIE, FEDER, and
+Reporting may be insufficient. The alternative to network blocking is re-
+NextGeneration funds.
+porting to the Internet service the abuse and hoping for the provider to
+NEC’s contributions are funded by the European Union’s Horizon
+take the content down. We measure that malicious content in Internet
+Research & Innovation Action (RIA) programme under grant agreement
+services remains active longer than on malicious domains and that after
+No. 101136024 (Empyrean) and No. 101139285 (Natwork). The latter
+nearly 3 months of being reported, 91.9% of the initially active URLs has also been funded by the Smart Networks and Services Joint Un-
+in benign services are still active. We also observe that some services dertaking (SNS JU). Funding for APC: Universidad Carlos III de Madrid
+never deactivate URLs reported in the CTA even months after their (Agreement CRUE-Madroño 2024).
+publishing date. This raises questions about what fraction of the content
+is being reported to the services, whether the services are willing to
+Data availability
+take the content down, and whether the response is fast enough. More
+research is necessary to address these questions and awareness of this
+The authors do not have permission to share data.
+problem should be raised in the security community.
+Malware hosting abuse. In the context of RQ2 we conclude that do-
+References
+mains are predominantly reported to the CTA due to being involved in
+C&C and malware hosting and distribution. Abused domains are signif-
+Alrawi, O., Lever, C., Valakuzhy, K., Snow, K., Monrose, F., Antonakakis, M., et al.,
+icantly more reported as being involved in malware hosting and distri- 2021. The Circle Of Life: A Large-Scale Study of The IoT Malware Lifecycle. In:
+bution (25.7% of abused domains) compared to other domains (7.2%). USENIX Security Symposium.
+Thus, abuse domains are often used as free hosting for malicious and Anon, 2023a. Cyber threat alliance.https://www.cyberthreatalliance.org/.
+other unwanted software. This fact has been also corroborated by our
+A
+A
+n
+n
+o
+o
+n
+n
+,
+, 2
+2
+0
+0
+2
+2
+3
+3
+c
+b
+.
+.
+S
+V
+tr
+i
+u
+ru
+c
+s
+tu
+T
+r
+o
+e
+t
+d
+al .
+th
+h
+r
+t
+e
+t
+a
+p
+t
+s :
+i
+/
+n
+/
+f
+w
+or
+w
+m
+w
+at
+.v
+io
+ir
+n
+u
+e
+st
+x
+o
+p
+t
+r
+a
+e
+l
+s
+.c
+si
+o
+o
+m
+n
+/
+.
+.
+https://oasis-open.github.io/cti-
+active analysis, which found that the vast majority of URLs pointed to
+documentation/stix/intro.html.
+executable files. Anon, 2023d. Common attack pattern enumerations and classifications.https://capec.
+mitre.org/.
+Sharing is important to achieve wide coverage. Given the little overlap Anon, 2023e. Tldextract.https://github.com/john-kurkowski/tldextract.
+of indicators reported by different security vendors, sharing initiatives Anon, 2023f. Splash - a javascript rendering service.https://github.com/scrapinghub/
+such as CTA are critical. However, even with more than 30 security splash.
+vendors joining forces, over 97% of domains are reported by only one
+Anon, 2023g. Save all network requests to a HAR file.https://developer.chrome.com/
+docs/devtools/network/reference/.
+vendor. This provides little confidence to the data user that the report Anon, 2024a. BBC NEWS |technology |bloggers battered by viral storm —
+is not a false positive. One option would be for CTA members to post news.bbc.co.uk. http://news.bbc.co.uk/2/hi/technology/6970368.stm. (Accessed
+confirmations of indicators reported by other members, thus increasing 12 July 2024).
+the confidence in the original report.
+Anon
+—
+, 20
+m
+24
+a
+b
+lw
+.
+a
+C
+r
+l
+e
+o
+b
+u
+y
+d
+t
+-
+e
+b
+s
+a
+.c
+s
+o
+ed
+m .
+ma
+h
+lw
+tt
+a
+p
+r
+s
+e
+:/
+i
+/
+s
+w
+o
+w
+n
+w
+t
+.
+h
+m
+e
+a
+r
+l
+i
+w
+se
+a
+.
+r e
+H
+b
+o
+y
+w
+te s
+c
+.c
+a
+o
+n
+m
+y
+/
+o
+b
+u
+l o
+s
+g
+e
+/
+c
+b
+u
+u
+re
+si n
+y
+e
+o
+s
+u
+s
+r
+/ 2
+b
+0
+u
+2
+s
+2
+in
+/
+e
+0
+s
+7
+s
+/
+?
+Sharing should be timely. The main conclusion related to RQ4 is the
+c
+1
+l
+2
+o u
+J
+d
+u
+-
+l
+b
+y
+a
+2
+se
+0
+d
+2
+-
+4
+m
+).
+alware-is-on-the-rise-how-can-you-secure-your-business. (Accessed
+one related to the freshness of the shared data, where over 85% of the
+Anon, 2024c. Cloud security: Report finds 68 from cloud apps — securityintel-
+reported URLs were dead when submitted to CTA. This may indicate ligence.com. https://www.facebook.com/david.bisson, https://securityintelligence.
+that defenders manage to eliminate most malicious content in a timely com/news/cloud-security-malware-cloud-apps/. (Accessed 12 July 2024).
+fashion. However, it could also indicate that there is a significant delay Anon, 2024d. Instagram.https://www.instagram.com/. (Accessed 12 July 2024).
+between detection and reporting to CTA. Timely sharing is fundamental
+A
+A
+n
+n
+o
+o
+n
+n
+,
+,
+2
+2
+0
+0
+2
+2
+4
+4
+e
+f.
+.
+M
+FL
+E
+I
+G
+C
+A
+K
+.
+R.
+ht
+h
+t
+t
+p
+t
+s
+p
+:
+s
+/
+:
+/
+/
+m
+/w
+eg
+w
+a
+w
+.io
+.f
+/
+li
+.
+c k
+(A
+r.
+c
+c
+c
+o
+e
+m
+ss
+/
+e
+.
+d
+( A
+1
+c
+2
+c e
+J
+s
+u
+s
+l
+e
+y
+d
+2
+1
+0
+2
+2 4
+J
+)
+u
+.
+ly 2024).
+for the shared information to be useful, but there could be tensions Anon, 2024g. Google drive.https://www.google.com/drive/. (Accessed 12 July 2024).
+given that data is shared among potential competitors. Anon, 2024h. Blogspot/blogger.https://www.blogger.com/. (Accessed 12 July 2024).
+Anon, 2024i. Cisco blogs. https://blogs.cisco.com/security/dynamic-detection-of-
+malicious-ddns. (Accessed 12 July 2024).
+CRediT authorship contribution statement Anon, 2024k. Cyber threat alliance partnerships.https://www.cyberthreatalliance.org/
+partnerships/.
+Mauro Allegretta:Software, Methodology, Investigation.Giuseppe
+Baye
+m
+r,
+a l
+U
+w
+.,
+a r
+H
+e
+a
+b
+b
+e
+i
+h
+b
+a
+i,
+v i
+I
+o
+.,
+r s
+B
+.
+a
+I
+l
+n
+z
+:
+a r
+L
+o
+E
+t
+E
+ti
+T
+,
+.
+D., Kirda, E., Kruegel, C., 2009. A view on current
+Siracusano: Writing – review & editing, Writing – original draft,
+Bouwman, X., Griffioen, H., Egbers, J., Doerr, C., Klievink, B., van Eeten, M., 2020b.
+Methodology, Investigation. Roberto González: Writing – review & A different cup of TI? The added value of commercial threat intelligence. In:
+editing, Writing – original draft, Validation, Supervision, Methodology, 29th USENIX Security Symposium (USENIX Security 20). USENIX Association, pp.
+Investigation. Marco Gramaglia: Writing – review & editing, Writ- 433–450, URL https://www.usenix.org/conference/usenixsecurity20/presentation/
+bouwman.
+ing – original draft, Supervision, Methodology, Investigation. Juan
+Bouwman, X., Griffioen, H., Egbers, J., Doerr, C., Klievink, B., Van Eeten, M., 2020a. A
+Caballero: Writing – review & editing, Writing – original draft, Val- different cup of TI? The added value of commercial threat intelligence. In: USENIX
+idation, Methodology, Investigation. Security Symposium.
+Bouwman, X., Pochat, V.L., Foremski, P., Goethem, T.V., Ganan, C.H., Moura, G.C.M.,
+Tajalizadehkhoob, S., Joosen, W., van Eeten, M., 2022. Helping hands: Mea-
+Declaration of competing interest suring the impact of a large threat intelligence sharing community. In: 31st
+USENIX Security Symposium (USENIX Security 22). USENIX Association, Boston,
+MA, pp. 1149–1165, URL https://www.usenix.org/conference/usenixsecurity22/
+The authors declare that they have no known competing finan-
+presentation/bouwman.
+cial interests or personal relationships that could have appeared to Caballero, J., Grier, C., Kreibich, C., Paxson, V., 2011. Measuring Pay-per-Install: The
+influence the work reported in this paper. Commoditization of Malware Distribution. In: USENIX Security Symposium.
+13
+
+===== PAGE 14 =====
+M. Allegretta et al. Computers & Security 149 (2025) 104182
+Canali, D., Balzarotti, D., Francillon, A., 2013. The Role of Web Hosting Providers Moore, T., Clayton, R., 2008. Evaluating the wisdom of crowds in assessing phishing
+in Detecting Compromised Websites. In: International Conference on World Wide websites. In: International Conference on Financial Cryptography and Data Security.
+Web. Mozilla, 2023. Public suffix list.https://publicsuffix.org/.
+Cozzi, E., Graziano, M., Fratantonio, Y., Balzarotti, D., 2018. Understanding Linux Nappa, A., Rafique, M.Z., Caballero, J., 2013. Driving in the Cloud: An Analysis of
+Malware. In: IEEE Symposium on Security and Privacy. Drive-by Download Operations and Abuse Reporting. In: Conference on Detection
+Dambra, S., Bilge, L., Kotzias, P., Shen, Y., Caballero, J., 2023. One Size Does not Fit of Intrusions and Malware & Vulnerability Assessment.
+All: Quantifying the Risk of Malicious App Encounters for Different Android User Peng, P., Yang, L., Song, L., Wang, G., 2019. Opening the blackbox of virustotal:
+Profiles. In: USENIX Security Symposium. Analyzing online phishing scan engines. In: ACM Internet Measurement Conference.
+De Silva, R., Nabeel, M., Elvitigala, C., Khalil, I., Yu, T., Keppitiyagama, C., 2021. Pochat, V.L., Van Goethem, T., Tajalizadehkhoob, S., Korczyński, M., Joosen, W., 2018.
+Compromised or {attacker-owned}: A large scale classification and study of hosting Tranco: A research-oriented top sites ranking hardened against manipulation. arXiv
+domains of malicious {urls}. In: USENIX Security Symposium. preprintarXiv:1806.01156.
+Grier, et al., 2012. ACM Conference on Computer and Communication Security. Pontello, M., 2024j. TrID - file identifier.https://mark0.net/soft-trid-e.html. (Accessed
+Huh, S., Cho, S., Choi, J., Shin, S., Lee, H., 2022. A comprehensive analysis of 27 September 2024).
+today’s malware and its distribution network: Common adversary strategies and Provos, N., Mavrommatis, P., Rajab, M.A., Monrose, F., 2008. All your iFRAMEs point
+implications. IEEE Access 10, 49566–49584. to us. In: USENIX Security Symposium.
+Ife, C.C., Shen, Y., Murdoch, S.J., Stringhini, G., 2019. Waves of malice: A longitudinal Rivera, R., Kotzias, P., Sudhodanan, A., Caballero, J., 2019. Costly Freeware: A
+measurement of the malicious file delivery ecosystem on the web. In: ACM Asia Systematic Analysis of Abuse in Download Portals. IET Inf. Secur. 13 (1), 27–35.
+Conference on Computer and Communications Security. Rossow, C., Dietrich, C., Bos, H., 2013. Large-scale analysis of malware downloaders. In:
+Invernizzi, L., Miskovic, S., Torres, R., Kruegel, C., Saha, S., Vigna, G., Lee, S.-J., International Conference on Detection of Intrusions and Malware, and Vulnerability
+Mellia, M., 2014. Nazca: Detecting Malware Distribution in Large-Scale Networks. Assessment.
+In: Network and Distributed Systems Security Symposium. Roy, S.S., Karanjit, U., Nilizadeh, S., 2021. What remains uncaught?: Characterizing
+Kotzias, P., Bilge, L., Caballero, J., 2016. Measuring PUP Prevalence and PUP sparsely detected malicious urls on twitter.
+Distribution through Pay-Per-Install Services. In: USENIX Security Symposium. Ruth, K., Fass, A., Azose, J., Pearson, M., Thomas, E., Sadowski, C., Durumeric, Z.,
+Kotzias, P., Bilge, L., Vervier, P.-A., Caballero, J., 2019. Mind your Own Business: A 2022b. A world wide view of browsing the world wide web. In: ACM Internet
+Longitudinal Study of Threats and Vulnerabilities in Enterprises. In: Network and Measurement Conference.
+Distributed Systems Security Symposium. Ruth, K., Kumar, D., Wang, B., Valenta, L., Durumeric, Z., 2022a. Toppling top lists:
+Kotzias, P., Caballero, J., Bilge, L., 2021. How Did That Get In My Phone? Unwanted Evaluating the accuracy of popular website lists. In: ACM Internet Measurement
+App Distribution on Android Devices. In: IEEE Symposium on Security and Privacy. Conference.
+Kührer, M., Rossow, C., Holz, T., 2014. Paint it Black: Evaluating the Effectiveness of Shue, C.A., Kalafut, A.J., Gupta, M., 2011. Abnormally malicious autonomous systems
+Malware Blacklists. In: International Symposium on Research in Attacks, Intrusions and their internet connectivity. IEEE/ACM Trans. Netw. 20 (1), 220–230.
+and Defenses. Stone-Gross, B., Kruegel, C., Almeroth, K., Moser, A., Kirda, E., 2009. FIRE: Finding
+Kwon, B.J., Mondal, J., Jang, J., Bilge, L., Dumitraş, T., 2015. The dropper effect: Rogue Networks. In: Annual Computer Security Applications Conference.
+Insights into malware distribution with downloader graph analytics. In: Proceedings Thomas, K., Amira, R., Ben-Yoash, A., Folger, O., Hardon, A., Berger, A., Bursztein, E.,
+of the 22nd ACM SIGSAC Conference on Computer and Communications Security. Bailey, M., 2016. The Abuse Sharing Economy: Understanding the tLmits of Threat
+pp. 1118–1129. Exchanges. In: International Symposium on Research in Attacks, Intrusions, and
+Lever, C., Kotzias, P., Balzarotti, D., Caballero, J., Antonakakis, M., 2017. A Lustrum Defenses.
+of Malware Network Communication: Evolution and Insights. In: IEEE Symposium Ugarte-Pedrero, X., Graziano, M., Balzarotti, D., 2019. A close look at a daily dataset
+on Security and Privacy. of malware samples. ACM Trans. Priv. Secur. 22 (1), 1–30.
+Li, V.G., Dunn, M., Pearce, P., McCoy, D., Voelker, G.M., Savage, S., 2019. Reading van Liebergen, K., Caballero, J., Kotzias, P., Gates, C., 2023. A Deep Dive into the
+the Tea leaves: A Comparative Analysis of Threat Intelligence. In: USENIX Security VirusTotal File Feed. In: Conference on Detection of Intrusions and Malware &
+Symposium. Vulnerability Assessment.
+Liao, X., Alrwais, S., Yuan, K., Xing, L., Wang, X., Hao, S., Beyah, R., 2016. Lurking Wang, Y.-M., Beck, D., Jiang, X., Roussev, R., Verbowski, C., Chen, S., King, S., 2006.
+malice in the cloud: Understanding and detecting cloud repository as a malicious Automated Web Patrol with Strider HoneyMonkeys: Finding Web Sites That Exploit
+service. In: Proceedings of the 2016 ACM SIGSAC Conference on Computer and Browser Vulnerabilities. In: Network and Distributed System Security Symposium.
+Communications Security. pp. 1541–1552. Wang, L., Nappa, A., Caballero, J., Ristenpart, T., Akella, A., 2014. Whowas: A
+Lindorfer, M., Neugschwandtner, M., Weichselbaum, L., Fratantonio, Y., Van platform for measuring web deployments on iaas clouds. In: Internet Measurement
+Der Veen, V., Platzer, C., 2014. Andrubis–1,000,000 apps later: A view on current Conference.
+android malware behaviors. In: International Workshop on Building Analysis Yao, M., Fuller, J., Sridhar, R.P., Agarwal, S., Sikder, A.K., Saltaformaggio, B., 2023.
+Datasets and Gathering Experience Returns for Security. Hiding in Plain Sight: An Empirical Study of Web Application Abuse in Malware.
+Maroofi, S., Korczyński, M., Hesselman, C., Ampeau, B., Duda, A., 2020. Comar: In: USENIX Security Symposium.
+Classification of compromised versus maliciously registered domains. In: IEEE Zhu, S., Shi, J., Yang, L., Qin, B., Zhang, Z., Song, L., Wang, G., 2020. Measuring and
+European Symposium on Security and Privacy. modeling the label dynamics of online {anti-malware} engines. In: 29th USENIX
+Metcalf, L., Spring, J.M., 2015. Blacklist ecosystem analysis: Spanning jan 2012 to jun Security Symposium (USENIX Security 20). pp. 2361–2378.
+2014. In: ACM Workshop on Information Sharing and Collaborative Security.
+14

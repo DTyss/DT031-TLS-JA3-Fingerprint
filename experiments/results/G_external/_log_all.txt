@@ -1,0 +1,3 @@
+== ctu13: {'clienthello': 2561, 'lanh_tinh': 0, 'bat_thuong': 2561, 'profile_lanh_tinh': 0, 'profile_bat_thuong': 6, 'nhom_lanh_tinh': 0, 'nhom_bat_thuong': 2, 'profile_chung': 0}
+== cicids2017: {'clienthello': 66305, 'lanh_tinh': 66300, 'bat_thuong': 5, 'profile_lanh_tinh': 38, 'profile_bat_thuong': 1, 'nhom_lanh_tinh': 13, 'nhom_bat_thuong': 1, 'profile_chung': 0}
+== dohbrw2020: {'clienthello': 54954, 'lanh_tinh': 51245, 'bat_thuong': 3709, 'profile_lanh_tinh': 11, 'profile_bat_thuong': 2, 'nhom_lanh_tinh': 1, 'nhom_bat_thuong': 3, 'profile_chung': 0}

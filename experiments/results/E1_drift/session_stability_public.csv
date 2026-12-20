@@ -1,0 +1,3 @@
+job_id,family,sessions,unique_ja3,unique_ja3n,unique_ja4
+ja4:tls-handshake.pcapng,chromium,64,64,4,5
+ja4:tls3.pcapng,chromium,7,7,2,2

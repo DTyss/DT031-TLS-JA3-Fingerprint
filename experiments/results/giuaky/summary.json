@@ -1,0 +1,47 @@
+{
+  "chay_luc": "2026-10-20T01:40:55",
+  "ket_thuc": "2026-10-20T01:41:50",
+  "may": "DTys",
+  "python": "3.14.4",
+  "commit": "138eb412a27035d3a7af6c65222e9347ba389295",
+  "file_trace": 809,
+  "goi_tin": 299163,
+  "giay_trich_xuat": 24.4,
+  "file_co_clienthello": 74,
+  "clienthello_tho": 98,
+  "clienthello": 94,
+  "ja3_khac_nhau": 62,
+  "ja4_khac_nhau": 62,
+  "phien_ban_tls": {
+    "TLS 1.2": 45,
+    "TLS 1.3": 20,
+    "TLS 1.0": 14,
+    "TLS 1.3 bản nháp": 13,
+    "TLS 1.1": 2
+  },
+  "tshark_trung": [
+    89,
+    89
+  ],
+  "sslbl_khop": [
+    {
+      "pcap": "tls/certificate-with-sct.pcap",
+      "sni": "www.lilawelt.net",
+      "nhan": "Tofsee"
+    }
+  ],
+  "sni_dich_vu_bi_lam_dung": [
+    {
+      "pcap": "postgresql/psql-aws-ssl-preferred.pcap",
+      "sni": "database-1.cyx4x7yvdoay.us-east-1.rds.amazonaws.com"
+    },
+    {
+      "pcap": "postgresql/psql-aws-ssl-require-15432.pcap",
+      "sni": "database-1.cyx4x7yvdoay.us-east-1.rds.amazonaws.com"
+    },
+    {
+      "pcap": "postgresql/psql-aws-ssl-require.pcap",
+      "sni": "database-1.cyx4x7yvdoay.us-east-1.rds.amazonaws.com"
+    }
+  ]
+}

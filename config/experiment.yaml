@@ -1,0 +1,67 @@
+# Cấu hình thí nghiệm DT031 – mọi tham số ảnh hưởng tới kết quả đều nằm ở đây.
+project: DT031
+title: "Phân tích fingerprint TLS/JA3 trong phát hiện client bất thường"
+
+data_sources:
+  zeek:
+    repo: https://github.com/zeek/zeek.git
+    commit: 138eb412a27035d3a7af6c65222e9347ba389295   # master 2026-09-24
+    paths: ["/testing/btest/Traces/", "/COPYING"]
+    license: BSD-3-Clause (Zeek COPYING)
+  ja4:
+    repo: https://github.com/FoxIO-LLC/ja4.git
+    commit: 16b96d95c220762cf658f67d678cda2aac95c81e   # main 2026-09-22
+    paths: ["/pcap/", "/rust/ja4/src/snapshots/", "/ja4plus-mapping.csv",
+            "/LICENSE", "/LICENSE-JA4", "/License FAQ.md", "/python/"]
+    license: "JA4 (TLS client) BSD-3-Clause; JA4+ khác theo FoxIO License 1.1 (chỉ dùng phi thương mại)"
+  sslbl:
+    url: https://sslbl.abuse.ch/blacklist/ja3_fingerprints.csv
+    license: "abuse.ch Terms of Use (CC0)"
+
+seeds: [0, 1, 2, 3, 4]          # >= 3 lần chạy theo yêu cầu đề
+
+extraction:
+  max_stream_bytes: 65536        # giới hạn đệm ghép TCP cho mỗi luồng client->server
+  include_dtls: false            # DTLS/QUIC ngoài phạm vi (xem docs/04)
+
+clustering:
+  distance: weighted_jaccard
+  feature_weights:               # trọng số cho từng tập đặc trưng của ClientHello
+    ciphers: 0.30
+    extensions: 0.30
+    groups: 0.15
+    sig_algs: 0.15
+    versions: 0.05
+    ec_point_formats: 0.05
+  linkage: average
+  distance_threshold: 0.25       # cắt dendrogram (được quét trong thí nghiệm E2)
+
+detection:
+  rare_min_sessions: 2           # baseline "rare": thấy < 2 phiên trong cửa sổ huấn luyện
+  novel_threshold: 0.25          # giá trị tham khảo chốt trước; khi đánh giá, τ* được chọn trên tập validation
+  tune_grid: [0.01, 0.60, 0.01]  # lưới để vẽ đường F1 theo τ trên validation (đầu, cuối, bước)
+  sweep: [0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50]
+
+evaluation:
+  bootstrap_iterations: 2000
+  ci_level: 0.95
+  cluster_subsample: 0.8        # E2: lấy mẫu 80% phiên (phân tầng theo job) mỗi seed
+
+# Kịch bản phát hiện (E3) – chốt TRƯỚC khi chạy, không chỉnh theo kết quả
+scenarios:
+  S1_temporal:                  # học trên phiên bản cũ, kiểm thử trên phiên bản mới
+    train_jobs: [chromium_hs_120, chromium_hs_124, chromium_hs_131,
+                 python_urllib_3.8.10, python_urllib_3.9.13, python_urllib_3.10.11, python_urllib_3.11,
+                 node_https_16, node_https_18, node_https_20,
+                 schannel_curl_mingw, schannel_powershell_5.1, opensslcli_default]
+  S2_random:                    # gán ngẫu nhiên job lành tính vào train theo seed
+    train_fraction: 0.6
+  session_holdout: 0.5          # 50% phiên của job huấn luyện được giữ lại cho test
+  anomaly_sample: 0.8           # mỗi seed lấy 80% phiên của từng job bất thường
+  include_public_anomalies: true  # tiêm thêm trace tấn công Heartbleed (Zeek) vào tập test
+  validation:                   # tách từ phần kiểm thử, chỉ dùng để chọn ngưỡng rồi khoá lại
+    job_fraction: 0.4           # tỉ lệ job lành tính chưa học (theo từng họ) và job bất thường LAB đưa vào validation
+    session_fraction: 0.5       # tỉ lệ phiên giữ lại của client đã học đưa vào validation
+    seed_offset: 1000           # bộ sinh số ngẫu nhiên riêng cho việc tách validation
+    # Trace Heartbleed (Zeek) chỉ nằm ở tập test. Ngưỡng của mọi mô hình có ngưỡng (hai tầng và 5 mô hình
+    # học máy) được chọn theo cùng một quy tắc: F1 lớn nhất trên validation, lấy điểm giữa khoảng ngưỡng tối ưu.

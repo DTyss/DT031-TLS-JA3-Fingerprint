@@ -1,0 +1,110 @@
+{
+  "zeek": {
+    "files": 809,
+    "packets": 299163,
+    "tcp_streams": 3199,
+    "files_with_clienthello": 74,
+    "clienthellos_raw": 98,
+    "duplicates_removed": 4,
+    "clienthellos": 94,
+    "parse_errors": 1,
+    "sslv2_hellos": 2,
+    "unique_ja3": 62,
+    "unique_ja3n": 60,
+    "unique_ja4": 62,
+    "with_grease_pct": 11.7,
+    "with_sni_pct": 39.4,
+    "multi_segment_pct": 0.0,
+    "tls_version_dist": {
+      "12": 45,
+      "13": 20,
+      "10": 14,
+      "00": 13,
+      "11": 2
+    },
+    "role_dist": {
+      "benign": 46,
+      "unknown": 43,
+      "anomalous": 5
+    },
+    "confidence_dist": {
+      "none": 42,
+      "medium": 24,
+      "high": 22,
+      "low": 6
+    },
+    "year_min": 2007,
+    "year_max": 2026
+  },
+  "ja4": {
+    "files": 39,
+    "packets": 9099,
+    "tcp_streams": 479,
+    "files_with_clienthello": 15,
+    "clienthellos_raw": 162,
+    "duplicates_removed": 66,
+    "clienthellos": 96,
+    "parse_errors": 0,
+    "sslv2_hellos": 0,
+    "unique_ja3": 90,
+    "unique_ja3n": 14,
+    "unique_ja4": 15,
+    "with_grease_pct": 86.5,
+    "with_sni_pct": 99.0,
+    "multi_segment_pct": 1.0,
+    "tls_version_dist": {
+      "13": 85,
+      "12": 7,
+      "10": 4
+    },
+    "role_dist": {
+      "benign": 89,
+      "unknown": 7
+    },
+    "confidence_dist": {
+      "medium": 85,
+      "none": 7,
+      "high": 4
+    },
+    "year_min": 2013,
+    "year_max": 2026
+  },
+  "lab": {
+    "files": 33,
+    "packets": 5552,
+    "tcp_streams": 654,
+    "files_with_clienthello": 33,
+    "clienthellos_raw": 326,
+    "duplicates_removed": 0,
+    "clienthellos": 326,
+    "parse_errors": 0,
+    "sslv2_hellos": 0,
+    "unique_ja3": 142,
+    "unique_ja3n": 32,
+    "unique_ja4": 23,
+    "with_grease_pct": 36.2,
+    "with_sni_pct": 95.1,
+    "multi_segment_pct": 0.0,
+    "tls_version_dist": {
+      "13": 278,
+      "12": 32,
+      "10": 16
+    },
+    "role_dist": {
+      "benign": 270,
+      "anomalous": 56
+    },
+    "confidence_dist": {
+      "exact": 326
+    },
+    "year_min": 2026,
+    "year_max": 2026,
+    "imbalance_benign_to_anomalous": 4.82
+  },
+  "all": {
+    "clienthellos": 516,
+    "unique_ja3": 293,
+    "unique_ja4": 95,
+    "labelled_known_role": 466
+  }
+}

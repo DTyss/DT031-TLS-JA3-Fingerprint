@@ -1,0 +1,20 @@
+{
+  "ja3lab_version": "1.0.0",
+  "python": "3.14.4",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "config_sha256": "ebf3f74c5a93ad03643896520e2f2f9c56885345fc1b834e26d6190b6a5ca443",
+  "dataset_sha256": "49add8fcceefd0e256c9876f4c5ba29d0e6e2e76ce46e081fbfebfa86c356408",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "finished_utc": "2026-12-06T13:19:39Z",
+  "experiments": [
+    "E3"
+  ],
+  "pip_freeze_lines": 0
+}

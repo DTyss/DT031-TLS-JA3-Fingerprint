@@ -1,0 +1,5 @@
+scenario,role,trung_hoan_toan,gan_giong_0_9
+S1_temporal,anomalous,0.0,0.166
+S1_temporal,benign,0.409,0.911
+S2_random,anomalous,0.0,0.083
+S2_random,benign,0.705,0.985

@@ -1,0 +1,11 @@
+family,role,phien,clienthello,profile
+anomaly-customstack,anomalous,16,16,2
+anomaly-ja3evasion,anomalous,8,8,1
+anomaly-legacy,anomalous,8,8,1
+anomaly-scanner,anomalous,8,8,1
+anomaly-script,anomalous,16,16,2
+chromium,benign,118,118,9
+node,benign,40,40,3
+openssl-cli,benign,8,8,1
+python,benign,64,64,4
+schannel,benign,40,40,2

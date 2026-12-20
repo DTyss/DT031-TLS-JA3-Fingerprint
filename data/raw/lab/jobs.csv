@@ -1,0 +1,34 @@
+job_id,family,app,version,tls_library,lib_detail,role,sessions,client_errors,t_start,t_end,notes,packets
+chromium_hs_120,chromium,chrome-headless-shell,120.0.6099.109,BoringSSL,,benign,12,0,1790252415.886418,1790252424.549442,,249
+chromium_hs_124,chromium,chrome-headless-shell,124.0.6367.207,BoringSSL,,benign,12,0,1790252424.949788,1790252436.938536,,251
+chromium_hs_131,chromium,chrome-headless-shell,131.0.6778.264,BoringSSL,,benign,12,0,1790252437.339115,1790252449.183942,,249
+chromium_hs_138,chromium,chrome-headless-shell,138.0.7204.183,BoringSSL,,benign,12,0,1790252449.584223,1790252461.400068,,251
+chromium_hs_145,chromium,chrome-headless-shell,145.0.7632.117,BoringSSL,,benign,12,0,1790252461.800417,1790252471.024612,,252
+chromium_hs_153,chromium,chrome-headless-shell,153.0.8010.52,BoringSSL,,benign,12,0,1790252471.42475,1790252480.575986,,251
+chromium_chrome_153,chromium,chrome,153.0.8010.53,BoringSSL,,benign,12,0,1790252480.976258,1790252491.692874,,530
+chromium_edge_153,chromium,msedge,153.0.4234.48,BoringSSL,,benign,12,0,1790252492.093189,1790252496.909068,,421
+python_urllib_3.8.10,python,urllib,3.8.10,OpenSSL,OpenSSL 1.1.1k  25 Mar 2021 | PY=3.8.10,benign,8,8,1790252497.317107,1790252500.956542,,90
+python_urllib_3.9.13,python,urllib,3.9.13,OpenSSL,OpenSSL 1.1.1n  15 Mar 2022 | PY=3.9.13,benign,8,8,1790252501.35691,1790252505.012546,,94
+python_urllib_3.10.11,python,urllib,3.10.11,OpenSSL,OpenSSL 1.1.1t  7 Feb 2023 | PY=3.10.11,benign,8,8,1790252505.413096,1790252508.996154,,90
+python_urllib_3.11,python,urllib,3.11,OpenSSL,OpenSSL 3.0.13 30 Jan 2024 | PY=3.11.9,benign,8,8,1790252509.396593,1790252513.25483,,88
+python_urllib_3.12,python,urllib,3.12,OpenSSL,OpenSSL 3.0.15 3 Sep 2024 | PY=3.12.8,benign,8,8,1790252513.655462,1790252517.465256,,92
+python_urllib_3.13,python,urllib,3.13,OpenSSL,OpenSSL 3.0.15 3 Sep 2024 | PY=3.13.2,benign,8,8,1790252517.865856,1790252521.511092,,92
+python_urllib_3.14,python,urllib,3.14,OpenSSL,OpenSSL 3.0.19 27 Jan 2026 | PY=3.14.4,benign,8,8,1790252521.911259,1790252525.339511,,88
+python_requests_3.14,python,requests,3.14,OpenSSL,OpenSSL 3.0.19 27 Jan 2026 | PY=3.14.4,benign,8,0,1790252525.739718,1790252531.434103,,167
+node_https_16,node,https,16.20.2,OpenSSL,OpenSSL 1.1.1v+quic | NODE=v16.20.2,benign,8,0,1790252531.83486,1790252537.922163,,152
+node_https_18,node,https,18.20.8,OpenSSL,OpenSSL 3.0.16 | NODE=v18.20.8,benign,8,0,1790252538.322331,1790252544.50955,,152
+node_https_20,node,https,20.20.2,OpenSSL,OpenSSL 3.0.19 | NODE=v20.20.2,benign,8,0,1790252544.910524,1790252550.742097,,152
+node_https_22,node,https,22.23.3,OpenSSL,OpenSSL 3.5.8 | NODE=v22.23.3,benign,8,0,1790252551.142654,1790252556.639124,,152
+node_https_24,node,https,24,OpenSSL,OpenSSL 3.5.5 | NODE=v24.14.1,benign,8,0,1790252557.039707,1790252560.125664,,152
+schannel_curl_mingw,schannel,curl_mingw,8.11.0,Schannel,,benign,8,0,1790252560.526126,1790252562.934726,,168
+schannel_curl_windows,schannel,curl_windows,8.21.0,Schannel,,benign,8,0,1790252563.335001,1790252565.509258,,168
+schannel_powershell_5.1,schannel,powershell,5.1,Schannel,,benign,8,0,1790252565.909946,1790252570.75495,,176
+schannel_pwsh_7,schannel,pwsh,7.6,Schannel,,benign,8,0,1790252571.155463,1790252577.428082,,168
+opensslcli_default,openssl-cli,s_client,3.2.3,OpenSSL,,benign,8,0,1790252577.828573,1790252589.864474,,167
+anom_scanner_openssl,anomaly-scanner,s_client ALL:COMPLEMENTOFALL,3.2.3,OpenSSL,,anomalous,8,0,1790252590.26492,1790252602.179342,liệt kê toàn bộ cipher kiểu công cụ quét,152
+anom_legacy_tls10,anomaly-legacy,s_client -tls1,3.2.3,OpenSSL,,anomalous,8,0,1790252602.579594,1790252606.418063,thăm dò hạ cấp TLS 1.0,88
+anom_python_custom,anomaly-script,python custom ctx,3.14,OpenSSL,OpenSSL 3.0.19 27 Jan 2026 | PY=3.14.4,anomalous,8,8,1790252606.81855,1790252609.582246,"không SNI, cipher cũ",91
+anom_node_custom,anomaly-script,node custom ctx,24,OpenSSL,OpenSSL 3.5.5 | NODE=v24.14.1,anomalous,8,8,1790252609.982518,1790252612.806081,,88
+anom_raw_minimal,anomaly-customstack,handcrafted minimal,1,none,handcrafted-minimal | seed=0,anomalous,8,0,1790252613.206403,1790252615.871056,TLS stack tự viết tối giản,92
+anom_raw_legacy,anomaly-customstack,handcrafted legacy-export,1,none,handcrafted-legacy | seed=0,anomalous,8,0,1790252616.271271,1790252618.861729,,91
+anom_raw_randomized,anomaly-ja3evasion,handcrafted randomized,1,none,handcrafted-randomized | seed=1000; handcrafted-randomized | seed=1001; handcrafted-randomized | seed=1002; handcrafted-randomized | seed=1003; handcrafted-randomized | seed=1004; handcrafted-randomized | seed=1005; handcrafted-randomized | seed=1006; handcrafted-randomized | seed=1007,anomalous,8,0,1790252619.262084,1790252622.005141,xáo trộn thứ tự cipher/extension mỗi phiên để né JA3,88

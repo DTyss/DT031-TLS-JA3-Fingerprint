@@ -1,0 +1,1 @@
+lab {"image_id": "sha256:f661517074a37a58b132c1b533f65b898d1ca292f0a716a5271781e20f30387d", "seconds_wall_docker": 58.74, "zeek_ssl_rows": 656, "zeek_rows_with_ja3": 534, "zeek_tcp_rows_with_ja3": 534, "zeek_udp_rows_with_ja3_out_of_scope": 0, "ours_streams": 325, "matched": 204, "only_ours": 121, "only_zeek": 330, "ja3_agree": 204, "ja4_agree": 204, "ja3s_agree_where_both": 164}

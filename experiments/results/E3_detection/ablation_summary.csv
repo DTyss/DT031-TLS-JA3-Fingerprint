@@ -1,0 +1,17 @@
+scenario,variant,alert_precision,recall,f1,fpr,tau_star
+S1_temporal,configured,1.0,0.7103,0.8204,0.0,0.2898
+S1_temporal,uniform,1.0,0.6276,0.7447,0.0,0.2565
+S1_temporal,drop_ciphers,1.0,0.669,0.7738,0.0,0.241
+S1_temporal,drop_extensions,1.0,0.669,0.7826,0.0,0.3078
+S1_temporal,drop_groups,1.0,0.7103,0.8204,0.0,0.2927
+S1_temporal,drop_sig_algs,0.9415,0.7103,0.7861,0.0198,0.2705
+S1_temporal,drop_versions,1.0,0.7103,0.8204,0.0,0.2906
+S1_temporal,drop_ec_point_formats,1.0,0.7103,0.8204,0.0,0.2998
+S2_random,configured,0.9568,0.7931,0.8544,0.0147,0.2051
+S2_random,uniform,0.9381,0.7931,0.842,0.0239,0.1809
+S2_random,drop_ciphers,0.9381,0.7517,0.8041,0.0239,0.1581
+S2_random,drop_extensions,0.9381,0.7931,0.842,0.0239,0.1976
+S2_random,drop_groups,1.0,0.7517,0.8495,0.0,0.2122
+S2_random,drop_sig_algs,0.9568,0.7931,0.8544,0.0147,0.2121
+S2_random,drop_versions,0.9568,0.7931,0.8544,0.0147,0.1988
+S2_random,drop_ec_point_formats,0.9568,0.7931,0.8544,0.0147,0.2159

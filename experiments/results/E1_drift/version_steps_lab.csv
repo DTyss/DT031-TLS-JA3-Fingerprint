@@ -1,0 +1,22 @@
+chain,from,to,ja3_changed,ja3n_changed,ja4_changed,ja4_ab_changed,profile_changed,distance,diff,ja4_from,ja4_to
+chromium,chrome-headless-shell 120.0.6099.109,chrome-headless-shell 124.0.6367.207,1,1,0,0,1,0.0375,+groups[X25519Kyber768Draft00],t13d1516h2_8daaf6152771_02713d6af862,t13d1516h2_8daaf6152771_02713d6af862
+chromium,chrome-headless-shell 124.0.6367.207,chrome-headless-shell 131.0.6778.264,1,1,0,0,1,0.06,+groups[X25519MLKEM768]; -groups[X25519Kyber768Draft00],t13d1516h2_8daaf6152771_02713d6af862,t13d1516h2_8daaf6152771_02713d6af862
+chromium,chrome-headless-shell 131.0.6778.264,chrome-headless-shell 138.0.7204.183,1,1,1,0,1,0.0353,+extensions[application_settings]; -extensions[application_settings(old)],t13d1516h2_8daaf6152771_02713d6af862,t13d1516h2_8daaf6152771_d8a2da3f94cd
+chromium,chrome-headless-shell 138.0.7204.183,chrome-headless-shell 145.0.7632.117,1,0,0,0,0,0.0,(chỉ khác thứ tự),t13d1516h2_8daaf6152771_d8a2da3f94cd,t13d1516h2_8daaf6152771_d8a2da3f94cd
+chromium,chrome-headless-shell 145.0.7632.117,chrome-headless-shell 153.0.8010.52,1,0,1,0,1,0.0409,"+sig_algs[mldsa44, mldsa65, mldsa87]",t13d1516h2_8daaf6152771_d8a2da3f94cd,t13d1516h2_8daaf6152771_806a8c22fdea
+chromium-apps@153,chrome-headless-shell 153.0.8010.52,chrome 153.0.8010.53,1,1,1,1,1,0.0176,+extensions[0xca34],t13d1516h2_8daaf6152771_806a8c22fdea,t13d1517h2_8daaf6152771_cb7bf5808d99
+chromium-apps@153,chrome 153.0.8010.53,msedge 153.0.4234.48,1,1,1,1,1,0.0176,-extensions[0xca34],t13d1517h2_8daaf6152771_cb7bf5808d99,t13d1516h2_8daaf6152771_806a8c22fdea
+python,urllib 3.8.10,urllib 3.9.13,0,0,0,0,0,0.0,(chỉ khác thứ tự),t13d311200_e8f1e7e78f70_550dd089df7a,t13d311200_e8f1e7e78f70_550dd089df7a
+python,urllib 3.9.13,urllib 3.10.11,1,1,1,1,1,0.1934,"-ciphers[0x002f, 0x0033, 0x0035, 0x0039, 0x003c, 0x003d, 0x009c, 0x009d, 0xc009, 0xc00a, 0xc013, 0xc014, 0xccaa]; +extensions[alpn]; -sig_algs[rsa_pkcs1_sha1, dsa_sha1, ecdsa_sha1]; -versions[TLS1.0, TLS1.1]",t13d311200_e8f1e7e78f70_550dd089df7a,t13d1813h1_85036bcba153_d339722ba4af
+python,urllib 3.10.11,urllib 3.11,1,1,0,0,1,0.075,"+groups[ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192]",t13d1813h1_85036bcba153_d339722ba4af,t13d1813h1_85036bcba153_d339722ba4af
+python,urllib 3.11,urllib 3.12,0,0,0,0,0,0.0,(chỉ khác thứ tự),t13d1813h1_85036bcba153_d339722ba4af,t13d1813h1_85036bcba153_d339722ba4af
+python,urllib 3.12,urllib 3.13,0,0,0,0,0,0.0,(chỉ khác thứ tự),t13d1813h1_85036bcba153_d339722ba4af,t13d1813h1_85036bcba153_d339722ba4af
+python,urllib 3.13,urllib 3.14,0,0,0,0,0,0.0,(chỉ khác thứ tự),t13d1813h1_85036bcba153_d339722ba4af,t13d1813h1_85036bcba153_d339722ba4af
+python-apps@3.14,urllib 3.14,requests 3.14,1,1,1,1,1,0.0231,-extensions[session_ticket],t13d1813h1_85036bcba153_d339722ba4af,t13d1812h1_85036bcba153_b26ce05bbdd6
+node,https 16.20.2,https 18.20.8,1,1,1,0,1,0.0946,"+groups[ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192]; -sig_algs[rsa_pkcs1_sha1, dsa_sha1, ecdsa_sha1]",t13d591000_a33745022dd6_5ac7197df9d2,t13d591000_a33745022dd6_1f22a2ca17c4
+node,https 18.20.8,https 20.20.2,0,0,0,0,0,0.0,(chỉ khác thứ tự),t13d591000_a33745022dd6_1f22a2ca17c4,t13d591000_a33745022dd6_1f22a2ca17c4
+node,https 20.20.2,https 22.23.3,1,1,1,1,1,0.152,"-ciphers[0x00ff, 0xc0a0, 0xc0a1, 0xc0a2, 0xc0a3, 0xc0ae, 0xc0af]; +extensions[renegotiation_info]; +groups[X25519MLKEM768]; -groups[ffdhe4096, ffdhe6144, ffdhe8192]; +sig_algs[ecdsa_brainpoolP256r1tls13_sha256, ecdsa_brainpoolP384r1tls13_sha384, ecdsa_brainpoolP512r1tls13_sha512, mldsa44, mldsa65, mldsa87]",t13d591000_a33745022dd6_1f22a2ca17c4,t13d521100_b262b3658495_8e6e362c5eac
+node,https 22.23.3,https 24,0,0,0,0,0,0.0,(chỉ khác thứ tự),t13d521100_b262b3658495_8e6e362c5eac,t13d521100_b262b3658495_8e6e362c5eac
+schannel-apps,curl_mingw 8.11.0,curl_windows 8.21.0,1,1,1,1,1,0.05,"+extensions[alpn]; -versions[TLS1.0, TLS1.1]",t13d201100_2b729b4bf6f3_36bf25f296df,t13d2012h1_2b729b4bf6f3_36bf25f296df
+schannel-apps,curl_windows 8.21.0,powershell 5.1,1,1,1,1,1,0.05,"-extensions[alpn]; +versions[TLS1.0, TLS1.1]",t13d2012h1_2b729b4bf6f3_36bf25f296df,t13d201100_2b729b4bf6f3_36bf25f296df
+schannel-apps,powershell 5.1,pwsh 7.6,0,0,0,0,0,0.0,(chỉ khác thứ tự),t13d201100_2b729b4bf6f3_36bf25f296df,t13d201100_2b729b4bf6f3_36bf25f296df

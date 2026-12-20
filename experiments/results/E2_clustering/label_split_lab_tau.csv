@@ -1,0 +1,13 @@
+eval_label,clusters,n
+anom_legacy_tls10,1,8
+anom_node_custom,1,8
+anom_python_custom,1,8
+anom_raw_legacy,1,8
+anom_raw_minimal,1,8
+anom_raw_randomized,1,8
+anom_scanner_openssl,1,8
+chromium,1,118
+node,1,40
+openssl-cli,1,8
+python,2,64
+schannel,1,40

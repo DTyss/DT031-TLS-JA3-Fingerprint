@@ -1,0 +1,15 @@
+scenario,model,fpr_client_da_hoc,fpr_client_moi,n_da_hoc,n_moi
+S1_temporal,ja4_novel,0.0,0.809,31.0,84.4
+S1_temporal,iforest,0.316,0.233,31.0,84.4
+S1_temporal,ocsvm,0.0,0.009,31.0,84.4
+S1_temporal,lof,0.0,0.194,31.0,84.4
+S1_temporal,knn,0.0,0.0,31.0,84.4
+S1_temporal,pca,0.0,0.0,31.0,84.4
+S1_temporal,sim_twotier,0.0,0.0,31.0,84.4
+S2_random,ja4_novel,0.0,0.276,40.8,71.6
+S2_random,iforest,0.245,0.352,40.8,71.6
+S2_random,ocsvm,0.0,0.0,40.8,71.6
+S2_random,lof,0.082,0.089,40.8,71.6
+S2_random,knn,0.0,0.053,40.8,71.6
+S2_random,pca,0.0,0.053,40.8,71.6
+S2_random,sim_twotier,0.0,0.027,40.8,71.6

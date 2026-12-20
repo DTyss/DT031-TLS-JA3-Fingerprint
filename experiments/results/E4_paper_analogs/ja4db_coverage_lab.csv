@@ -1,0 +1,34 @@
+job_id,family,version,role,sessions,exact_ja4db,ja4db_label,cipherhash_in_db
+anom_legacy_tls10,anomaly-legacy,3.2.3,anomalous,8,0.0,,0.0
+anom_node_custom,anomaly-script,24,anomalous,8,0.0,,0.0
+anom_python_custom,anomaly-script,3.14,anomalous,8,0.0,,0.0
+anom_raw_legacy,anomaly-customstack,1,anomalous,8,0.0,,0.0
+anom_raw_minimal,anomaly-customstack,1,anomalous,8,0.0,,0.0
+anom_raw_randomized,anomaly-ja3evasion,1,anomalous,8,0.0,,1.0
+anom_scanner_openssl,anomaly-scanner,3.2.3,anomalous,8,0.0,,0.0
+chromium_chrome_153,chromium,153.0.8010.53,benign,26,0.0,,1.0
+chromium_edge_153,chromium,153.0.4234.48,benign,20,0.0,,1.0
+chromium_hs_120,chromium,120.0.6099.109,benign,12,1.0,Chromium Browser,1.0
+chromium_hs_124,chromium,124.0.6367.207,benign,12,1.0,Chromium Browser,1.0
+chromium_hs_131,chromium,131.0.6778.264,benign,12,1.0,Chromium Browser,1.0
+chromium_hs_138,chromium,138.0.7204.183,benign,12,0.0,,1.0
+chromium_hs_145,chromium,145.0.7632.117,benign,12,0.0,,1.0
+chromium_hs_153,chromium,153.0.8010.52,benign,12,0.0,,1.0
+node_https_16,node,16.20.2,benign,8,0.0,,0.0
+node_https_18,node,18.20.8,benign,8,0.0,,0.0
+node_https_20,node,20.20.2,benign,8,0.0,,0.0
+node_https_22,node,22.23.3,benign,8,0.0,,0.0
+node_https_24,node,24,benign,8,0.0,,0.0
+opensslcli_default,openssl-cli,3.2.3,benign,8,0.0,,0.0
+python_requests_3.14,python,3.14,benign,8,0.0,,1.0
+python_urllib_3.10.11,python,3.10.11,benign,8,0.0,,1.0
+python_urllib_3.11,python,3.11,benign,8,0.0,,1.0
+python_urllib_3.12,python,3.12,benign,8,0.0,,1.0
+python_urllib_3.13,python,3.13,benign,8,0.0,,1.0
+python_urllib_3.14,python,3.14,benign,8,0.0,,1.0
+python_urllib_3.8.10,python,3.8.10,benign,8,0.0,,0.0
+python_urllib_3.9.13,python,3.9.13,benign,8,0.0,,0.0
+schannel_curl_mingw,schannel,8.11.0,benign,8,0.0,,1.0
+schannel_curl_windows,schannel,8.21.0,benign,8,0.0,,1.0
+schannel_powershell_5.1,schannel,5.1,benign,16,0.0,,1.0
+schannel_pwsh_7,schannel,7.6,benign,8,0.0,,1.0

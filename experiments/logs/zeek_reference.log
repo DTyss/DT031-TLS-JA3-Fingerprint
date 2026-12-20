@@ -1,0 +1,2 @@
+zeek {"image_id": "sha256:f661517074a37a58b132c1b533f65b898d1ca292f0a716a5271781e20f30387d", "zeek_ssl_rows": 134, "zeek_rows_with_ja3": 132, "ours_streams": 97, "matched": 97, "only_ours": 0, "only_zeek": 35, "ja3_agree": 96, "ja4_agree": 97, "ja3s_agree_where_both": 87}
+ja4 {"image_id": "sha256:f661517074a37a58b132c1b533f65b898d1ca292f0a716a5271781e20f30387d", "zeek_ssl_rows": 82, "zeek_rows_with_ja3": 82, "ours_streams": 152, "matched": 30, "only_ours": 122, "only_zeek": 52, "ja3_agree": 30, "ja4_agree": 30, "ja3s_agree_where_both": 30}

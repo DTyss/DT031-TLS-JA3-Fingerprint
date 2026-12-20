@@ -1,0 +1,28 @@
+# Bộ dữ liệu LAB (tự sinh, có kiểm soát) – mọi client chỉ kết nối tới server TLS
+# nội bộ https://localhost:8443 ; bắt gói trên Npcap Loopback, lọc tcp port 8443.
+server:
+  host: localhost
+  port: 8443
+  alpn: ["http/1.1"]
+
+# Tải từ nguồn chính thức vào tools/ của project (không cài vào hệ thống)
+downloads:
+  chrome_headless_shell:     # Chrome for Testing (googlechromelabs)
+    "120.0.6099.109": https://storage.googleapis.com/chrome-for-testing-public/120.0.6099.109/win64/chrome-headless-shell-win64.zip
+    "124.0.6367.207": https://storage.googleapis.com/chrome-for-testing-public/124.0.6367.207/win64/chrome-headless-shell-win64.zip
+    "131.0.6778.264": https://storage.googleapis.com/chrome-for-testing-public/131.0.6778.264/win64/chrome-headless-shell-win64.zip
+    "138.0.7204.183": https://storage.googleapis.com/chrome-for-testing-public/138.0.7204.183/win64/chrome-headless-shell-win64.zip
+    "145.0.7632.117": https://storage.googleapis.com/chrome-for-testing-public/145.0.7632.117/win64/chrome-headless-shell-win64.zip
+    "153.0.8010.52":  https://storage.googleapis.com/chrome-for-testing-public/153.0.8010.52/win64/chrome-headless-shell-win64.zip
+  node:                      # nodejs.org (có SHASUMS256.txt để xác minh)
+    "16.20.2": https://nodejs.org/dist/v16.20.2/node-v16.20.2-win-x64.zip
+    "18.20.8": https://nodejs.org/dist/v18.20.8/node-v18.20.8-win-x64.zip
+    "20.20.2": https://nodejs.org/dist/v20.20.2/node-v20.20.2-win-x64.zip
+    "22.23.3": https://nodejs.org/dist/v22.23.3/node-v22.23.3-win-x64.zip
+  python_embed:              # python.org embeddable package
+    "3.8.10": https://www.python.org/ftp/python/3.8.10/python-3.8.10-embed-amd64.zip
+    "3.9.13": https://www.python.org/ftp/python/3.9.13/python-3.9.13-embed-amd64.zip
+    "3.10.11": https://www.python.org/ftp/python/3.10.11/python-3.10.11-embed-amd64.zip
+
+sessions_per_job: 8          # số kết nối TLS mỗi (client, phiên bản)
+chromium_sessions_per_job: 12  # Chromium hoán vị extension -> cần nhiều phiên hơn

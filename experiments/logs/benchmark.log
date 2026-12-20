@@ -1,0 +1,18 @@
+zeek 0 ja3lab 20.98s  pyja3 16.06s
+zeek 1 ja3lab 21.49s  pyja3 15.95s
+zeek 2 ja3lab 21.37s  pyja3 16.16s
+ja4 0 ja3lab 0.85s  pyja3 0.66s
+ja4 1 ja3lab 0.80s  pyja3 0.60s
+ja4 2 ja3lab 0.82s  pyja3 0.59s
+lab 0 ja3lab 0.54s  pyja3 0.19s
+lab 1 ja3lab 0.61s  pyja3 0.18s
+lab 2 ja3lab 0.53s  pyja3 0.18s
+               seconds       pkts_per_s         hellos_per_s        peak_mib      
+                  mean   std       mean     std         mean    std     mean   std
+dataset tool                                                                      
+ja4     ja3lab    0.82  0.03   11059.38  372.02       196.90   6.62     0.80  0.00
+        pyja3     0.62  0.04   14780.07  925.19       240.41  15.05     0.30  0.00
+lab     ja3lab    0.56  0.04    9957.24  709.72       584.67  41.67     1.12  0.00
+        pyja3     0.18  0.00   30396.93  387.60         0.00   0.00     0.17  0.00
+zeek    ja3lab   21.28  0.27   14060.03  178.57         4.61   0.06     3.44  0.01
+        pyja3    16.06  0.10   18627.12  121.64         5.67   0.04     1.53  0.01
