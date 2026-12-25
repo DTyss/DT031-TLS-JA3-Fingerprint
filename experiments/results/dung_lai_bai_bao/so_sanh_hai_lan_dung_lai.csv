@@ -1,0 +1,14 @@
+﻿Chỉ số,Bài báo (CTA),Lần đầu (CIRCL OSINT),Dựng lại (ThreatFox)
+eSLD liên quan tới mã độc,"khoảng 1,8 triệu",898,79.996
+eSLD nằm trong Tranco,"1,6%","11,7%","1,7%"
+Dịch vụ bị lạm dụng,"2,2%","3,0% (27 domain)","1,6% (1.313 domain)"
+Báo cáo có dịch vụ bị lạm dụng,"33,1%","2,7%","11,6%"
+URL trên dịch vụ bị lạm dụng,"20,9%","92,7%","5,2%"
+Trung vị số báo cáo (bị lạm dụng / toàn bộ),3 / 1,1 / 1,2 / 1
+Trung vị số ngày được báo cáo,27 / 1,0 / 0,0 / 0
+Domain chỉ có một nguồn báo cáo,"97,1%","99,8%","96,6%"
+C&C ở dịch vụ bị lạm dụng,"58,2%","85,2%","61,6%"
+Tải nội dung (bị lạm dụng / toàn bộ),"25,7% / 7,2%","14,8% / 1,4%","38,4% / 60,9%"
+C&C ở toàn bộ domain,"84,6%","98,4%","38,9%"
+DNS động trong 20 domain nhiều tên miền con nhất,6,15,12
+Giữ lại sau khi lọc theo mã độc,77%,"65,4%","99,2%"
