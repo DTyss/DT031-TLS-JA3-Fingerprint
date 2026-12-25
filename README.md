@@ -99,22 +99,24 @@ Hai tập CIC-IDS2017 (ngày thứ Tư) và CIRA-CIC-DoHBrw-2020 phải đăng k
 | Báo cáo | Tệp trong repository |
 |---|---|
 | Hình 1 | `experiments/figures/fig19_xu_huong.png`, `references/xu_huong_hieu_nang.csv` |
-| Hình 2, Bảng 8, Bảng 9 | `experiments/figures/fig13_du_lieu.png`, `experiments/results/F_final/data_stats.csv`, `experiments/results/F_final/dedup_thresholds.csv` |
-| Hình 3 | `experiments/figures/fig01_pipeline.png` |
-| Hình 4, Bảng 13 | `experiments/figures/fig12_dunglai_hinh5.png`, `experiments/results/dung_lai_bai_bao/so_sanh_bai_bao.csv`, `experiments/results/dung_lai_bai_bao/so_sanh_hai_lan_dung_lai.csv`, `notebooks/01_dung_lai_bai_bao.ipynb` |
+| Hình 2 | `experiments/figures/fig11_baibao_hinh5.png` |
+| Hình 3, Bảng 8, Bảng 9 | `experiments/figures/fig13_du_lieu.png`, `experiments/results/F_final/data_stats.csv`, `experiments/results/F_final/dedup_thresholds.csv` |
+| Hình 4 | `experiments/figures/fig01_pipeline.png` |
+| Hình 5, Bảng 14 | `experiments/figures/fig12_dunglai_hinh5.png`, `experiments/results/dung_lai_bai_bao/so_sanh_bai_bao.csv`, `experiments/results/dung_lai_bai_bao/so_sanh_hai_lan_dung_lai.csv` |
+| Bảng 13, Bảng 15, Bảng 26 | `notebooks/01_dung_lai_bai_bao.ipynb`, `data/raw/virustotal/domains.jsonl` |
 | Bảng 7 | `experiments/results/F_final/lab_families.csv` |
 | Bảng 10 | `experiments/results/F_final/leakage_summary.csv`, `experiments/results/F_final/leakage_val_test.csv` |
-| Bảng 14 | `experiments/results/crosscheck/` |
-| Bảng 15 | `experiments/results/E1_drift/version_steps_lab.csv` |
-| Bảng 16 | `experiments/results/E2_clustering/clustering_summary.csv` |
-| Hình 5, Bảng 17 | `experiments/figures/fig08_tau_sweep.png`, `experiments/results/E3_detection/tau_sweep_summary.csv`, `experiments/results/F_final/tau_star.csv` |
-| Hình 6, Bảng 19 | `experiments/figures/fig18_bootstrap.png`, `experiments/results/F_final/bootstrap_paired.csv`, `experiments/results/F_final/baselines_mcnemar.csv` |
-| Hình 7, Bảng 18 | `experiments/figures/fig15_ma_tran_nham_lan.png`, `experiments/results/F_final/baselines_summary.csv` |
-| Hình 8 | `experiments/figures/fig09_ablation.png`, `experiments/results/E3_detection/ablation_summary.csv` |
-| Hình 9 | `experiments/figures/fig17_do_ben.png`, `experiments/results/F_final/robust_learning_curve.csv`, `experiments/results/F_final/robust_gap.csv` |
-| Hình 10 | `experiments/figures/fig16_shap.png`, `experiments/results/F_final/shap_values.csv` |
-| Bảng 20 | `experiments/results/G_external/*_transfer_summary.csv`, `experiments/results/G_external/*_adapt_summary.csv` |
+| Bảng 16, Bảng 17 | `experiments/results/crosscheck/` |
+| Hình 6, Hình 7, Bảng 18 | `experiments/figures/fig05_version_step_change.png`, `experiments/figures/fig04_chrome_timeline.png`, `experiments/results/E1_drift/` |
+| Bảng 19, Bảng 20 | `experiments/results/E2_clustering/clustering_summary.csv` |
+| Hình 8, Bảng 21 | `experiments/figures/fig08_tau_sweep.png`, `experiments/results/E3_detection/tau_sweep_summary.csv`, `experiments/results/F_final/tau_star.csv` |
+| Hình 9, Bảng 23 | `experiments/figures/fig18_bootstrap.png`, `experiments/results/F_final/bootstrap_paired.csv`, `experiments/results/F_final/baselines_mcnemar.csv` |
+| Hình 10, Bảng 22 | `experiments/figures/fig15_ma_tran_nham_lan.png`, `experiments/results/F_final/baselines_summary.csv` |
+| Hình 11 | `experiments/figures/fig09_ablation.png`, `experiments/results/E3_detection/ablation_summary.csv` |
+| Hình 12 | `experiments/figures/fig17_do_ben.png`, `experiments/results/F_final/robust_learning_curve.csv`, `experiments/results/F_final/robust_gap.csv` |
+| Hình 13 | `experiments/figures/fig16_shap.png`, `experiments/results/F_final/shap_values.csv` |
+| Bảng 24 | `experiments/results/G_external/*_transfer_summary.csv`, `experiments/results/G_external/*_adapt_summary.csv` |
 
-Cột "Lần đầu (CIRCL)" của Bảng 13 là số liệu ghi lại từ lần dựng lại đầu tiên trên CIRCL OSINT; dữ liệu của lần đó không còn được dùng nên không đưa vào repository. Các hình khác trong `experiments/figures/` là hình bổ sung, không có trong báo cáo.
+Cột "Lần đầu (CIRCL)" của Bảng 14 là số liệu ghi lại từ lần dựng lại đầu tiên trên CIRCL OSINT; dữ liệu của lần đó không còn được dùng nên không đưa vào repository. Các hình khác trong `experiments/figures/` là hình bổ sung, không có trong báo cáo.
 
 Số liệu tổng hợp mà báo cáo đọc vào nằm ở `experiments/results/so_lieu_tong_hop.json`; bảng kết quả dạng văn bản ở `docs/06_ket_qua_thuc_nghiem.md`.
